@@ -186,7 +186,7 @@
 | 2026-12-17 | FLORIS 基线锁定：`requirements.txt` 钉 4.6.6 + 一键 3D 基线脚本与 oracle | 交付 | `docs/research/scripts/floris_baseline_3d.py` |
 | 2026-12-17 | 袁夫达 DOE 108 工况零泄漏划分（`--check` PASS） | 交付 | `materials/袁夫达/20261217_DOE采样与零泄漏划分/` |
 | 2026-12-17 | 优化数字复核：stage3 R²≥0.9997 复现、18.14/1.69 溯源、3 派生流、vs PI p=0.28 不显著 | 证据 | [`2026-12-17_优化数字复核与显著性.md`](../audits/2026-12-17_优化数字复核与显著性.md) |
-| 2026-12-17 | `viz/figures_nature/` 18 张 3×3 旧图整体封存；g19 重生成 + 网格加密说明；口播实念记录表备妥 | 交付 | `viz/figures_nature/QUARANTINE.md` 等 |
+| 2026-12-17 | `viz/figures_nature/` 18 张 3×3 旧图整体封存；g19 重生成 + 网格加密说明；口播实念记录表备妥（**同日经孙承泽本人确认系过期任务，已作废**——10-24 答辩已完成） | 交付 | `viz/figures_nature/QUARANTINE.md` 等 |
 | 2026-12-17 | Default-FAIL 验收清单建立，逐项证据回填 | 治理 | [`2026-12-17_全量清零验收清单.md`](../audits/2026-12-17_全量清零验收清单.md) |
 
 ## 3. 事件日期 → 入库日期的滞后对照
