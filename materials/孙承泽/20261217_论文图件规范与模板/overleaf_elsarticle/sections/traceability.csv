@@ -1,0 +1,12 @@
+label,type,source
+sec:intro,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/introduction.tex
+sec:methods,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/methods.tex
+sec:results,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/results.tex
+sec:conclusion,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/conclusion.tex
+subsec:baseline,subsection,docs/research/oracle/floris_baseline_3d_v1.csv
+subsec:cfd,subsection,docs/evidence/EVID-2026-003_三机串列CFD数据可用性核查.md
+subsec:cfd2,subsection,docs/evidence/EVID-2026-006_20261115串列取样与导出可用性初筛.md
+subsec:control,subsection,docs/audits/2026-12-17_优化数字复核与显著性.md
+tab:channels,table,optimization_control/experiments/paper1_baseline_compare/compare_baselines.py
+fig:layout,figure,materials/孙承泽/20261217_论文图件规范与模板/figures/（待生成）
+fig:gci,figure,docs/research/GCI网格收敛性验证协议.md（数据待跑）

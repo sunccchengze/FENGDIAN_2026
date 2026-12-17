@@ -1,0 +1,40 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Layout and baseline}
+\label{subsec:baseline}
+统一布局 3D=378~m（\cite{adr006}）；FLORIS 4.6.6 基线见仓库
+\texttt{docs/research/oracle/floris\_baseline\_3d\_v1.csv}：
+9~m/s 全场 3565.03~kW、$P_2/P_1=0.2218$。
+\missing{论文图 fig:layout：按论文图件规范 §3 出图后替换此段占位}
+
+\subsection{CFD usability}
+\label{subsec:cfd}
+单机与 FLORIS 差 $-4.4\%/-7.0\%$（\cite{evid003}）；
+串列干扰量在采样口径修复前不上报（\cite{evid006}）。
+\missing{fig:gci：三档网格 GCI 结果图（数据未跑，协议已定）}
+
+\subsection{Control comparison}
+\label{subsec:control}
+\missing{三基线对比表（greedy-no-yaw / FLORIS 表 / PI）与运行时表：
+对照 optimization\_control/experiments/paper1\_baseline\_compare/，
+当前仅有 MADDPG vs PI/P 的 p 值（\cite{sig2026}）}
+
+\begin{table}[h]
+\centering
+\caption{Implemented-channel flags for Paper~1 baselines.
+\missing{表内逐行状态：以 compare\_baselines.py 实跑输出为准}}
+\label{tab:channels}
+\begin{tabular}{llll}
+\toprule
+Baseline & pitch & speed & yaw \\
+\midrule
+PI (implemented) & yes & rule & rule \\
+greedy-no-yaw & \missing{待实现} & -- & -- \\
+FLORIS table & \missing{封装待建} & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+正文所有引用走 \texttt{\textbackslash ref\{...\}}：如表~\ref{tab:channels}、
+节~\ref{subsec:control}；标签与来源登记在 \texttt{sections/traceability.csv}。

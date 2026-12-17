@@ -1,0 +1,17 @@
+\section{Methods}
+\label{sec:methods}
+
+\subsection{CFD protocol}
+三机串列稳态 MRF，SST~$k$-$\omega$ 与 Realizable~$k$-$\epsilon$ 双模型；
+网格三档 1.5/3.5/6~M 单元，GCI 判据 $1\le p\le 2.1$、$\mathrm{GCI_{fine}}<3\%$
+（严格）/5\%（上限）见仓库 \texttt{docs/research/GCI网格收敛性验证协议.md}。
+\missing{y+、blockage、残差终值：需三档网格跑完后回填（协议 §3–§4）}
+
+\subsection{Multi-fidelity surrogate}
+命名遵循 PG-MFS 规则（\cite{adr006} §3）：未加 PDE 残差项前不得称
+``Physics-Informed''；当前标签为合成标签。
+\missing{训练超参、种子数、基线定义：见厉今飞任务交付，未到前不写具体值}
+
+\subsection{Statistical testing}
+配对 Wilcoxon 符号秩与配对 $t$ 检验，显著性水平 $\alpha=0.05$；
+现有结果见 \cite{sig2026}：MADDPG vs~PI $p=0.28$（不显著），vs~P $p=0.024$。

@@ -1,0 +1,76 @@
+{
+  "data": "optimization_control/experiments/20261022_random_wind_training/test/metrics.csv",
+  "n_regular_cases": 18,
+  "baselines": {
+    "MADDPG(selected,3流逐场均值)": {
+      "mean": 449.7205151676603,
+      "std": 90.3896876120279
+    },
+    "P": {
+      "mean": 552.3696786984412,
+      "std": 146.90411043240533
+    },
+    "PI": {
+      "mean": 477.5433320475701,
+      "std": 117.50216017757175
+    },
+    "greedy-no-yaw": "NOT_IMPLEMENTED（本仓无实现，待补）",
+    "FLORIS-table": "NOT_IMPLEMENTED（oracle 查询已有，缺在线封装）"
+  },
+  "per_stream": {
+    "0": {
+      "mean": 492.2844572980864,
+      "worse_than_pi": 10
+    },
+    "1": {
+      "mean": 444.24519922736886,
+      "worse_than_pi": 5
+    },
+    "2": {
+      "mean": 412.6318889775257,
+      "worse_than_pi": 1
+    }
+  },
+  "significance": {
+    "madddpg_vs_PI": {
+      "wilcoxon_p": 0.28372955322265625,
+      "paired_t_p": 0.2334220410215589,
+      "n": 18,
+      "mean_diff_kw": -27.822816879909837
+    },
+    "madddpg_vs_P": {
+      "wilcoxon_p": 0.02367401123046875,
+      "paired_t_p": 0.021589813674170354,
+      "n": 18,
+      "mean_diff_kw": -102.64916353078102
+    }
+  },
+  "implemented_channels": {
+    "MADDPG": {
+      "pitch": "learned",
+      "speed": "rule",
+      "yaw": "rule"
+    },
+    "P": {
+      "pitch": "fixed",
+      "speed": "rule",
+      "yaw": "rule"
+    },
+    "PI": {
+      "pitch": "pi",
+      "speed": "rule",
+      "yaw": "rule"
+    },
+    "note": "speed/yaw 在随机风协议中为后台规则，非学习通道（RANDOM_WIND_TRAINING.md:16）"
+  },
+  "runtime_table": {
+    "verify_tandem_cfd.py": "1.85 s（EVID-2026-001 实测）",
+    "stage3_analysis.py": "8.95 s（EVID-2026-001 实测）",
+    "compare_baselines.py": "0.013 s（本机分析段，含读取与检验）",
+    "greedy-no-yaw / FLORIS-table": "[MISSING-EVIDENCE] 实现后补测"
+  },
+  "drl_static_yaw": "顺延 Paper 2（任务书决策）",
+  "forbidden_claims": [
+    "不得表述'优于PI'：vs PI p>0.05（本报告 significance）"
+  ]
+}

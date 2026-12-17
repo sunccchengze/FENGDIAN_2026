@@ -1,0 +1,51 @@
+% Paper 1 骨架 · elsarticle（Overleaf 直传即用）
+% 规范：materials/孙承泽/20261217_论文图件规范与模板/论文图件规范.md
+% 占位规则：凡未有 docs/evidence/ 单源支撑的数字/结论，一律写 [MISSING-EVIDENCE: 来源]，
+%           补齐后删除标记并同步 sections/traceability.csv。
+\documentclass[review,12pt]{elsarticle}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\newcommand{\missing}[1]{\textcolor{red}{[MISSING-EVIDENCE: #1]}}
+
+\journal{Renewable Energy}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Physics-Guided Multi-Fidelity Surrogate for Wind-Farm Flow Sensing and Control:
+       \missing{最终题目，随 ADR-2026-006 §3 命名规则}}
+
+\author[a]{\missing{作者列表与单位（以申请书封面为准）}}
+\affiliation[a]{organization=School of Energy and Power Engineering, Xi'an Jiaotong University}
+
+\begin{abstract}
+Three-tandem-turbine CFD and a multi-fidelity surrogate form an integrated
+verification chain for wind-farm flow sensing and control.
+\missing{abstract 结论句：需绑定 EVID-2026-003/006 与复核报告，当前不得写精度优势}
+\end{abstract}
+
+\begin{keyword}
+wind farm \sep yaw optimization \sep surrogate model \sep grid convergence
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/introduction}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/conclusion}
+
+% ---------------- 参考文献占位（编号引用可追溯） ----------------
+\begin{thebibliography}{0}
+\bibitem{adr006} ADR-2026-006 统一基准间距3D与主线口径（仓库 docs/decisions/）。
+\bibitem{evid003} EVID-2026-003 三机串列CFD数据可用性核查（仓库 docs/evidence/）。
+\bibitem{evid006} EVID-2026-006 20261115串列取样与导出可用性初筛（仓库 docs/evidence/）。
+\bibitem{sig2026} 优化数字复核与显著性检验 2026-12-17（仓库 docs/audits/）。
+\end{thebibliography}
+
+\end{document}
