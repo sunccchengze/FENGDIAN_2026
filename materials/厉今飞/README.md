@@ -44,29 +44,29 @@
 
 ## 未在仓库中的内容
 
-工作总结 docx 中提到的**功率预测训练 Notebook、两篇尾流 PINN 论文译文、多风机 PINN 开源项目的本地修改**均不在本仓库，需要厉今飞本人通过 PR 提交（大文件先讨论）。
+### 2026-12-17 更新：交付包本体已到货，本节主体关闭
 
-### 2026-10-05 更新：第三项已有文档，但交付包本体仍未入库
+[`20261217_三风机PINN项目快照/`](20261217_三风机PINN项目快照/)（提交 `a8e1d7b`）补齐了
+2026-10-05 登记的全部缺件本体，台账见 [`00_入库台账.md`](20261217_三风机PINN项目快照/00_入库台账.md)：
 
-「多风机 PINN 开源项目的本地修改」这项**已有说明文档**（2026-10-03 交接指南 + `PROJECT_DOCUMENTATION.md`，见上节，均已归位本目录），但**代码与权重本体没有入库**。
-
-**2026-10-05 第二轮新增证据**：10-04 00:06 群聊截图（转录见 [`../集体/聊天记录/群聊记录_2026-07-26至09-20.md`](../集体/聊天记录/群聊记录_2026-07-26至09-20.md) §2026-10-04）显示厉今飞发 docx 的同时发了交付 zip，微信显示 **603.8M**，即 `PINNs_multi_turbine_wake_simulation-outputchange.zip`。**该包存在但未入库**；603.8 MB 超过 GitHub 单文件 100 MB 硬限与 Cloudflare Pages 单文件 25 MiB 约束，Git LFS 免费额度（1 GB 存储 / 1 GB 月流量）装得下但流量吃紧。**用户 2026-10-05 裁定：先不处理、维持现状**，本项保持开放，等 9.19 方案 §四 的 PINN 14 天检查点需要复现时再启动存储方式裁定（LFS / 外部存储 / 拆包）。
-
-交接指南 §2 列明的打包内容全部缺失：
-
-| 缺失项 | 用途（据交接指南 §2） |
+| 原缺件 | 现状 |
 |---|---|
-| `prepare_pinn_outputchange.py`、`modify_pinn_io.py` | 原模型准备、结构改造、训练与预测入口 |
-| `OutputChange/prepared_9ms/`（含 `original_frozen.keras` 等） | 原模型导出文件与准备报告 |
-| `OutputChange/iochanged_9ms/`（含 `untrained.keras`、`build_report.json`、训练数据模板、结构摘要） | **接收方要训练的待训练模型** |
-| `OutputChange/project_config.json` | 由接收方填写真实坐标并核对单位 |
-| 原仓库代码 + LICENSE + README | 项目来源、原模型与复现依据 |
+| `prepare_pinn_outputchange.py`、`modify_pinn_io.py` | ✅ 快照根目录 |
+| `OutputChange/prepared_9ms/`（含 `original_frozen.keras`） | ✅ |
+| `OutputChange/iochanged_9ms/`（`untrained.keras` + `build_report.json`，`NOT_trained`） | ✅ **未训练状态如实标注**；已训 120 epoch 权重见 `optimization_control/experiments/20261022_wind_pinn_integration/model/` |
+| `OutputChange/project_config.json` | ✅ |
+| 原仓库代码 + LICENSE + README + requirements（`tensorflow==2.16.1` 锁定） | ✅（`Diamond_grid/`、`Rectangular_grid/`、`Transfer_learning/` 等） |
 
-**后果**：这份交付当前**无法复现、无法审阅**，只能读文档。它是 9.19 方案「两条并行工作线」中物理线的第一份实质交付，也是 [`../集体/9.19会议——总——风电场项目结题目标与倒排实施方案_20260919.md`](../集体/9.19会议——总——风电场项目结题目标与倒排实施方案_20260919.md) §四「PINN：用可验证的小目标突破」的 14 天检查点所依赖的对象。
+**遗留（如实）**：2026-10-03 的 603.8 MB 原 zip 始终未入库，与快照同名文件的
+**逐字节一致性无法核验**（原包不可得）；需要强一致时须取原包 sha 复比。
+原「LFS / 外部存储 / 拆包」存储裁定随本项关闭不再需要（[`materials/README.md`](../README.md) §7 已同步）。
 
-**待裁定**：`.keras` 权重（原模型 3,090,200 参数）的体积与入库方式——直接入 git / Git LFS / 外部存储。仓库当前**没有** LFS 配置，且 Cloudflare Pages 有单文件 ≤25 MiB 的硬约束（根 `README.md` §历史选型期基线）。
+**仍然不在仓库**（需厉今飞本人通过 PR，大文件先讨论）：功率预测训练 Notebook、
+两篇尾流 PINN 论文译文。
 
-另注：交接发生在 **2026-09-22 → 10-02 的 12 天空白期**之后（该期间 0 提交、0 材料、0 群聊记录），模型改造的**过程记录同样缺失**，只有 10-03 的结论。见 [`docs/project/TIMELINE.md`](../../docs/project/TIMELINE.md) §6 第 3 项。
+另注：原交付发生在 **2026-09-22 → 10-02 的 12 天空白期**之后（0 提交、0 材料、0 群聊记录），
+模型改造的**过程记录缺失**，只有 10-03 的结论；11-15 CFD 交接与 11-20 试训练的事件记录见
+[`docs/project/TIMELINE.md`](../../docs/project/TIMELINE.md) 阶段 8。
 
 ## 分工口径
 

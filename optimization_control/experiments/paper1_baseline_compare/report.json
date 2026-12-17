@@ -66,7 +66,7 @@
   "runtime_table": {
     "verify_tandem_cfd.py": "1.85 s（EVID-2026-001 实测）",
     "stage3_analysis.py": "8.95 s（EVID-2026-001 实测）",
-    "compare_baselines.py": "0.013 s（本机分析段，含读取与检验）",
+    "compare_baselines.py": "0.015 s（本机分析段，含读取与检验）",
     "greedy-no-yaw / FLORIS-table": "[MISSING-EVIDENCE] 实现后补测"
   },
   "drl_static_yaw": "顺延 Paper 2（任务书决策）",

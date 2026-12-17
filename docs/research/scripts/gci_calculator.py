@@ -69,9 +69,17 @@ def _from_csv(path: str, col: str) -> int:
     import csv
 
     rows = {}
-    with open(path, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            rows[row["grid"].strip()] = float(row[col])
+    try:
+        with open(path, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                rows[row["grid"].strip()] = float(row[col])
+    except FileNotFoundError:
+        print(f"CSV 不存在: {path}", file=sys.stderr)
+        return 2
+    except (KeyError, ValueError) as e:
+        print(f"CSV 解析失败（需要 grid∈{{coarse,medium,fine}} 与数值列 {col}）: {e}",
+              file=sys.stderr)
+        return 2
     need = ["coarse", "medium", "fine"]
     missing = [g for g in need if g not in rows]
     if missing:
