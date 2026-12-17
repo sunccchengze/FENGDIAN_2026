@@ -1,40 +1,34 @@
 \section{Results}
 \label{sec:results}
 
-\subsection{Layout and baseline}
-\label{subsec:baseline}
-统一布局 3D=378~m（\cite{adr006}）；FLORIS 4.6.6 基线见仓库
-\texttt{docs/research/oracle/floris\_baseline\_3d\_v1.csv}：
-9~m/s 全场 3565.03~kW、$P_2/P_1=0.2218$。
-\missing{论文图 fig:layout：按论文图件规范 §3 出图后替换此段占位}
+% 冻结纪律（开写纪律①）：本章不写任何未验证数字；oracle 基线与判否事实除外
+% （已分别落在 Methods \ref{subsec:floris} / \ref{subsec:sampling}）。
+% 每个 \missing 的解锁条件见 docs/research/2026-12-17_论文写作现状.md §4。
 
-\subsection{CFD usability}
-\label{subsec:cfd}
-单机与 FLORIS 差 $-4.4\%/-7.0\%$（\cite{evid003}）；
-串列干扰量在采样口径修复前不上报（\cite{evid006}）。
-\missing{fig:gci：三档网格 GCI 结果图（数据未跑，协议已定）}
+\subsection{Mesh verification and GCI}
+\label{subsec:r-gci}
+\missing{three-tier GCI table and convergence figure: observed order $p$,
+$\mathrm{GCI_{fine}}$, residual histories, dual-closure comparison on refined
+grids（解锁：第四部分第 1 条）}
 
-\subsection{Control comparison}
-\label{subsec:control}
-\missing{三基线对比表（greedy-no-yaw / FLORIS 表 / PI）与运行时表：
-对照 optimization\_control/experiments/paper1\_baseline\_compare/，
-当前仅有 MADDPG vs PI/P 的 p 值（\cite{sig2026}）}
+\subsection{Sampling validity and benchmark anchoring}
+\label{subsec:r-sampling}
+\missing{repaired point-level export statistics and comparison against an
+external reference (NREL-5MW-class LES or wind-tunnel data)
+（解锁：第四部分第 1、6 条）}
 
-\begin{table}[h]
-\centering
-\caption{Implemented-channel flags for Paper~1 baselines.
-\missing{表内逐行状态：以 compare\_baselines.py 实跑输出为准}}
-\label{tab:channels}
-\begin{tabular}{llll}
-\toprule
-Baseline & pitch & speed & yaw \\
-\midrule
-PI (implemented) & yes & rule & rule \\
-greedy-no-yaw & \missing{待实现} & -- & -- \\
-FLORIS table & \missing{封装待建} & -- & -- \\
-\bottomrule
-\end{tabular}
-\end{table}
+\subsection{Surrogate accuracy and out-of-distribution behaviour}
+\label{subsec:r-surrogate}
+\missing{multi-seed error tables (mean$\pm$std; global, shear-layer, and
+large-yaw peaks) and OOD degradation curves（解锁：第四部分第 3、4 条）}
 
-正文所有引用走 \texttt{\textbackslash ref\{...\}}：如表~\ref{tab:channels}、
-节~\ref{subsec:control}；标签与来源登记在 \texttt{sections/traceability.csv}。
+\subsection{Computational break-even}
+\label{subsec:r-breakeven}
+\missing{offline/online compute accounting and break-even query count $N^*$
+with hardware disclosure（解锁：第四部分第 3 条）}
+
+\subsection{Static yaw coordination against baselines}
+\label{subsec:r-yaw}
+\missing{farm-power gains versus greedy, FLORIS-table, and tuned-PI baselines
+with paired $p$-values and run-time table; channel-flag table from the
+comparison harness（解锁：第四部分第 5 条）}

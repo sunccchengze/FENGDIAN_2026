@@ -1,12 +1,24 @@
 label,type,source
+title,frontmatter,ADR-2026-006 §3（PG-MFS 命名规则）+ docs/research/2026-12-17_论文写作现状.md
+abstract,frontmatter,占位两处待解锁（第四部分 1–5 条）；协议句数字=GCI协议+DOE交付
+highlights,frontmatter,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/main.tex
 sec:intro,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/introduction.tex
 sec:methods,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/methods.tex
-sec:results,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/results.tex
-sec:conclusion,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/conclusion.tex
-subsec:baseline,subsection,docs/research/oracle/floris_baseline_3d_v1.csv
-subsec:cfd,subsection,docs/evidence/EVID-2026-003_三机串列CFD数据可用性核查.md
-subsec:cfd2,subsection,docs/evidence/EVID-2026-006_20261115串列取样与导出可用性初筛.md
-subsec:control,subsection,docs/audits/2026-12-17_优化数字复核与显著性.md
-tab:channels,table,optimization_control/experiments/paper1_baseline_compare/compare_baselines.py
-fig:layout,figure,materials/孙承泽/20261217_论文图件规范与模板/figures/（待生成）
-fig:gci,figure,docs/research/GCI网格收敛性验证协议.md（数据待跑）
+sec:results,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/results.tex（冻结）
+sec:limitations,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/limitations.tex
+sec:conclusion,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/conclusion.tex（冻结）
+fig:system,figure,introduction.tex 占位；待按论文图件规范生成（Schematic 标签）
+subsec:config,subsection,docs/evidence/EVID-2026-003_三机串列CFD数据可用性核查.md + docs/decisions/ADR-2026-006-统一基准间距3D与主线口径.md（3D=378 m→D=126 m 为算术推得）
+subsec:gci,subsection,docs/research/GCI网格收敛性验证协议.md + docs/research/scripts/gci_calculator.py；2.7% 双模型互差见根 README 能说表
+subsec:sampling,subsection,docs/evidence/EVID-2026-006_盘面取样双法复核.md（1.295%<2%、27/22 校验）
+subsec:floris,subsection,docs/research/oracle/floris_baseline_3d_v1.csv（3565.03 kW、P2/P1=0.2218、五档表）
+subsec:doe,subsection,materials/袁夫达/20261217_DOE采样与零泄漏划分/（108、76/20/12、种子 20261217、零泄漏）
+subsec:pgmfs,subsection,materials/厉今飞/20261217_多保真训练基线/ + ADR-2026-006 §3（合成标签、无 PDE 残差、命名纪律）
+subsec:eval,subsection,materials/厉今飞/20261217_多保真训练基线/train_multifidelity.py（评测协议设计）+ docs/audits/2026-12-17_优化数字复核与显著性.md（统计协议与禁语）
+subsec:yaw,subsection,optimization_control/experiments/paper1_baseline_compare/compare_baselines.py（三基线定义、通道旗标、NOT_IMPLEMENTED 状态）
+subsec:r-gci,subsection,待回填（第四部分第 1 条）
+subsec:r-sampling,subsection,待回填（第四部分第 1、6 条）
+subsec:r-surrogate,subsection,待回填（第四部分第 3、4 条）
+subsec:r-breakeven,subsection,待回填（第四部分第 3 条）
+subsec:r-yaw,subsection,待回填（第四部分第 5 条）
+bib:* ,bibliography,全部 UNVERIFIED：四级引用阶梯核验后方可升档（composer Phase 4）
