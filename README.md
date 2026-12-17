@@ -33,6 +33,29 @@
 
 ---
 
+## 🧠 动手前先调技能库（给 AI Agent 的提醒，每次都要记得）
+
+`skills/` 里有 **12 个项目专用技能**（2026-12-17 从 `my-17-skills-complete.zip` 安装，完整 17 件套 zip 留在仓库根目录）。**接到非平凡任务，先点将再干活，不要裸写**：
+
+| 类别 | 技能 | 什么时候调 |
+|---|---|---|
+| 科研·CFD 审计 | `skills/energy-cfd-vvuq-auditor` | 碰 Fluent/CFD/网格/GCI/湍流模型/残差/取样口径 → 先过 VVUQ 闸门再下结论 |
+| 科研·AI 审计 | `skills/sciml-surrogate-auditor` | 碰 PINN/代理模型/DRL/显著性/OOD/Break-even → 先过 SciML 闸门 |
+| 科研·选题选刊 | `skills/energy-research-ideator` | 拆稿、选刊、实验矩阵、创新点、进度评估 |
+| 科研·写作 | `skills/latex-paper-composer` | 写论文、大纲、摘要、LaTeX/Overleaf、引用溯源 |
+| 科研·配图 | `skills/nature-fig-forge` | 科研配图、图注、矢量图、SciencePlots/Paul Tol |
+| 科研·去 AI 味 | `skills/academic-slop-buster` | 润色、去 AI 味、模拟审稿、修稿 rebuttal |
+| 出谋划策·**总路由** | `skills/skill-commander` | **任何非平凡任务的第一入口**：扫描全库点将、带协同技能开工 |
+| 出谋划策·战略 | `skills/rational-strategy-architect` | 重大决策、复杂策划、认知纠偏、长期战略对齐 |
+| 出谋划策·风控 | `skills/premortem-redteam` | 计划/方案上线前的事前验尸、红队、风险审计 |
+| 出谋划策·多视角 | `skills/get-more-perspectives` | 决策两难时开 5 人专家团投票出裁决 |
+| 出谋划策·野心 | `skills/delusional-prompting` | 把普通需求改写成高野心、硬边界、实证验收的提示词 |
+| 出谋划策·元技能 | `skills/skill-architect` | 设计、重构、压力测试技能本身时 |
+
+三条规矩：① **数字只认 `docs/evidence/` 与 `materials/README.md` §5**，技能是方法流程，**不是事实来源**；② 只装了科研与出谋划策两类共 12 个，歌词/金句/朋友圈/X 长文/内容选题 5 个创作类未装，需要时从根目录 zip 取；③ 技能正文不进汇报与证据链，只按其流程干活。
+
+---
+
 ## 目录地图
 
 | 目录 | 是什么 | 状态 |
