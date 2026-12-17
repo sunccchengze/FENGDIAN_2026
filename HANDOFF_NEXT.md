@@ -71,6 +71,9 @@
 7. **g19 已重生成**（2026-10-24 版基础上复跑 `make_defense_figures.py g19`，附网格加密说明
    `docs/defense/assets/generated/g19_mesh_refinement_note.md`）。
 8. 门禁基线：本批次起 `python3 ci/repo_quality.py` 必须保持 **0 error / 0 warning**（终值见验收清单 §5）。
+9. **技能库已入库**（`010d02d`）：`skills/` 新增 12 个项目专用技能（6 科研 + 6 出谋划策，含总路由
+   `skill-commander`），根 README「🧠 动手前先调技能库」一节是触发规则——**接到非平凡任务先点将再干活**；
+   完整 17 件套源 zip 在仓库根目录（sha256 见该节，5 个内容创作类未装）。
 
 ### 未完成（如实，按验收清单编号）
 
