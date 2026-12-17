@@ -1,0 +1,81 @@
+{
+  "stage": "supervised_pipeline_trial_no_RANS_physics_loss",
+  "power_label_status": "temporary_estimate_T_times_Udisk_not_verified_shaft_power",
+  "dataset_sha256": "52c2a24c733e6079739cbce75d89e68fa3053de756ea7fd92c26dfedd284782e",
+  "training_speeds_m_s": [
+    7.0,
+    8.0,
+    9.0,
+    10.0
+  ],
+  "test_speeds_m_s": [
+    8.5
+  ],
+  "supported_wind_range_m_s": [
+    7.0,
+    10.0
+  ],
+  "fixed_inputs": {
+    "ambient_wind_direction_rad": 0.0,
+    "turbulence_intensity": 0.1,
+    "yaw1": 0.0,
+    "pitch1": 0.0,
+    "yaw2": 0.0,
+    "pitch2": 0.0,
+    "yaw3": 0.0,
+    "pitch3": 0.0
+  },
+  "rotor_speed_policy": "three identical recorded magnitudes tied to the provided wind-speed schedule; not an independently learned control",
+  "rotor_schedule": [
+    {
+      "ambient_wind_speed_m_s": 7.0,
+      "rotor_speed1": 0.832,
+      "rotor_speed2": 0.832,
+      "rotor_speed3": 0.832
+    },
+    {
+      "ambient_wind_speed_m_s": 8.0,
+      "rotor_speed1": 0.951,
+      "rotor_speed2": 0.951,
+      "rotor_speed3": 0.951
+    },
+    {
+      "ambient_wind_speed_m_s": 8.5,
+      "rotor_speed1": 1.011,
+      "rotor_speed2": 1.011,
+      "rotor_speed3": 1.011
+    },
+    {
+      "ambient_wind_speed_m_s": 9.0,
+      "rotor_speed1": 1.07,
+      "rotor_speed2": 1.07,
+      "rotor_speed3": 1.07
+    },
+    {
+      "ambient_wind_speed_m_s": 10.0,
+      "rotor_speed1": 1.189,
+      "rotor_speed2": 1.189,
+      "rotor_speed3": 1.189
+    }
+  ],
+  "architecture": [
+    1,
+    8,
+    8,
+    6
+  ],
+  "parameters": 142,
+  "seed": 20261120,
+  "epochs": 2000,
+  "learning_rate": 0.01,
+  "training_seconds": 5.550157399993623,
+  "tensorflow_version": "2.16.1",
+  "keras_backend": "tf_keras",
+  "numpy_version": "1.23.5",
+  "pandas_version": "2.0.0",
+  "matplotlib_version": "3.7.1",
+  "holdout_used_for_training_or_stopping": false,
+  "evaluation_limit": "One held-out interpolation case only; model error is agreement with current labels, not verified real-world accuracy.",
+  "created_at": "2026-11-20T19:15:56.027283+08:00",
+  "source_run": "run_20261120_191555_948534"
+}
