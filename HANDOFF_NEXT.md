@@ -58,7 +58,7 @@
 
 1. **统一间距 3D=378 m** 全项目生效（ADR-006 §2）；交付件强制 真实/代理/演示/示意 标签，无标签默认 FAIL。
 2. **判否扩围**：2026-11-15 过期包盘面取样同病——双积分离散 <2% 但采样层 40–45% 出界、
-   探针 77.6% 完全相同（[EVID-2026-006](docs/evidence/EVID-2026-006_20261115串列取样与导出可用性初筛.md)）；
+   探针 77.6% 完全相同（[EVID-2026-006](docs/evidence/EVID-2026-006_盘面取样双法复核.md)）；
    门禁脚本 `validate_cfd_export.py` 当前 **27 PASS / 22 FAIL**。
 3. **FLORIS 基线锁定**：`requirements.txt` 钉 `floris==4.6.6`；一键基线
    `docs/research/scripts/floris_baseline_3d.py` → `oracle/floris_baseline_3d_v1.{json,csv}`

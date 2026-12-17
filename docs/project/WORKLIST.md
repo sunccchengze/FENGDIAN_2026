@@ -48,7 +48,7 @@
 | 零 P0 基线 | 锁定唯一间距 | ✅ | [ADR-2026-006](../decisions/ADR-2026-006-统一基准间距3D与主线口径.md) §2：**3D=378 m** |
 | 零 P0 基线 | 交付件强制真实/代理/演示/示意标注 | ✅ 规则生效 | 根 `README.md` §数据口径；无标签默认 FAIL |
 | 零 P0 基线 | 封存 `viz/figures_nature/` 18 张 3×3 图（+24.04%/+67.26%） | ✅ | `viz/figures_nature/QUARANTINE.md` |
-| 田铭雨 | 盘面/尾流采样修复（双积分离散 <2% 等） | ✅ 判否与根因完成；点级修复待 Fluent 重导出 | [EVID-2026-006](../evidence/EVID-2026-006_20261115串列取样与导出可用性初筛.md)、`verify_disk_sampling_2methods.py`、`validate_cfd_export.py`（27 PASS/22 FAIL） |
+| 田铭雨 | 盘面/尾流采样修复（双积分离散 <2% 等） | ✅ 判否与根因完成；点级修复待 Fluent 重导出 | [EVID-2026-006](../evidence/EVID-2026-006_盘面取样双法复核.md)、`verify_disk_sampling_2methods.py`、`validate_cfd_export.py`（27 PASS/22 FAIL） |
 | 田铭雨 | 三档网格 GCI + 残差（1.5M→3.5M→6M） | ❌ 协议已交，网格未跑 | [GCI 协议](../research/GCI网格收敛性验证协议.md) |
 | 田铭雨 | 60–120 工况 RANS 多条件 DOE + 统一 CSV 导出 | ❌ 需 Fluent 环境 | 导出规范见协议 §6 / `validate_cfd_export.py` |
 | 袁夫达 | 锁定 FLORIS 版本 + 一键基线 JSON/CSV | ✅ | `requirements.txt`（floris==4.6.6）、`docs/research/scripts/floris_baseline_3d.py` → `oracle/floris_baseline_3d_v1.{json,csv}` |
