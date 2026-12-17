@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5 早安！第一阶段第三轮（第 2、3、4 组）全细节魔鬼评委 + 费曼口述总宝典</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --card: #131c2e;
+    --card-alt: #0f172a;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --indigo: #818cf8;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --crimson: #e11d48;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    padding: 20px 14px 90px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .morning-hero {
+    background: linear-gradient(135deg, #064e3b 0%, #1e1b4b 52%, #450a0a 100%);
+    border: 2px solid var(--amber);
+    border-radius: 20px;
+    padding: 26px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .badge {
+    font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+    background: rgba(251,191,36,0.2); color: var(--amber); border: 1px solid rgba(251,191,36,0.5);
+  }
+  .badge.green { background: rgba(52,211,153,0.2); color: var(--emerald); border-color: rgba(52,211,153,0.5); }
+  .badge.rose { background: rgba(244,63,94,0.22); color: #fda4af; border-color: #f43f5e; }
+  h1 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+  .morning-hero p { font-size: 14.8px; color: #e2e8f0; }
+
+  .top-controls {
+    position: sticky; top: 8px; z-index: 60;
+    background: rgba(15,23,42,0.94); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px 14px; margin-bottom: 22px;
+  }
+  .nav-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+  }
+  .nav-btn {
+    flex: 1; min-width: 190px; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155;
+    background: #1e293b; color: #cbd5e1; font-weight: 800; font-size: 13.5px; cursor: pointer;
+    text-align: center; transition: all 0.2s;
+  }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #e11d48, #4f46e5);
+    color: #fff; border-color: #fda4af; box-shadow: 0 4px 15px rgba(225,29,72,0.35);
+  }
+  .mode-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    border-top: 1px solid rgba(148,163,184,0.18); padding-top: 8px;
+  }
+  .mode-btn {
+    padding: 7px 14px; border-radius: 8px; border: 1px solid transparent;
+    font-weight: 800; font-size: 12.5px; cursor: pointer;
+  }
+  .mode-btn.primary { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+  .mode-btn.secondary { background: #1e293b; color: #cbd5e1; border-color: #475569; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--crimson);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.42);
+  }
+  .q-card.amber { border-left-color: var(--amber); }
+  .q-card.blue { border-left-color: var(--blue); }
+  .q-card.emerald { border-left-color: var(--emerald); }
+
+  .q-header {
+    display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;
+    border-bottom: 1px solid rgba(148,163,184,0.2); padding-bottom: 14px;
+  }
+  .q-tag {
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+    color: #fff; font-weight: 800; font-size: 13.5px; padding: 6px 13px;
+    border-radius: 10px; white-space: nowrap;
+  }
+  .q-tag.amber { background: linear-gradient(135deg, #d97706, #92400e); }
+  .q-tag.blue { background: linear-gradient(135deg, #2563eb, #1e40af); }
+  .q-tag.emerald { background: linear-gradient(135deg, #059669, #065f46); }
+
+  .q-title { font-size: 18.5px; font-weight: 800; color: #fff; line-height: 1.4; }
+  .q-scope { font-size: 13px; color: var(--amber); margin-top: 4px; font-weight: 600; }
+
+  .qa-block {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .question-box {
+    border-bottom: 1px dashed #334155;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+  .sub-num {
+    display: inline-block; background: rgba(244,63,94,0.22); color: #fda4af;
+    border: 1px solid rgba(244,63,94,0.45);
+    font-weight: 800; font-size: 12.5px; padding: 2px 9px; border-radius: 6px; margin-right: 8px;
+  }
+  .sub-num.amber { background: rgba(251,191,36,0.2); color: #fde68a; border-color: rgba(251,191,36,0.45); }
+  .sub-num.blue { background: rgba(56,189,248,0.2); color: #bae6fd; border-color: rgba(56,189,248,0.45); }
+
+  .trap-note {
+    margin-top: 9px; padding: 10px 14px; background: rgba(225,29,72,0.12);
+    border-left: 4px solid var(--rose); border-radius: 8px; font-size: 14px; color: #fecdd3;
+  }
+  .answer-box {
+    background: #07111e;
+    border: 1px solid rgba(52,211,153,0.4);
+    border-left: 5px solid var(--emerald);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 10px;
+    font-size: 14.4px;
+  }
+  .answer-box.hidden { display: none; }
+  .ans-header { font-size: 15px; font-weight: 800; color: var(--emerald); margin-bottom: 8px; }
+  .feynman-tip {
+    background: rgba(56,189,248,0.12);
+    border: 1px solid rgba(56,189,248,0.45);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-top: 10px;
+    font-size: 13.8px;
+    color: #e0f2fe;
+  }
+  .math-box {
+    background: #040811;
+    border-left: 4px solid var(--indigo);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    overflow-x: auto;
+    font-size: 14.8px;
+  }
+  .toggle-single-btn {
+    background: #1e293b; color: var(--amber); border: 1px solid rgba(251,191,36,0.4);
+    padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="morning-hero">
+    <div class="badge-row">
+      <span class="badge">🌅 Day 5 早安打卡：2026-10-21 07:03 CST（睡足 7 小时 37 分钟！）</span>
+      <span class="badge rose">🔥 全细节无删减版（第 2、3、4 组共 14 道子题全齐）</span>
+      <span class="badge green">🚀 今日目标：口述通关后立即进军 Page 11 决策树与随机森林！</span>
+    </div>
+    <h1>早安小麦克！前 11 页第三轮终极收官总宝典（全细节版）</h1>
+    <p>
+      今天你 07:03 就精神抖擞地醒来啦！昨晚为了让你安心睡觉，总表里第 3、4 组写得比较简略；今天一早阿姨把 <strong>第 2 组（Pages 4–6）、第 3 组（Pages 6–8）、第 4 组（Pages 8–11）的全部 14 个连环追问</strong> 都按你最爱的<strong>“魔鬼评委刁难 + 一步不跳第一性原理标准答案 + 🎙️ 费曼口述复述提纲”</strong>补齐成完整豪华版啦！<br>
+      你可以一页一页标签去跟语音 AI 聊完，也可以挑你最想深挖的看——<strong>只要你喊一声“可以推进新章节啦！”，我们立刻翻开第 11 页下半页学习 Section 3.1.3 决策树与随机森林！</strong>
+    </p>
+  </div>
+
+  <div class="top-controls">
+    <div class="nav-tabs">
+      <button class="nav-btn active" onclick="showPanel('p2', 0)">第 2 组（Pages 4–6：第 4～6 问）<br><span style="font-size:11px;font-weight:400;">7大参数化 · 网格变形 · CFD/ANK · XDSM</span></button>
+      <button class="nav-btn" onclick="showPanel('p3', 1)">第 3 组（Pages 6–8：第 7～8 问）<br><span style="font-size:11px;font-weight:400;">六大挑战 · 高维恶化转捩 · (T,P,E)与3标尺</span></button>
+      <button class="nav-btn" onclick="showPanel('p4', 2)">第 4 组（Pages 8–11：第 9～10 问）<br><span style="font-size:11px;font-weight:400;">KNN四大距离 · SVC/SVR对偶与核矩阵Q</span></button>
+    </div>
+    <div class="mode-row">
+      <span style="font-size:13px;color:#cbd5e1;font-weight:700;">🎙️ 晨间口述复述开关：</span>
+      <div>
+        <button class="mode-btn primary" id="btnShowAll" onclick="toggleAllAnswers(true)">📖 展开全部答案（精读准备）</button>
+        <button class="mode-btn secondary" id="btnHideAll" onclick="toggleAllAnswers(false)">🙈 遮住全部答案（闭卷口述自测）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PANEL 2: GROUP 2 (QUESTIONS 4, 5, 6) ==================== -->
+  <div id="p2" class="panel active">
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-header">
+        <span class="q-tag">魔鬼第 4 问</span>
+        <div>
+          <div class="q-title">七大几何参数化方法的灵魂审判：NACA、CST 微积分推导、B-spline 与 FFD 果冻盒</div>
+          <div class="q-scope">审判范围：第 4–5 页 Section 2.1（Constructive 构造型 vs. Deformative 变形型）</div>
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <div class="question-box">
+          <span class="sub-num">连环追问 4A</span>
+          <strong>【NACA 弦长母尺陷阱 + CST 峰值 <math><mi>x</mi><mo>=</mo><mi>i</mi><mo>/</mo><mi>N</mi></math> 求导证明 + 前缘 <math><msqrt><mi>x</mi></msqrt></math> 物理必然性】</strong><br>
+          ① <code>NACA 2412</code> 里的 <code>2</code>、<code>4</code>、<code>12</code> 各代表什么？它们的百分比或十分之几是以谁为分母参照物的？为什么 NACA 绝对捏不出跨音速超临界机翼？<br>
+          ② 写出 CST 方法中 <math><mi>N</mi></math> 阶伯恩斯坦多项式基函数 <math><msubsup><mi>B</mi><mi>i</mi><mi>N</mi></msubsup><mo>(</mo><mi>x</mi><mo>)</mo></math> 的完整公式（组合数写 <math><msubsup><mi>C</mi><mi>N</mi><mi>i</mi></msubsup></math>），<strong>当场对 <math><mi>x</mi></math> 求一阶导数令其为 0，证明它的最高峰必在 <math><mi>x</mi><mo>=</mo><mfrac><mi>i</mi><mi>N</mi></mfrac></math> 处！</strong>为什么必须在多项式外面乘上类别函数 <math><mi>C</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msqrt><mi>x</mi></msqrt><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo></math>？<br>
+          <button class="toggle-single-btn" onclick="toggleSingle('ans4A')">👁️ 显隐 4A 答案</button>
+        </div>
+        <div class="answer-box" id="ans4A">
+          <div class="ans-header">✅ 【4A 第一性原理满分答案】</div>
+          <p>• <strong>NACA 2412 母尺与跨音速死穴</strong>：全部以<strong>翼型自己的弦长 <math><mi>c</mi></math>（Chord Length）</strong>为分母参照物！<code>2</code> 是最大弯度为 <math><mn>2</mn><mo>%</mo><mi>c</mi></math>；<code>4</code> 是最大弯度位置在距前缘 <math><mfrac><mn>4</mn><mn>10</mn></mfrac><mi>c</mi><mo>=</mo><mn>40</mn><mo>%</mo><mi>c</mi></math> 处；<code>12</code> 是最大厚度为 <math><mn>12</mn><mo>%</mo><mi>c</mi></math>。因为 NACA 的厚度公式被固定死，只有 3 个全局参数，无法局部压平上表面削弱激波，也做不出后缘反弯的“后加载（Aft-loading）”。</p>
+          <div class="math-box">
+            <math display="block" style="margin-bottom:6px;">
+              <msubsup><mi>B</mi><mi>i</mi><mi>N</mi></msubsup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msubsup><mi>C</mi><mi>N</mi><mi>i</mi></msubsup><msup><mi>x</mi><mi>i</mi></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>N</mi><mo>−</mo><mi>i</mi></mrow></msup>
+              <mspace width="1em"></mspace><mo>⟹</mo><mspace width="1em"></mspace>
+              <mfrac><mrow><mi>d</mi><msubsup><mi>B</mi><mi>i</mi><mi>N</mi></msubsup><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><msubsup><mi>C</mi><mi>N</mi><mi>i</mi></msubsup><msup><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>N</mi><mo>−</mo><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>[</mo><mi>i</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo><mo>−</mo><mo>(</mo><mi>N</mi><mo>−</mo><mi>i</mi><mo>)</mo><mi>x</mi><mo>]</mo></mrow><mo>=</mo><mn>0</mn>
+            </math>
+            <math display="block">
+              <mtext>括号内展开：</mtext> <mi>i</mi><mo>−</mo><mi>i</mi><mi>x</mi><mo>−</mo><mi>N</mi><mi>x</mi><mo>+</mo><mi>i</mi><mi>x</mi><mo>=</mo><mn>0</mn><mspace width="0.8em"></mspace><mo>⟹</mo><mspace width="0.8em"></mspace><mi>i</mi><mo>−</mo><mi>N</mi><mi>x</mi><mo>=</mo><mn>0</mn><mspace width="0.8em"></mspace><mo>⟹</mo><mspace width="0.8em"></mspace><mi>x</mi><mo>=</mo><mfrac><mi>i</mi><mi>N</mi></mfrac>
+            </math>
+          </div>
+          <p>• <strong>为什么外乘 <math><mi>C</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msqrt><mi>x</mi></msqrt><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo></math>？</strong><math><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo></math> 保证 <math><mi>x</mi><mo>=</mo><mn>1</mn></math> 时后缘闭合归零；而普通多项式在 <math><mi>x</mi><mo>=</mo><mn>0</mn></math> 处导数有限，前缘会变成刀片尖角导致气流分离！乘上 <math><msqrt><mi>x</mi></msqrt></math> 后，其导数 <math><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac></math> 在 <math><mi>x</mi><mo>→</mo><mn>0</mn></math> 时趋于无穷大（切线垂直竖立），才能造出亚音速/跨音速机翼必需的<strong>圆钝鼻尖（有限前缘半径）</strong>！</p>
+          <div class="feynman-tip">
+            🎙️ <strong>【费曼口述提纲 4A】</strong>：“NACA 2412 的数字全以弦长 c 为母尺，但公式死板压不平激波。CST 用伯恩斯坦多项式 C_N^i x^i (1-x)^(N-i)，乘积求导提公因式后只剩 i(1-x)-(N-i)x=0，证出最高峰在 x=i/N；外乘根号 x 是因为根号 x 在 x=0 处导数无穷大、切线垂直，能造出圆钝鼻尖防止前缘分离！”
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-block" style="margin-bottom:0;">
+        <div class="question-box">
+          <span class="sub-num">连环追问 4B</span>
+          <strong>【B-spline 局部支撑 vs. CST 全局支撑 + FFD 果冻笼子统治三维优化的原因】</strong><br>
+          ① B-spline 的 <code>B</code> 代表什么？为什么 CST 改一个系数全机翼都动（全局支撑），而 B-spline 只动局部（局部支撑）？<br>
+          ② 为什么三维复杂机翼优化最爱用变形型的 <strong>FFD（自由变形）</strong>？<br>
+          <button class="toggle-single-btn" onclick="toggleSingle('ans4B')">👁️ 显隐 4B 答案</button>
+        </div>
+        <div class="answer-box" id="ans4B">
+          <div class="ans-header">✅ 【4B 第一性原理满分答案】</div>
+          <p>• <strong>B-spline（Basis Spline 基样条）</strong>：CST 的伯恩斯坦基函数在 <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math> 内处处非零，牵一发而动全身（全局支撑）；B-spline 把区间分成许多节点小格，每个基函数<strong>只在相邻少数几个小格内非零，在外面严格恒等于 0</strong>，所以拉 1 个控制点只改变局部翼面（局部支撑）！<br>
+          • <strong>FFD（Free-Form Deformation）</strong>：构造型方法很难从零写出三维机翼+机身+挂架的数学方程；而 FFD 直接用三维伯恩斯坦/B样条构成的“弹性果冻盒”包住任意现成飞机网格，拉动果冻盒外框控制点，就能把嵌在里面的成千上万个机翼表面点<strong>平滑、保细节地一起带动变形</strong>！</p>
+          <div class="feynman-tip">
+            🎙️ <strong>【费曼口述提纲 4B】</strong>：“B-spline 的 B 是 Basis，它的基函数只在局部几个节点区间非零、外面严格为 0，所以具备局部支撑。而三维复杂飞机很难从头写构造方程，FFD 把复杂机翼嵌进三维弹性果冻盒里，拉动外框控制点就能平滑带动内部所有表面网格点！”
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card amber">
+      <div class="q-header">
+        <span class="q-tag amber">魔鬼第 5 问</span>
+        <div>
+          <div class="q-title">体网格变形（Mesh Deformation）、负体积网格与四级流场求解器（Euler/RANS/LES/DNS &amp; ANK）</div>
+          <div class="q-scope">审判范围：第 5–6 页 Section 2.1 &amp; 2.2</div>
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <div class="question-box">
+          <span class="sub-num amber">连环追问 5A</span>
+          <strong>【为什么严禁每次重新画网格（Remeshing），必须用体网格变形（Mesh Deformation）？什么是负体积网格？】</strong><br>
+          <button class="toggle-single-btn" onclick="toggleSingle('ans5A')">👁️ 显隐 5A 答案</button>
+        </div>
+        <div class="answer-box" id="ans5A">
+          <div class="ans-header">✅ 【5A 第一性原理满分答案】</div>
+          <p>• <strong>为什么不重新画网格（Remeshing）？</strong>① <strong>保住梯度光滑性</strong>：重新画网格会改变网格数量和拓扑连接关系，引入离散跳变噪声，导致目标函数 <math><msub><mi>C</mi><mi>D</mi></msub></math> 坑坑洼洼不可导，梯度当场作废；体网格变形像拉弹簧一样平滑移动旧节点，保持网格拓扑 100% 不变！② <strong>速度与全自动化</strong>：重画三维附面层网格慢且需人工调试，体网格变形几秒钟全自动完成。<br>
+          • <strong>负体积翻转网格（Negative Volume Cells）</strong>：贴近壁面的附面层网格极薄，当机翼大变形时，内层节点位移若超过外层节点，网格底边就会穿透顶边翻折过去，导致单元雅可比体积变成负数，CFD 求解器当场除零崩溃！</p>
+          <div class="feynman-tip">
+            🎙️ <strong>【费曼口述提纲 5A】</strong>：“重画网格会改变网格拓扑连接，引入离散噪声毁掉梯度；体网格变形平滑拉动旧节点保持拓扑不变。但若变形过大，极薄的附面层网格底边穿透顶边翻折，就会产生体积小于0的负体积网格导致CFD崩溃！”
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-block" style="margin-bottom:0;">
+        <div class="question-box">
+          <span class="sub-num amber">连环追问 5B</span>
+          <strong>【四级 CFD 台阶（Euler/RANS/LES/DNS）与 ANK 克雷洛夫子空间求解器】</strong><br>
+          <button class="toggle-single-btn" onclick="toggleSingle('ans5B')">👁️ 显隐 5B 答案</button>
+        </div>
+        <div class="answer-box" id="ans5B">
+          <div class="ans-header">✅ 【5B 第一性原理满分答案】</div>
+          <p>• <strong>四级 CFD 台阶</strong>：① <strong>Euler（欧拉方程）</strong>：砍掉了粘性项（<math><mi>μ</mi><mo>=</mo><mn>0</mn></math>），算不出摩擦阻力和附面层分离；② <strong>RANS（雷诺平均 NS 方程）</strong>：对湍流脉动做时间平均并加湍流模型，兼顾精度与速度，是现代机翼优化的绝对主力；③ <strong>LES（大涡模拟）</strong>：直接算大涡、模型算小涡；④ <strong>DNS（直接数值模拟）</strong>：不用任何模型直接算到最小涡，算力贵到无法用于优化。<br>
+          • <strong>ANK（近似牛顿-克雷洛夫）</strong>：开局远离真解时加伪时间步阻尼并用近似雅可比矩阵（近似牛顿）防止激波震荡发散，靠近真解后切回二阶牛顿法；解千万维线性方程组 <math><mi>J</mi><mi>Δ</mi><mi>u</mi><mo>=</mo><mi>r</mi></math> 时，不求逆矩阵 <math><msup><mi>J</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>，而是用矩阵乘向量算出 <math><mi>J</mi><mi>r</mi><mo>,</mo><msup><mi>J</mi><mn>2</mn></msup><mi>r</mi></math>，找系数 <math><msub><mi>c</mi><mn>1</mn></msub><mo>(</mo><mi>J</mi><mi>r</mi><mo>)</mo><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><mo>(</mo><msup><mi>J</mi><mn>2</mn></msup><mi>r</mi><mo>)</mo><mo>≈</mo><mi>r</mi></math>，提取 <math><mi>J</mi></math> 就得到解 <math><mi>Δ</mi><mi>u</mi><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><mi>r</mi><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><mi>J</mi><mi>r</mi></math>！</p>
+          <div class="feynman-tip">
+            🎙️ <strong>【费曼口述提纲 5B】</strong>：“Euler无粘算不出摩阻和分离，RANS做时间平均加湍流模型是优化主力，LES算大涡，DNS全算但太贵。ANK先用带阻尼近似牛顿防发散，再用克雷洛夫子空间找系数 c1(Jr)+c2(J²r)=r，直接得到解 Δu=c1 r+c2 Jr，免去给大矩阵求逆！”
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card blue">
+      <div class="q-header">
+        <span class="q-tag blue">魔鬼第 6 问</span>
+        <div>
+          <div class="q-title">图 1 MACH-Aero XDSM 架构图审判：对角线 0→4 模块顺序与流场→伴随因果铁律</div>
+          <div class="q-scope">审判范围：第 5 页 Figure 1</div>
+        </div>
+      </div>
+
+      <div class="qa-block" style="margin-bottom:0;">
+        <div class="question-box">
+          <span class="sub-num blue">连环追问 6A &amp; 6B</span>
+          <strong>【默写 0→4 五大模块 + 右上/左下数据流向 + 为什么模块 4（伴随）必须等模块 3（CFD）算完收敛流场 <math><mi>u</mi></math>？】</strong><br>
+          <button class="toggle-single-btn" onclick="toggleSingle('ans6')">👁️ 显隐第 6 问答案</button>
+        </div>
+        <div class="answer-box" id="ans6">
+          <div class="ans-header">✅ 【第 6 问第一性原理满分答案】</div>
+          <p>• <strong>对角线 5 大模块顺序</strong>：<strong>0 优化器（Optimizer） → 1 几何参数化（Geometry） → 2 体网格变形（Mesh Deformation） → 3 CFD 流场求解器（Flow Solver） → 4 伴随求解器（Adjoint Solver）</strong>。<br>
+          • <strong>右上 vs 左下</strong>：XDSM 遵循“水平出、垂直进”，<strong>右上三角区</strong>是从上游传向下游的前向数据（<math><mi>x</mi><mo>→</mo><msub><mi>x</mi><mi>S</mi></msub><mo>→</mo><msub><mi>x</mi><mi>V</mi></msub><mo>→</mo><mi>u</mi></math>）；<strong>左下三角区</strong>是传回给模块 0 优化器的反馈数据（<math><mi>f</mi><mo>,</mo><mi>g</mi></math> 与伴随梯度 <math><mo>∇</mo><mi>f</mi><mo>,</mo><mo>∇</mo><mi>g</mi></math>）。<br>
+          • <strong>为什么模块 4 绝不能先于模块 3 或同时跑？</strong>因为伴随方程 <math><msup><mrow><mo>(</mo><mfrac><mrow><mo>∂</mo><mi>R</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo>)</mo></mrow><mrow><mo>∂</mo><mi>u</mi></mrow></mfrac><mo>)</mo></mrow><mi>⊤</mi></msup><mi>ψ</mi><mo>=</mo><mo>−</mo><msup><mrow><mo>(</mo><mfrac><mrow><mo>∂</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo>)</mo></mrow><mrow><mo>∂</mo><mi>u</mi></mrow></mfrac><mo>)</mo></mrow><mi>⊤</mi></msup></math> 里的雅可比偏导数矩阵和右端项，<strong>必须在当前机翼已收敛的真实流场状态 <math><mi>u</mi></math>（速度、压强、激波位置）上求值</strong>！模块 3 没算出 <math><mi>u</mi></math> 之前，模块 4 连方程里的系数矩阵都没有！</p>
+          <div class="feynman-tip">
+            🎙️ <strong>【费曼口述提纲 6】</strong>：“XDSM对角线依次是0优化器、1几何、2体网格变形、3流场求解器、4伴随求解器；右上是前向数据，左下是反馈回传数据。伴随模块4必须排在模块3后面，因为伴随方程里的偏导数矩阵 ∂R/∂u 必须代入模块3算出的收敛流场状态 u 才能求值！”
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== PANEL 3: GROUP 3 (QUESTIONS 7 & 8) ==================== -->
+  <div id="p3" class="panel">
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-header">
+        <span class="q-tag">魔鬼第 7 问</span>
+        <div>
+          <div class="q-title">Section 2.2 六大挑战全景审判 + 为什么 100 维高维空间会严重恶化转捩不连续问题？</div>
+          <div class="q-scope">审判范围：第 6–7 页 Section 2.2（Challenges 1–6 &amp; High-Dimensional Transition Cliff）</div>
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <div class="question-box">
+          <span class="sub-num">连环追问 7A</span>
+          <strong>【一口气报出 ASO 的六大挑战 + 层流 vs 湍流附面层的动量掺混物理铁律】</strong><br>
+          ① 论文 Section 2.2 列出的气动外形优化 6 大现有挑战分别是什么？<br>
+          ② 为什么湍流附面层的摩擦阻力比层流大，但遇到机翼后半段逆压梯度时却比层流最不容易分离？<br>
+          <button class="toggle-single-btn" onclick="toggleSingle('ans7A')">👁️ 显隐 7A 答案</button>
+        </div>
+        <div class="answer-box" id="ans7A">
+          <div class="ans-header">✅ 【7A 第一性原理满分答案】</div>
+          <p>• <strong>Section 2.2 六大挑战全景</strong>：<br>
+          ① <strong>高维与多峰设计空间</strong>（High-dimensional &amp; multimodal design space，维度灾难与局部极小值）；<br>
+          ② <strong>高昂的 CFD 仿真耗时</strong>（Time-consuming high-fidelity CFD evaluations）；<br>
+          ③ <strong>物理转捩与激波引起的不连续/非光滑目标函数</strong>（Discontinuous objective function due to transition）；<br>
+          ④ <strong>多学科/几何/气动强约束耦合</strong>（Hundreds of geometric, aerodynamic &amp; structural constraints）；<br>
+          ⑤ <strong>大变形下的网格变形失败与流场求解器不收敛</strong>（Mesh deformation &amp; CFD solver robustness failure）；<br>
+          ⑥ <strong>多设计点（Multi-point / Off-design）与不确定性稳健优化（RDO）的算力成倍爆炸</strong>！<br>
+          • <strong>层流 vs 湍流物理铁律</strong>：湍流附面层内部有剧烈的旋涡<strong>动量掺混（Momentum Mixing）</strong>，不断把外层主流的高速动能往下输送给贴近壁面的低速流体——一方面壁面速度梯度变陡，<strong>摩擦阻力变大</strong>；另一方面壁面流体动能充沛，顶着逆压梯度往上爬时<strong>最不容易倒流分离（抗分离能力最强）</strong>！</p>
+          <div class="feynman-tip">
+            🎙️ <strong>【费曼口述提纲 7A】</strong>：“六大挑战分别是：高维多峰空间、高昂CFD耗时、转捩不连续导数失效、海量强约束、网格负体积与求解器崩溃、以及多点与稳健优化算力爆炸。湍流因为有旋涡动量掺混把外层高速动能输向壁面，所以摩擦阻力大，但抗气流分离能力最强！”
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-block" style="margin-bottom:0;">
+        <div class="question-box">
+          <span class="sub-num">连环追问 7B</span>
+          <strong>【核心深挖：为什么设计空间的高维性（High Dimensionality）会严重恶化（exacerbate）转捩不连续问题？】</strong><br>
+          请完整说出我们在专项工坊里推出来的 <strong>3 大底层原因</strong>！<br>
+          <button class="toggle-single-btn" onclick="toggleSingle('ans7B')">👁️ 显隐 7B 答案</button>
+        </div>
+        <div class="answer-box" id="ans7B">
+          <div class="ans-header">✅ 【7B 第一性原理满分答案】</div>
+          <p>• <strong>原因 ①（两头堵死绝境）</strong>：在 1～2 维低维空间遇到转捩断崖时，你可以放弃导数，改用无梯度算法（GA/PSO/网格搜索）轻松跨过断崖；但在 100 维空间里，<math><msup><mn>3</mn><mn>100</mn></msup></math> 的维度灾难逼得你<strong>唯一能靠的活路就是基于梯度的伴随优化，而转捩不连续偏偏又把梯度炸断了</strong>，两头生路全被堵死！<br>
+          • <strong>原因 ②（梯度向量方向被单个疯子变量劫持）</strong>：在 100 维梯度向量 <math><mo>∇</mo><mi>f</mi><mo>=</mo><mo>[</mo><mfrac><mrow><mo>∂</mo><mi>f</mi></mrow><mrow><mo>∂</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac><mo>,</mo><mo>…</mo><mo>,</mo><mfrac><mrow><mo>∂</mo><mi>f</mi></mrow><mrow><mo>∂</mo><msub><mi>x</mi><mn>100</mn></msub></mrow></mfrac><msup><mo>]</mo><mi>⊤</mi></msup></math> 中，哪怕前 99 个变量的偏导数都正常（如 <math><mn>0.01</mn></math>），只要第 100 号变量恰好踩在转捩断崖上导致偏导数暴增到 <math><mn>10000</mn></math>，归一化后的 <strong>100 维搜索方向就会被这 1 个异常分量 <math><mn>99.99</mn><mo>%</mo></math> 独占劫持</strong>，其它 99 个正确梯度信息全军覆没！<br>
+          • <strong>原因 ③（0 维孤立断点扩张成 99 维悬崖超曲面雷区网）</strong>：二维翼型 1 维参数下转捩跳变只是一个 0 维孤立点；而在 100 维三维机翼空间里，沿着翼展几十个截面每个截面都有独立的转捩跳变条件，交织成一张横贯整个设计空间的 <strong>99 维断崖超曲面大网</strong>，优化器走两步就会撞上悬崖！</p>
+          <div class="feynman-tip">
+            🎙️ <strong>【费曼口述提纲 7B】</strong>：“高维恶化转捩不连续有三大原因：一是两头堵死，高维受困于维度灾难只能靠梯度，转捩却把梯度废了；二是方向劫持，100个变量里只要1个踩上断崖导数暴增，整个100维梯度向量方向就被它独占劫持；三是几何扩张，三维机翼展向各截面转捩在100维空间里交织成99维断崖超曲面雷区网！”
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card amber">
+      <div class="q-header">
+        <span class="q-tag amber">魔鬼第 8 问</span>
+        <div>
+          <div class="q-title">Mitchell 机器学习 <math><mo>(</mo><mi>T</mi><mo>,</mo><mi>P</mi><mo>,</mo><mi>E</mi><mo>)</mo></math> 黄金定义、双主角性能 <math><mi>P</mi></math> 陷阱与三大分类标尺</div>
+          <div class="q-scope">审判范围：第 7–8 页 Section 3 &amp; Section 3.1 开篇</div>
+        </div>
+      </div>
+
+      <div class="qa-block" style="margin-bottom:0;">
+        <div class="question-box">
+          <span class="sub-num amber">连环追问 8A &amp; 8B</span>
+          <strong>【经验 <math><mi>E</mi></math> 的三要素 + 性能 <math><mi>P</mi></math> 的双主角区分 + 机器学习三大分类标尺与 <code>on the fly</code> 工程含义】</strong><br>
+          <button class="toggle-single-btn" onclick="toggleSingle('ans8')">👁️ 显隐第 8 问答案</button>
+        </div>
+        <div class="answer-box" id="ans8">
+          <div class="ans-header">✅ 【第 8 问第一性原理满分答案】</div>
+          <p>• <strong>Mitchell 的 <math><mo>(</mo><mi>T</mi><mo>,</mo><mi>P</mi><mo>,</mo><mi>E</mi><mo>)</mo></math></strong>：任务 <math><mi>T</mi></math>（Task）、性能评估指标 <math><mi>P</mi></math>（Performance measure）、经验 <math><mi>E</mi></math>（Experience）。<br>
+          • <strong>经验 <math><mi>E</mi></math> 的三大维度</strong>：不仅是<strong>样本数量 <math><mi>N</mi></math></strong>，更取决于<strong>空间覆盖度/信息熵</strong>（LHS 均匀撒 50 个点远胜角落里重复 5000 个点）和<strong>反馈形式</strong>（有监督标签、无监督几何、强化学习试错轨迹）。<br>
+          • <strong>性能 <math><mi>P</mi></math> 的双主角陷阱</strong>：<strong>主角 A（飞机本人）</strong>的性能是升阻比 <math><msub><mi>C</mi><mi>L</mi></msub><mo>/</mo><msub><mi>C</mi><mi>D</mi></msub></math>；但<strong>主角 B（第 3.1 节监督学习代理模型算命先生）</strong>的任务 <math><mi>T</mi></math> 是模仿 CFD 猜数，所以它的性能 <math><mi>P</mi></math> 是<strong>预测准确度（负均方误差 <math><mo>−</mo><mtext>MSE</mtext></math>）</strong>！只有强化学习（RL）智能体亲自改机翼时，AI 的 <math><mi>P</mi></math> 才直接等于升阻比！<br>
+          • <strong>机器学习三大分类标尺</strong>：<br>
+            ① <strong>Instance-based（基于实例，如 KNN：无参数 <math><mi>w</mi></math>、无损失函数、无梯度下降，考试当场算距离翻旧账）</strong> vs. <strong>Model-based（基于模型，用损失函数+梯度下降/QP 拟合参数）</strong>；<br>
+            ② <strong>有无人类监督</strong>：有监督（分类离散类别 vs 回归连续值）、无监督、半监督、强化学习（及人类二选一投票训练奖励模型 <math><msub><mi>R</mi><mi>ϕ</mi></msub></math> + PPO 的 RLHF）；<br>
+            ③ <strong>Batch（离线批量焊死模型）</strong> vs. <strong>Incrementally on the fly（在线增量学习：一是在 EGO 循环里每算 1 个新 CFD 就动态更新代理模型；二是真机在天上做实时风速感知或在严格安全包线内微调柔性后缘襟翼）</strong>！</p>
+          <div class="feynman-tip">
+            🎙️ <strong>【费曼口述提纲 8】</strong>：“Mitchell定义包含任务T、性能P、经验E。经验E包含数量、空间覆盖度和反馈形式；性能P要分清飞机本人的升阻比和监督代理模型的预测准确度（负MSE）。ML按三大标尺分为：基于实例（KNN无损失函数无梯度下降）vs基于模型；有监督/无监督/半监督/强化学习；以及离线批量训练vs在线增量学习on the fly！”
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== PANEL 4: GROUP 4 (QUESTIONS 9 & 10) ==================== -->
+  <div id="p4" class="panel">
+
+    <!-- Q9 -->
+    <div class="q-card blue">
+      <div class="q-header">
+        <span class="q-tag blue">魔鬼第 9 问</span>
+        <div>
+          <div class="q-title">Section 3.1.1 KNN 深度审判：四大距离公式、距离偏置加权、<math><mi>k</mi></math> 值权衡与无人机测风速</div>
+          <div class="q-scope">审判范围：第 8–9 页 Section 3.1.1（公式 1 与图 2、图 3）</div>
+        </div>
+      </div>
+
+      <div class="qa-block" style="margin-bottom:0;">
+        <div class="question-box">
+          <span class="sub-num blue">连环追问 9A &amp; 9B</span>
+          <strong>【写出欧氏、曼哈顿、闵可夫斯基距离公式 + 分类投票 vs 回归平均（及距离反比加权）+ <math><mi>k</mi></math> 太小/太大的后果与 <math><mi>k</mi><mo>=</mo><msqrt><mi>n</mi></msqrt></math>】</strong><br>
+          <button class="toggle-single-btn" onclick="toggleSingle('ans9')">👁️ 显隐第 9 问答案</button>
+        </div>
+        <div class="answer-box" id="ans9">
+          <div class="ans-header">✅ 【第 9 问第一性原理满分答案】</div>
+          <div class="math-box">
+            <p style="font-size:13.8px;color:#cbd5e1;margin-bottom:4px;">• <strong>闵可夫斯基母公式（Minkowski）</strong>：<math><msub><mi>δ</mi><mi>p</mi></msub><mo>=</mo><msup><mrow><mo>(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msup><mrow><mo>|</mo><msub><mi>x</mi><mrow><mn>1</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mn>2</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>|</mo></mrow><mi>p</mi></msup><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>p</mi></mrow></msup></math></p>
+            <p style="font-size:13.8px;color:#e2e8f0;margin-bottom:4px;">• 当 <math><mi>p</mi><mo>=</mo><mn>2</mn></math> 时为<strong>欧氏直线距离（Euclidean）</strong>：<math><mi>δ</mi><mo>=</mo><msqrt><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msup><mrow><mo>(</mo><msub><mi>x</mi><mrow><mn>1</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mn>2</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></math>（其中 <math><mi>m</mi></math> 是输入特征维度）；</p>
+            <p style="font-size:13.8px;color:#e2e8f0;">• 当 <math><mi>p</mi><mo>=</mo><mn>1</mn></math> 时为<strong>曼哈顿街区距离（Manhattan）</strong>：<math><msub><mi>δ</mi><mn>1</mn></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mrow><mo>|</mo><msub><mi>x</mi><mrow><mn>1</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>x</mi><mrow><mn>2</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>|</mo></mrow></math>；外加比对离散编码不同位数的<strong>汉明距离（Hamming）</strong>。</p>
+          </div>
+          <p>• <strong>预测方式</strong>：分类用<strong>多数投票（Majority Vote）</strong>；回归用<strong>平均值</strong>（如图 3 中 <math><mo>(</mo><mn>0.23</mn><mo>+</mo><mn>0.32</mn><mo>)</mo><mo>/</mo><mn>2</mn><mo>=</mo><mn>0.275</mn></math>），或按<strong>距离偏置加权（Biased weights，如 <math><mn>1</mn><mo>/</mo><msub><mi>δ</mi><mi>j</mi></msub></math>，让近邻话语权更大）</strong>。<br>
+          • <strong><math><mi>k</mi></math> 值权衡</strong>：<math><mi>k</mi></math> 太小易受噪声干扰导致决策边界剧烈抖动（过拟合）；<math><mi>k</mi></math> 太大边界虽平滑但抹平了局部细节（欠拟合）。经验公式取 <math><mi>k</mi><mo>=</mo><msqrt><mi>n</mi></msqrt></math>（<math><mi>n</mi></math> 为训练样本数），Wang 等人 [143] 通过调优 <math><mi>k</mi></math> 实现了旋翼无人机风速估计（平均相对误差仅 <math><mn>3.3</mn><mo>%</mo></math>）。</p>
+          <div class="feynman-tip">
+            🎙️ <strong>【费曼口述提纲 9】</strong>：“KNN是Instance-based模型，通过闵可夫斯基母公式派生出 p=2 的欧氏距离和 p=1 的曼哈顿距离。分类靠多数投票，回归靠算术平均或距离反比加权。k太小边界抖动过拟合，k太大边界粗糙欠拟合，常用经验初值 k=根号n！”
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card emerald">
+      <div class="q-header">
+        <span class="q-tag emerald">魔鬼第 10 问（收官大Boss）</span>
+        <div>
+          <div class="q-title">Section 3.1.2 SVM 终极审判：SVC/SVR 原问题与对偶问题、极端错点 <math><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mi>C</mi></math>、核矩阵 <math><mi>Q</mi></math> 半正定与全局唯一解！</div>
+          <div class="q-scope">审判范围：第 9–11 页 Section 3.1.2（完整公式写出，零编号代指）</div>
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <div class="question-box">
+          <span class="sub-num">连环追问 10A</span>
+          <strong>【SVC 原问题与对偶问题完整公式 + 为什么最小化 <math><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>w</mi><mi>⊤</mi></msup><mi>w</mi></math> 就是最大化间隔？+ 极端错点 <math><msub><mi>ζ</mi><mi>i</mi></msub></math> 与 <math><msub><mi>α</mi><mi>i</mi></msub></math> 关系】</strong><br>
+          <button class="toggle-single-btn" onclick="toggleSingle('ans10A')">👁️ 显隐 10A 答案</button>
+        </div>
+        <div class="answer-box" id="ans10A">
+          <div class="ans-header">✅ 【10A 第一性原理满分答案】</div>
+          <div class="math-box">
+            <p style="font-size:13.8px;color:#cbd5e1;margin-bottom:4px;">• <strong>SVC 原问题（Primal）</strong>：</p>
+            <math display="block" style="margin-bottom:6px;">
+              <munder><mo>min</mo><mrow><mi>w</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>ζ</mi></mrow></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>w</mi><mi>⊤</mi></msup><mi>w</mi><mo>+</mo><mi>C</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>ζ</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.2em"></mspace>
+              <mtext>subject to </mtext><msub><mi>y</mi><mi>i</mi></msub><mo>·</mo><mo>(</mo><msup><mi>w</mi><mi>⊤</mi></msup><mi>ϕ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>+</mo><mi>b</mi><mo>)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><msub><mi>ζ</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.5em"></mspace><msub><mi>ζ</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn>
+            </math>
+            <p style="font-size:13.8px;color:#cbd5e1;margin-bottom:4px;">• <strong>SVC 对偶问题（Dual）与预测公式</strong>：</p>
+            <math display="block">
+              <munder><mo>min</mo><mi>α</mi></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>α</mi><mi>⊤</mi></msup><mi>Q</mi><mi>α</mi><mo>−</mo><msup><mi>e</mi><mi>⊤</mi></msup><mi>α</mi><mo>,</mo><mspace width="1em"></mspace>
+              <mtext>s.t. </mtext><msup><mi>y</mi><mi>⊤</mi></msup><mi>α</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.4em"></mspace><mn>0</mn><mo>≤</mo><msub><mi>α</mi><mi>i</mi></msub><mo>≤</mo><mi>C</mi><mspace width="1em"></mspace>
+              <mo>⟹</mo><mspace width="1em"></mspace>
+              <msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mtext>SV</mtext></mrow></munder><msub><mi>y</mi><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub><mi>K</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msup><mi>x</mi><mo>′</mo></msup><mo>)</mo><mo>+</mo><mi>b</mi>
+            </math>
+          </div>
+          <p>• <strong>为什么最小化 <math><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>w</mi><mi>⊤</mi></msup><mi>w</mi></math>？</strong>两条间隔边界 <math><msup><mi>w</mi><mi>⊤</mi></msup><mi>ϕ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>b</mi><mo>=</mo><mo>+</mo><mn>1</mn></math> 与 <math><mo>−</mo><mn>1</mn></math> 之间的垂直距离（Margin 宽度）等于 <math><mfrac><mn>2</mn><mrow><mo>∥</mo><mi>w</mi><mo>∥</mo></mrow></mfrac></math>。间隔越宽，泛化误差越低！要最大化 <math><mfrac><mn>2</mn><mrow><mo>∥</mo><mi>w</mi><mo>∥</mo></mrow></mfrac></math> 就等价于最小化分母平方 <math><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo>∥</mo><mi>w</mi><mo>∥</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>w</mi><mi>⊤</mi></msup><mi>w</mi></math>（乘 <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> 是为了对 <math><mi>w</mi></math> 求导时消掉指数 2）。<br>
+          • <strong>三档样本判据（由拉格朗日求导 <math><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><mi>C</mi></math> 及互补松弛决定）</strong>：<br>
+            ① <strong>马路外好样本</strong>：<math><msub><mi>ζ</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.3em"></mspace><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></math>（非支持向量，预测时完全不参与求和）；<br>
+            ② <strong>刚好踩在马路牙子 <math><mo>±</mo><mn>1</mn></math> 上</strong>：<math><msub><mi>ζ</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.3em"></mspace><mn>0</mn><mo>&lt;</mo><msub><mi>α</mi><mi>i</mi></msub><mo>&lt;</mo><mi>C</mi></math>（自由支持向量）；<br>
+            ③ <strong>越过马路牙子的违约点</strong>（<math><mn>0</mn><mo>&lt;</mo><msub><mi>ζ</mi><mi>i</mi></msub><mo>&lt;</mo><mn>1</mn></math> 压入马路但未分错；<math><msub><mi>ζ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>1</mn></math> 跨过中线被分错类；<math><msub><mi>ζ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>2</mn></math> 甚至冲出对方马路牙子的极端异常点）：只要 <math><msub><mi>ζ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></math>，必有 <math><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></math>，从而 <strong><math><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mi>C</mi></math>（有界支持向量，话语权被上限 <math><mi>C</mi></math> 死死封顶，防止单个极端错点把超平面拽歪！）</strong>。</p>
+          <div class="feynman-tip">
+            🎙️ <strong>【费曼口述提纲 10A】</strong>：“SVC马路宽度是 2/||w||，最大化间隔就是最小化 1/2 wᵀw 加违约罚款 C∑ζ_i。利用拉格朗日对偶得到 α_i + μ_i = C：马路外好学生 α_i=0 不参与预测；马路牙子上的点 0&lt;α_i&lt;C；所有冲进马路甚至分错边（ζ_i&gt;1或ζ_i&gt;2）的点，因为 ζ_i&gt;0 导致 μ_i=0，它们的 α_i 全部被封顶在 C，也是支持向量！”
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-block" style="margin-bottom:0;">
+        <div class="question-box">
+          <span class="sub-num">连环追问 10B</span>
+          <strong>【SVR 的 <math><mi>ϵ</mi></math>-不敏感管道与双松弛变量 <math><msub><mi>ζ</mi><mi>i</mi></msub><mo>,</mo><msubsup><mi>ζ</mi><mi>i</mi><mo>*</mo></msubsup></math> + 为什么核矩阵 <math><mi>Q</mi></math> 半正定保证了 SVM 全局唯一解？】</strong><br>
+          <button class="toggle-single-btn" onclick="toggleSingle('ans10B')">👁️ 显隐 10B 答案</button>
+        </div>
+        <div class="answer-box" id="ans10B">
+          <div class="ans-header">✅ 【10B 第一性原理满分答案】</div>
+          <div class="math-box">
+            <p style="font-size:13.8px;color:#cbd5e1;margin-bottom:4px;">• <strong>SVR 原问题（修正第 10 页作者漏印 <math><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub></math> 笔误后的完整正确版）</strong>：</p>
+            <math display="block" style="margin-bottom:6px;">
+              <munder><mo>min</mo><mrow><mi>w</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>ζ</mi><mo>,</mo><msup><mi>ζ</mi><mo>*</mo></msup></mrow></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>w</mi><mi>⊤</mi></msup><mi>w</mi><mo>+</mo><mi>C</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo>(</mo><msub><mi>ζ</mi><mi>i</mi></msub><mo>+</mo><msubsup><mi>ζ</mi><mi>i</mi><mo>*</mo></msubsup><mo>)</mo><mo>,</mo><mspace width="1em"></mspace>
+              <mtext>s.t. </mtext><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msup><mi>w</mi><mi>⊤</mi></msup><mi>ϕ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>−</mo><mi>b</mi><mo>≤</mo><mi>ϵ</mi><mo>+</mo><msub><mi>ζ</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.6em"></mspace>
+              <msup><mi>w</mi><mi>⊤</mi></msup><mi>ϕ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>+</mo><mi>b</mi><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo>≤</mo><mi>ϵ</mi><mo>+</mo><msubsup><mi>ζ</mi><mi>i</mi><mo>*</mo></msubsup>
+            </math>
+            <p style="font-size:13.8px;color:#cbd5e1;margin-bottom:4px;">• <strong>SVR 预测公式</strong>：<math><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mtext>SV</mtext></mrow></munder><mo>(</mo><msub><mi>α</mi><mi>i</mi></msub><mo>−</mo><msubsup><mi>α</mi><mi>i</mi><mo>*</mo></msubsup><mo>)</mo><mi>K</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msup><mi>x</mi><mo>′</mo></msup><mo>)</mo><mo>+</mo><mi>b</mi></math></p>
+          </div>
+          <p>• <strong>为什么核矩阵 <math><mi>Q</mi></math> 是半正定矩阵（Positive Semi-Definite），从而保证 SVM 拥有全局唯一解（Unique Solution）？</strong><br>
+          因为 <math><msub><mi>Q</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>≡</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mi>y</mi><mi>j</mi></msub><mi>K</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>x</mi><mi>j</mi></msub><mo>)</mo><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mi>y</mi><mi>j</mi></msub><mi>ϕ</mi><msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></mrow><mi>⊤</mi></msup><mi>ϕ</mi><mo>(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>)</mo></math>。对任意向量 <math><mi>α</mi></math>，二次型 <math><msup><mi>α</mi><mi>⊤</mi></msup><mi>Q</mi><mi>α</mi><mo>=</mo><msup><mrow><mo>∥</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>α</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mi>ϕ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>∥</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn></math>（一个向量的长度平方永远大于等于 0！）。这保证了 SVM 的目标函数是一个<strong>完美的凸碗（凸二次规划）</strong>，没有任何局部极小值假坑，碗底就是全局唯一最优解（不像神经网络 ANN 到处是局部极小值）！<br>
+          • <strong>SVM 的两大缺点</strong>：① 当训练样本数 <math><mi>n</mi></math> 很大时，<math><mi>n</mi><mo>×</mo><mi>n</mi></math> 的核矩阵 <math><mi>Q</mi></math> 极其耗内存（<math><mi>O</mi><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>)</mo></math>）且计算慢；② 核函数与超参数的选择非常棘手（tricky）。</p>
+          <div class="feynman-tip">
+            🎙️ <strong>【费曼口述提纲 10B】</strong>：“SVR在函数周围建了一条宽为 2ε 的免罚管道，管道内误差小于 ε 完全不罚（α_i=α_i*=0），冲出上界罚 ζ_i，冲出下界罚 ζ_i*。因为核矩阵二次型 αᵀQα 等于特征空间组合向量的长度平方，恒大于等于0（半正定），所以SVM是凸二次规划，保证全局唯一解！但因为 Q 是 n×n 矩阵，大样本下极其耗内存！”
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function showPanel(id, idx) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+}
+
+function toggleAllAnswers(show) {
+  document.querySelectorAll('.answer-box').forEach(b => {
+    if (show) b.classList.remove('hidden');
+    else b.classList.add('hidden');
+  });
+  document.getElementById('btnShowAll').className = show ? 'mode-btn primary' : 'mode-btn secondary';
+  document.getElementById('btnHideAll').className = show ? 'mode-btn secondary' : 'mode-btn primary';
+}
+
+function toggleSingle(id) {
+  document.getElementById(id).classList.toggle('hidden');
+}
+</script>
+</body>
+</html>
