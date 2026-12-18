@@ -1,0 +1,62 @@
+{
+ "ridge_sf_vs_mf": {
+  "n": 5,
+  "wilcoxon_stat": 0.0,
+  "wilcoxon_p": 0.0625,
+  "paired_t": -1.2094018899708945,
+  "paired_t_p": 0.29309919817867436,
+  "mean_a": 758754.55242512,
+  "mean_b": 770128.7791885857
+ },
+ "gbr_sf_vs_mf": {
+  "n": 5,
+  "wilcoxon_stat": 0.0,
+  "wilcoxon_p": 0.0625,
+  "paired_t": 25.716425785458327,
+  "paired_t_p": 1.3581367377659827e-05,
+  "mean_a": 1513742.3076315997,
+  "mean_b": 402439.5829093909
+ },
+ "gbr_mf_vs_ridge_sf": {
+  "n": 5,
+  "wilcoxon_p": 0.0625,
+  "paired_t_p": 5.051584913146048e-06
+ },
+ "note": "proxy-tier model-form labels; alpha=0.05; 5 seeds",
+ "yaw_table_GCH_vs_greedy_GCH": {
+  "n": 33,
+  "wilcoxon_p": 4.009964816469138e-05,
+  "paired_t_p": 0.00022572405307030814,
+  "gain_pct": 4.902020985624489
+ },
+ "yaw_table_TP_vs_greedy_GCH": {
+  "n": 33,
+  "wilcoxon_p": 0.0011156286211977205,
+  "paired_t_p": 0.0036809444522507956,
+  "gain_pct": 2.0060324388181616
+ },
+ "yaw_surrogate_vs_greedy_GCH": {
+  "n": 33,
+  "wilcoxon_p": 0.9255105608346329,
+  "paired_t_p": 0.7131700620784743,
+  "gain_pct": 0.28402020587481314
+ },
+ "yaw_table_GCH_vs_greedy_TP": {
+  "n": 33,
+  "wilcoxon_p": 0.05534701671168453,
+  "paired_t_p": 0.01853974776095969,
+  "gain_pct": -1.1644274889398898
+ },
+ "yaw_table_TP_vs_greedy_TP": {
+  "n": 33,
+  "wilcoxon_p": 0.0001318338889828333,
+  "paired_t_p": 0.0025367958423662827,
+  "gain_pct": 0.907686425936749
+ },
+ "yaw_surrogate_vs_greedy_TP": {
+  "n": 33,
+  "wilcoxon_p": 0.00010853194421867273,
+  "paired_t_p": 4.331408001334371e-05,
+  "gain_pct": -1.9000840644246453
+ }
+}

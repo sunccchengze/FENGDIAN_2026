@@ -1,8 +1,9 @@
 \section{Results}
 \label{sec:results}
 
-% 冻结纪律（开写纪律①）：本章不写任何未验证数字；oracle 基线与判否事实除外
-% （已分别落在 Methods \ref{subsec:floris} / \ref{subsec:sampling}）。
+% 冻结纪律（开写纪律①）：GCI 与采样两节仍冻结；其余小节自 2026-12-17 战役
+% 起携带【model-form tier（代理）】数字——全部为 FLORIS 系模型互比，
+% 不构成 RANS/实验验证；RANS 层待 Fluent（工作汇报第四部分第 1 条）。
 % 每个 \missing 的解锁条件见 docs/research/2026-12-17_论文写作现状.md §4。
 
 \subsection{Mesh verification and GCI}
@@ -17,18 +18,191 @@ grids（解锁：第四部分第 1 条）}
 external reference (NREL-5MW-class LES or wind-tunnel data)
 （解锁：第四部分第 1、6 条）}
 
+\subsection{Model-form cross-verification of the FLORIS prior}
+\label{subsec:r-cross}
+Everything in this subsection is \emph{model-form tier}: independent
+engineering wake models are compared against the FLORIS-GCH prior on the
+$1\times3$ array at $3D=378$~m. The numbers quantify model-form
+uncertainty only; they are not RANS or experimental validation.
+
+At 9~m/s, TI $=10\%$, zero yaw, the four-model cross-check returns
+3565.0~kW for FLORIS-GCH (identical to the reference baseline),
+4157.4~kW for FLORIS-TurbOPark ($+16.6\%$), 3752.7~kW for FLORIS-Jensen
+($+5.3\%$), and 3232.7~kW for an independent py\_wake implementation of
+the Bastankhah--Port\'e-Agel (2014) model with Jim\'enez wake deflection
+($-9.3\%$; same NREL 5-MW power--thrust table). The full design-of-experiments
+was then executed under both FLORIS velocity models and under py\_wake,
+giving three farm-power columns for each of the 108 cases
+(Figure~\ref{fig:cross}, Figure~\ref{fig:doe}). The two FLORIS velocity
+models disagree by $+16.6\%$ at the anchor condition, and the
+independent-code check sits $9.3\%$ below the prior; this spread is the
+model-form uncertainty that the multi-fidelity correction in
+Section~\ref{subsec:r-surrogate} must absorb.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig1_cross_model.pdf}
+\caption{Farm power versus wind speed for four wake models on the $1\times3$
+array at $3D=378$~m, TI $=10\%$, zero yaw (model-form tier; one steady
+condition per point; $n=5$ speeds per model; py\_wake uses the NREL 5-MW
+power--thrust table of the FLORIS prior).}
+\label{fig:cross}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig2_model_form_doe.pdf}
+\caption{Farm power per design case under two FLORIS velocity models
+(left) and under the independent py\_wake model (right) versus the
+FLORIS-GCH prior, $n=108$ cases (96 in-distribution, 12 out-of-distribution,
+whole-flow-field split; model-form tier). Dashed line is parity.}
+\label{fig:doe}
+\end{figure}
+
 \subsection{Surrogate accuracy and out-of-distribution behaviour}
 \label{subsec:r-surrogate}
-\missing{multi-seed error tables (mean$\pm$std; global, shear-layer, and
-large-yaw peaks) and OOD degradation curves（解锁：第四部分第 3、4 条）}
+All errors below are model-form tier: the low-fidelity stream is
+FLORIS-GCH, the high-fidelity stream is FLORIS-TurbOPark on the same
+108-case design, and the labels carry no RANS content. Each entry is the
+five-seed mean~$\pm$~std RMSE on the in-distribution held-out set
+($n=20$ whole flow fields, never used for training; the 12 OOD fields are
+scored separately). The mean-predictor baseline is 3000.7~kW.
+
+\begin{table}[t]
+\centering
+\caption{Held-out RMSE by model core (model-form tier; five seeds;
+mean~$\pm$~std, kW; SF = single-fidelity on the high-fidelity stream,
+MF = PG-MFS with affine-calibrated FLORIS prior, OOD column = MF on the
+12 out-of-distribution fields).}
+\label{tab:surrogate-errors}
+\begin{tabular}{lccc}
+\toprule
+Model core & SF (ID) & MF (ID) & MF (OOD) \\
+\midrule
+ridge & $758.8\pm34.1$ & $770.1\pm24.7$ & $3162.1\pm252.7$ \\
+GBR & $1513.7\pm95.1$ & $402.4\pm19.6$ & $645.1\pm43.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the linear core the two streams are statistically indistinguishable
+(paired $t$ $p=0.29$; Wilcoxon $p=0.063$): a shared linear model class
+cannot exploit the 540-sample prior once its model-form bias is removed by
+the same few high-fidelity coefficients. With the gradient-boosted core
+the multi-fidelity chain reduces RMSE from $1513.7\pm95.1$~kW to
+$402.4\pm19.6$~kW ($-73.4\%$; paired $t$ $p=1.4\times10^{-5}$; Wilcoxon
+$p=0.0625$, the smallest two-sided value attainable at $n=5$, with all
+five seeds improving), and also beats the best linear single-fidelity
+model ($758.8$~kW; paired $t$ $p=5.1\times10^{-6}$). The model class is
+therefore the switch that turns the prior from a liability into an asset
+(Figure~\ref{fig:errorbar}).
+
+The prior's value grows as high-fidelity labels become scarce
+(Figure~\ref{fig:ablation}): with the boosted core and only $N_{hi}=10$
+training fields the multi-fidelity model reaches
+$452.1\pm64.6$~kW against $2473.8\pm877.6$~kW for the single-fidelity
+counterpart ($+81.7\%$), and the advantage stabilises near $+74\%$ for
+$N_{hi}\in\{20,40,76\}$; the linear core stays at parity throughout
+($-1.3\%$ to $-4.7\%$). Out of distribution the boosted prior clamps at
+the design boundary (tree models do not extrapolate) yet still scores
+$645.1\pm43.4$~kW, versus $3162.1\pm252.7$~kW for the cubic extrapolation
+of the linear core.
+
+\missing{shear-layer and large-yaw peak segmentation, MAE columns, and
+OOD degradation curves, which require RANS field exports
+（解锁：第四部分第 3、4 条）}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig5_errorbar.pdf}
+\caption{Held-out RMSE by model core and stream (model-form tier;
+five-seed mean~$\pm$~std, kW; SF/MF on the 20 in-distribution held-out
+fields, OOD column on the 12 out-of-distribution fields; dashed line =
+mean-predictor baseline).}
+\label{fig:errorbar}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig4_hi_ablation.pdf}
+\caption{RMSE versus number of high-fidelity training fields at fixed
+in-distribution test set (model-form tier; five seeds per point,
+mean~$\pm$~std; ridge = linear core, GBR = gradient-boosted core;
+SF = single-fidelity, MF = PG-MFS).}
+\label{fig:ablation}
+\end{figure}
 
 \subsection{Computational break-even}
 \label{subsec:r-breakeven}
-\missing{offline/online compute accounting and break-even query count $N^*$
-with hardware disclosure（解锁：第四部分第 3 条）}
+For the executed model-form chain, the offline cost of the five-seed
+boosted run is 5.3~s on a Linux 6.1 x86-64 host (Python 3.11, single
+process; the linear core needs $<0.01$~s), and the online cost is
+$24.7\pm0.8$~ms per single-sample query for the boosted chain
+($0.023\pm0.006$~ms for the linear core). The measured wall-clock ratio
+of the two label sources is $\rho = t_{hi}/t_{lo} = 0.582$ (three repeated
+timings of the same 108 conditions, minimum taken; both models run in
+sub-millisecond batches, so $\rho$ is an order-of-magnitude figure for
+this chain only). With the boosted single-fidelity error as reference,
+the break-even query count is $N^{*} = \rho\,\mathrm{RMSE_{sf}}/
+(\mathrm{RMSE_{sf}}-\mathrm{RMSE_{mf}}) = 0.8$ queries: on this chain the
+prior pays for itself immediately, because the high-fidelity proxy is not
+yet the cost bottleneck it will be once the high-fidelity stream is RANS.
+The RANS-tier accounting follows the same protocol once those runs
+complete; no RANS cost is claimed here.
 
 \subsection{Static yaw coordination against baselines}
 \label{subsec:r-yaw}
-\missing{farm-power gains versus greedy, FLORIS-table, and tuned-PI baselines
-with paired $p$-values and run-time table; channel-flag table from the
-comparison harness（解锁：第四部分第 5 条）}
+Yaw policies are optimised per flow field on the same design and scored
+under both velocity models (model-form tier; grid search over
+$\pm30^\circ$ at $10^\circ$ resolution with $5^\circ$ refinement;
+$n=33$ whole flow fields: 19 train, 5 in-distribution test, 9 OOD).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig3_yaw_policies.pdf}
+\caption{Mean farm-power gain of each yaw policy versus greedy no-yaw,
+scored under both velocity models (model-form tier; $n=33$ whole flow
+fields; ``oracle'' policies are grid-searched per flow on the named
+model; surrogate = PG-MFS-lite, trained on the 76 training fields only).}
+\label{fig:yaw}
+\end{figure}
+
+Three findings hold across splits. First, the prior over-states the prize:
+the GCH-table oracle gains $+4.90\%$ over greedy when scored on GCH
+(Wilcoxon $p=4.0\times10^{-5}$ across flows) but only $+0.91\%$ when the
+same optimisation is redone on the higher-fidelity proxy
+($p=1.3\times10^{-4}$)---a factor of about five. Second, policies do not
+transfer across the model form: the GCH-table policy is net harmful when
+scored on TurbOPark ($-1.16\%$ overall; $-0.40\%/-3.57\%/-1.91\%$ on
+train/test/OOD fields; paired $t$ $p=0.019$), whereas the TurbOPark-table
+policy remains beneficial on GCH ($+2.01\%$, $p=0.0037$). Third, the
+linear PG-MFS-lite surrogate does not steer usefully at this sample size
+($+0.28\%$ on GCH, $p=0.71$; $-1.90\%$ on TurbOPark): maximizing an
+under-identified yaw response from 76 fields picks noise, which is
+consistent with the error results of Section~\ref{subsec:r-surrogate}
+and marks the boosted model as the next upgrade for the control path.
+Per-split gains of every policy--model pair are listed in
+Table~\ref{tab:yaw-splits}.
+
+\begin{table}[t]
+\centering
+\caption{Gain versus greedy no-yaw by split (model-form tier; mean over
+whole flow fields, \%; train $n=19$, test $n=5$, OOD $n=9$).}
+\label{tab:yaw-splits}
+\begin{tabular}{llccc}
+\toprule
+Policy & Scored on & Train & Test & OOD \\
+\midrule
+GCH-table oracle & GCH & $+3.78$ & $+10.69$ & $+5.14$ \\
+GCH-table oracle & TurbOPark & $-0.40$ & $-3.57$ & $-1.91$ \\
+TP-table oracle & GCH & $+1.93$ & $+2.74$ & $+1.87$ \\
+TP-table oracle & TurbOPark & $+0.86$ & $+1.26$ & $+0.88$ \\
+PG-MFS-lite surrogate & GCH & $-0.08$ & $+0.03$ & $+1.28$ \\
+PG-MFS-lite surrogate & TurbOPark & $-1.38$ & $-3.79$ & $-2.29$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\missing{tuned-PI baseline on the same 108-case design, paired $p$-values
+against PI, and the channel-flag table from the comparison harness
+（解锁：第四部分第 5 条剩余部分）}

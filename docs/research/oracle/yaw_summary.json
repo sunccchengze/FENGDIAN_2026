@@ -1,0 +1,42 @@
+{
+ "greedy|GCH": {
+  "mean": 6563806.749065548,
+  "gain_vs_greedy": 0.0,
+  "regret_vs_oracle": -4.672951902705725
+ },
+ "greedy|TP": {
+  "mean": 6740359.050100671,
+  "gain_vs_greedy": 0.0,
+  "regret_vs_oracle": -0.89952159056087
+ },
+ "table_GCH|GCH": {
+  "mean": 6885565.9333605785,
+  "gain_vs_greedy": 4.902020985624489,
+  "regret_vs_oracle": 0.0
+ },
+ "table_GCH|TP": {
+  "mean": 6661872.456468051,
+  "gain_vs_greedy": -1.1644274889398898,
+  "regret_vs_oracle": -2.053474802831312
+ },
+ "table_TP|GCH": {
+  "mean": 6695478.841673139,
+  "gain_vs_greedy": 2.0060324388181616,
+  "regret_vs_oracle": -2.7606603949062114
+ },
+ "table_TP|TP": {
+  "mean": 6801540.374257835,
+  "gain_vs_greedy": 0.907686425936749,
+  "regret_vs_oracle": 0.0
+ },
+ "surrogate|GCH": {
+  "mean": 6582449.28650747,
+  "gain_vs_greedy": 0.28402020587481314,
+  "regret_vs_oracle": -4.402203824445394
+ },
+ "surrogate|TP": {
+  "mean": 6612286.561904704,
+  "gain_vs_greedy": -1.9000840644246453,
+  "regret_vs_oracle": -2.7825139885871986
+ }
+}

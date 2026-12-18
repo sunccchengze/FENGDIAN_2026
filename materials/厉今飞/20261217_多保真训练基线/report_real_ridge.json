@@ -1,0 +1,100 @@
+{
+  "label": "REAL materials/厉今飞/20261217_多保真训练基线/data_model_form",
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "metrics": {
+    "rmse_sf": {
+      "mean": 758754.55242512,
+      "std": 34145.3801829303,
+      "n": 5
+    },
+    "rmse_mf": {
+      "mean": 770128.7791885857,
+      "std": 24719.920711621777,
+      "n": 5
+    },
+    "rmse_ood": {
+      "mean": 3162096.704950735,
+      "std": 252717.03959145094,
+      "n": 5
+    },
+    "rmse_mean_baseline": {
+      "mean": 3000671.7951210653,
+      "std": 0.0,
+      "n": 5
+    },
+    "offline_s": {
+      "mean": 0.00020794359988940414,
+      "std": 9.740757414131449e-05,
+      "n": 5
+    },
+    "online_ms_per_sample": {
+      "mean": 0.023330933337698905,
+      "std": 0.006423889868418967,
+      "n": 5
+    }
+  },
+  "runs": [
+    {
+      "rmse_sf": 808062.0500191665,
+      "rmse_mf": 809309.944964208,
+      "rmse_ood": 3108662.309455717,
+      "rmse_mean_baseline": 3000671.7951210653,
+      "offline_s": 0.0003610589997151692,
+      "online_ms_per_sample": 0.03481766668755881
+    },
+    {
+      "rmse_sf": 735186.8398464916,
+      "rmse_mf": 740522.2279054763,
+      "rmse_ood": 3050843.1986221937,
+      "rmse_mean_baseline": 3000671.7951210653,
+      "offline_s": 0.00024999699962791055,
+      "online_ms_per_sample": 0.020702333358713076
+    },
+    {
+      "rmse_sf": 766878.4960589594,
+      "rmse_mf": 767065.653072928,
+      "rmse_ood": 3609373.5303203426,
+      "rmse_mean_baseline": 3000671.7951210653,
+      "offline_s": 0.0001446139999643492,
+      "online_ms_per_sample": 0.02021375000064533
+    },
+    {
+      "rmse_sf": 764599.7273834026,
+      "rmse_mf": 765872.0835782853,
+      "rmse_ood": 3031897.799472547,
+      "rmse_mean_baseline": 3000671.7951210653,
+      "offline_s": 0.00014642299993283814,
+      "online_ms_per_sample": 0.020546416635625064
+    },
+    {
+      "rmse_sf": 719045.6488175798,
+      "rmse_mf": 767873.9864220306,
+      "rmse_ood": 3009706.6868828754,
+      "rmse_mean_baseline": 3000671.7951210653,
+      "offline_s": 0.0001376250002067536,
+      "online_ms_per_sample": 0.02037450000595224
+    }
+  ],
+  "breakeven_n": null,
+  "offline_hours": 4.471882222232024e-06,
+  "hardware": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "processor": "unknown",
+    "python": "3.11.2"
+  },
+  "versions": {
+    "numpy": "2.4.6"
+  },
+  "notes": [
+    "合成标签/无PDE残差项（ADR-2026-006 §3）",
+    "model=ridge（selftest 恒 ridge；gbr=sklearn GBR，XGB 同族未装）",
+    "误差表分层（剪切段/大偏航段）与 OOD 曲线出图待真实数据字段就位",
+    "online_ms 为单样本批推理时延均值"
+  ]
+}

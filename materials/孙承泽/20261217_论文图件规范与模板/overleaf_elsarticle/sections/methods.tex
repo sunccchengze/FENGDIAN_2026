@@ -70,30 +70,41 @@ leaves the training range entirely (5/13~m/s, 230/310$^\circ$, TI
 \label{subsec:pgmfs}
 The surrogate keeps the FLORIS solution as the low-fidelity stream and learns
 a residual correction from quality-gated RANS; low- and high-fidelity inputs
-use disjoint feature sets so the correction term remains identifiable (with a
-shared model class the two streams collapse and the residual correction
-degenerates to a near-zero term). In line with the project naming decision,
-the model is a physics-guided multi-fidelity surrogate (PG-MFS): with no PDE
-or momentum-residual loss it must not be called physics-informed. Present
-training labels are synthetic, so the architecture, hyperparameters, and seed
-schedule below are fixed by the training harness but not yet physically
-validated.
-\missing{architecture/hyperparameter table and validated-RANS training run
-（解锁：第四部分第 3 条）}
+use different feature sets (a low-order physics subspace for the prior,
+interaction and yaw terms for the correction) so the correction term remains
+identifiable---with an identical model class and features the two streams
+collapse and the residual correction degenerates to a near-zero term. In line
+with the project naming decision, the model is a physics-guided
+multi-fidelity surrogate (PG-MFS): with no PDE or momentum-residual loss it
+must not be called physics-informed. Present labels are model-form
+(FLORIS-GCH prior versus FLORIS-TurbOPark on the 108-case design), not RANS,
+so every trained instance reported below is explicitly labelled model-form
+tier. The realised configuration is a five-seed schedule (11, 22, 33, 44,
+55), an affine calibration $a+b\,\hat{y}_{lo}$ fitted on the
+high-fidelity training fields before the residual head, and a model core
+chosen between a ridge regression (frozen self-test) and a gradient-boosted
+regression (300 trees, depth 3, learning rate 0.05) for reported runs; the
+self-test keeps the linear core so the harness regression anchor cannot
+drift with the model swap.
+\missing{validated-RANS training run with its architecture table re-frozen
+on RANS labels（解锁：第四部分第 3 条）}
 
 \subsection{Evaluation protocol and statistics}
 \label{subsec:eval}
 Every surrogate claim is evaluated against three baselines---FLORIS lookup,
-single-fidelity MLP or Kriging, and PG-MFS---on global MAE/RMSE plus
-shear-layer and large-yaw peak errors, with out-of-distribution degradation
-curves. Reporting uses at least five independent training seeds as
-mean~$\pm$~std. Compute accounting pairs offline cost (CFD sampling plus
-training GPU-hours) against online single-sample latency with hardware and
-batch size disclosed, condensed into the break-even query count $N^*$.
-Significance testing is two-sided Wilcoxon signed-rank and paired $t$ at
-$\alpha=0.05$ with $n$ reported; no superiority language is permitted without
-a significant paired test.
-\missing{seed schedule, error tables, OOD curves, $N^*$（解锁：第四部分第 3--4 条）}
+a single-fidelity model sharing the PG-MFS correction core, and
+PG-MFS---on global MAE/RMSE plus shear-layer and large-yaw peak errors,
+with out-of-distribution degradation curves. Reporting uses at least five
+independent training seeds as mean~$\pm$~std; whole flow fields, not
+individual rows, are the unit of the train/test/OOD split. Compute
+accounting pairs offline cost (CFD sampling plus training time) against
+online single-sample latency with hardware and batch size disclosed,
+condensed into the break-even query count $N^*$. Significance testing is
+two-sided Wilcoxon signed-rank and paired $t$ at $\alpha=0.05$ with $n$
+reported; no superiority language is permitted without a significant
+paired test.
+\missing{OOD degradation curves and segmented (shear-layer / large-yaw)
+error tables on RANS labels（解锁：第四部分第 3、4 条）}
 
 \subsection{Static yaw coordination}
 \label{subsec:yaw}
@@ -101,7 +112,11 @@ The control objective maximizes farm power over the DOE conditions subject to
 yaw limits of $\pm30^\circ$, in a quasi-static setting (one steady wake per
 condition). Baselines are greedy no-yaw, FLORIS-table lookup, and a tuned PI
 controller; implementation channels are flagged explicitly (learned versus
-rule-based) in the results table. Closed-loop deep reinforcement learning is
-explicitly out of scope for this paper and deferred to follow-up work.
-\missing{greedy and FLORIS-table baseline implementations（解锁：第四部分第
-5 条）；channel-flag table from the comparison harness}
+rule-based) in the results table. The greedy and FLORIS-table baselines are
+implemented as an exhaustive yaw-grid search per flow field
+($\pm30^\circ$, $10^\circ$ steps with $5^\circ$ refinement) executed under
+each velocity model, so the table baselines double as model-form oracles.
+Closed-loop deep reinforcement learning is explicitly out of scope for this
+paper and deferred to follow-up work.
+\missing{tuned-PI baseline on the 108-case design and the channel-flag
+table from the comparison harness（解锁：第四部分第 5 条剩余部分）}

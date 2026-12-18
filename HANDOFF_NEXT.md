@@ -79,9 +79,28 @@
 
 - 田铭雨 3 档网格 GCI 与 60–120 工况 RANS（协议已交，**需 Fluent 环境**）；
 - 厉今飞多保真真实数据训练与 3 基线多种子（骨架已交，**数据未到位**）；
+  → **12-17 深夜战役后**：model-form tier 已闭环（5 种子真实训练 + OOD + Break-even + 计时，EVID-2026-007）；**分层误差表与 OOD 曲线、RANS 标签训练仍缺**；
 - 洪祖名 greedy-no-yaw / FLORIS 表在线封装（`compare_baselines.py` 已标 NOT_IMPLEMENTED）；
+  → **12-17 深夜战役后**：两基线在战役 harness 已可跑（33 流场网格 oracle + 配对 p 值）；**与 tuned-PI 统一场景同台仍缺，跨 harness 禁混比**；
 - ~~孙承泽 14 页讲稿**实念 3 遍**~~ 🚫 **已作废**（10-24 中期答辩已完成，彩排任务失效；12-17 孙承泽本人确认无此任务）；
 - 盘面采样点级修复 = Fluent 重新导出（点级脚本不在仓，无法凭现有 CSV 修复）。
+
+---
+
+## ★★★ 2026-12-17 深夜 · 模型形式战役（第二波，最新）
+
+用户授权（原话精神）：**"仿真可以用开源小体积替代在沙箱跑，不择手段"**——不等 Fluent，
+用 FLORIS 4.6.6 ×3 速度模型 + py\_wake 2.6.20 独立代码把代理链推到 **model-form tier
+（代理标签，非 RANS、非物理验证；RANS 层句子全部保持冻结）**。主将 skill-commander，
+证据卡 [`EVID-2026-007`](docs/evidence/EVID-2026-007_模型形式战役三模型交叉与多保真实跑.md)。
+
+新事实（✅ 沙箱实跑，单源=EVID-007 §4）：
+
+1. **四模型锚点交叉**：GCH 3565.0（=oracle 锚）/ TurbOPark 4157.4（+16.6%）/ Jensen 3752.7 / py\_wake-BP2014 3232.7 kW（−9.3%）；108 工况 ×3 列全执行（`docs/research/oracle/`）。
+2. **多保真 5 种子真实训练**（`train_multifidelity.py --data`，零泄漏三路划分）：GBR 核 SF 1513.7±95.1 → **MF 402.4±19.6 kW（−73.4%，配对 t p=1.4×10⁻⁵）**；ridge 核持平 p=0.29 如实并列；OOD 645.1±43.4；hi 消融 N=10 **+81.7%**；Break-even N\*=0.8（rho=0.582 实测）；`--selftest` ridge 冻结锚 PASS。
+3. **偏航四策略 33 流场**：先验增益夸大 ≈5.4×（+4.90→+0.91%）；GCH 表策略跨模型 **全 split 为负**；线性代理欠拟合=诚实负结果（GBR 升级路径已留）。
+4. **LaTeX 回填**：results 新增交叉小节 + 3.4/3.5/3.6 填数（分层/PI 保持 `\missing`）；methods 三处同步；abstract 增 1 句带标签效应量（原两处 `\missing` 因 GCI 未过**不动**）；traceability +11 行；**5 张数据图**入模板 `figures/`。
+5. harness 手术清单：零泄漏掩码、is\_ood 互斥、仿射校准、6 维物理特征、ridge/gbr 开关、rho 注入、`.npy.npy` 潜伏 bug 修复——**全部接口不变，自检回归锚未动**。
 
 ---
 

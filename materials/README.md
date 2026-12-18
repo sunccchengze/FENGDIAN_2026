@@ -75,6 +75,7 @@
 - 科研平台冻结口径：[`viz/FREEZE.md`](../viz/FREEZE.md)、[`viz/README.md`](../viz/README.md)；
 - 数字孪生运行和演示口径：[`twin/README.md`](../twin/README.md)、[`HANDOFF_NEXT.md`](../HANDOFF_NEXT.md)；
 - 软件验证证据：[`EVID-2026-001`](../docs/evidence/EVID-2026-001_twin-verify-2026-09-20.md)（仅证明本地门禁）；
+- 论文模型形式战役数字（results/abstract 引用）：[`EVID-2026-007`](../docs/evidence/EVID-2026-007_模型形式战役三模型交叉与多保真实跑.md)——标签 **代理（model-form tier）**，适用范围仅 FLORIS 系模型互比与 py\_wake 交叉，**非 RANS、非物理验证**，禁止升格表述；
 - 证据总索引：[`docs/evidence/README.md`](../docs/evidence/README.md)。
 
 ### 已有科研平台数字（仅限对应适用范围）

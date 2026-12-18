@@ -78,6 +78,7 @@
 - `GCI网格收敛性验证协议.md`：**非轮次参考**——三档网格（1.5M/3.5M/6M）GCI 判据与执行协议（2026-12-17，配套 `scripts/gci_calculator.py`）；
 - `20261217 Gemini对话.md`：**非轮次参考**——外部体检对话摘录（十二闸门判分、期刊矩阵、六周补算节奏；权威数字仍以 `docs/evidence/` 为准）；
 - `2026-12-17_论文写作现状.md`：**非轮次参考**——Paper 1 技能会议决议、进度读数、开写范围与冻结清单（起草入口在 `materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/`）；
+- 模型形式战役产物（**非轮次参考，全部代理/model-form 标签，见 `docs/evidence/EVID-2026-007`**）：`oracle/` 下 `cross_model.csv`、`model_form_doe.csv`、`model_form_rho.json`、`yaw_summary{,_split}.json`、`yaw_policies.csv`、`hi_ablation.{csv,json}`、`stats.json`；`figs/fig1..fig5.pdf`（英文+Paul Tol，模板 `figures/` 有副本）；复现脚本 `scripts/mf_campaign.py`（cross/doe/yawopt/export/hiablate）与 `scripts/mf_figs.py`；训练数据包 `materials/厉今飞/20261217_多保真训练基线/data_model_form/`；
 - [`round36_海岸真实化与远岸森林.md`](round36_海岸真实化与远岸森林.md)：R36/R37 场景与取证；
 - [`round38_残项收口与裁决.md`](round38_残项收口与裁决.md)：残项、孤儿分支和裁决；
 - [`round40_声场真实化_草地挂载_偏航执行器.md`](round40_声场真实化_草地挂载_偏航执行器.md)：R40 当前实测；

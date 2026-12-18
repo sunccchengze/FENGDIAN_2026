@@ -36,6 +36,13 @@ imposes two independent rotor-plane integrations agreeing within 2\%, a
 three-tier mesh-verification protocol with a-priori GCI bounds, a dual
 turbulence-model cross-check, and a 108-case Latin hypercube design split by
 whole flow fields into train, test, and out-of-distribution sets.
+At the model-form tier of the verification chain---high-fidelity labels
+come from a second FLORIS velocity model rather than RANS---the
+multi-fidelity chain cuts held-out RMSE from $1514\pm95$~kW to
+$402\pm20$~kW over five seeds (paired $t$ $p<10^{-4}$), while the
+model-form gap shrinks the prior's static-yaw gain from $+4.9\%$ to
+$+0.9\%$ and flips a prior-optimised policy to $-1.2\%$ under the
+higher-fidelity proxy.
 \missing{validation sentence: three-tier GCI outcome + external benchmark anchoring（解锁条件：第四部分第 1 条）}
 \missing{headline numbers: farm-power gain vs.\ baselines, surrogate error bars over
 $\ge$5 seeds, break-even query count $N^*$（解锁条件：第四部分第 1--5 条）}
