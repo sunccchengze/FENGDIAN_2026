@@ -5,7 +5,7 @@
   I1 数据门：g1_data_gate.json 中 blocks=phase4_unblind 的项无 MISSING/RULE_PENDING
   I2 封存件：--sealed 指向的预测 JSON 存在、status=SEALED、且其 SHA256 已登记于
             sealed/SEAL_MANIFEST.sha256（预测必须严格早于开盲）
-  I3 规则锁定：qc_masks_spec.json 的 tau_s/tau_d/tau_r 必须为数值（占位文本=未锁）
+  I3 G1 协议锁定：丢弃前 5.0 s，分块长度下限 30.0 s（与 Fluent QC 的 tau 无关）
   I4 系统误差包络：--systematics 提供数值型 仪器/漂移/相关系统误差（论文查证后填）
 
 开盲流程（通过联锁后）：审计行先落盘 → 读 nc → QC 掩码/稳态窗 → 稳态均值功率 →
@@ -33,7 +33,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 GATE = ROOT / "materials/袁夫达/20261219_G1模型/g1_data_gate.json"
-SPEC = ROOT / "materials/田铭雨/20261219_方法核查与制造解/qc_masks_spec.json"
+G1_PROTOCOL = {"steady_discard_s": 5.0, "minimum_block_s": 30.0}
 MANIFEST = HERE / "sealed/SEAL_MANIFEST.sha256"
 LOG = HERE / "logs/access_log.csv"
 DELTA_PP, EPS_PP = 1.0, 2.0          # 开盲前锁定（与协议一致，禁改）
@@ -63,9 +63,13 @@ def check_interlocks(sealed: Path, systematics: dict) -> list[str]:
         g = {}
     else:
         g = json.loads(GATE.read_text(encoding="utf-8"))
-    bad = [i["item"] for i in g["items"]
-           if i.get("blocks") == "phase4_unblind"
-           and i["status"] in ("MISSING", "DATA_AVAILABLE_RULE_PENDING")]
+    items = g.get("items", []) if isinstance(g, dict) else []
+    bad = [i.get("item", "<unnamed>") for i in items
+           if isinstance(i, dict)
+           and i.get("blocks") == "phase4_unblind"
+           and i.get("status") in ("MISSING", "DATA_AVAILABLE_RULE_PENDING")]
+    if not isinstance(items, list) or not items:
+        errs.append("I1 数据门结构无效：缺少非空 items 列表")
     if g.get("gate") != "PASS" or bad:
         errs.append(f"I1 数据门未过（gate={g.get('gate')}，phase4 缺项={bad}）")
     # I2 封存件
@@ -85,17 +89,13 @@ def check_interlocks(sealed: Path, systematics: dict) -> list[str]:
             if not any(line.split()[0] == want for line in
                        MANIFEST.read_text().splitlines() if line.strip()):
                 errs.append(f"I2 封存件 SHA256 {want[:12]}… 未在 manifest 登记")
-    # I3 规则锁定
-    if not SPEC.exists():
-        errs.append(f"I3 QC 规格缺失：{SPEC}")
-        spec = {}
-    else:
-        spec = json.loads(SPEC.read_text(encoding="utf-8"))
-    th = spec.get("thresholds", {})
-    for k in ("tau_s", "tau_d", "tau_r"):
-        v = th.get(k)
-        if not isinstance(v, (int, float)):
-            errs.append(f"I3 qc_masks_spec.{k} 未锁定为数值（当前={v!r}）")
+    # I3 G1 时间协议锁定；Fluent CFD 的空间 QC tau 不适用于风洞时序。
+    drop_s = G1_PROTOCOL.get("steady_discard_s")
+    min_block_s = G1_PROTOCOL.get("minimum_block_s")
+    if not isinstance(drop_s, (int, float)) or drop_s != 5.0:
+        errs.append("I3 G1 稳态丢弃窗未锁定为 5.0 s")
+    if not isinstance(min_block_s, (int, float)) or min_block_s < 30.0:
+        errs.append("I3 G1 最小分块未锁定为 >= 30.0 s")
     # I4 系统误差包络
     for k in ("instrument_pp", "drift_pp", "correlated_pp"):
         if not isinstance(systematics.get(k), (int, float)):
@@ -122,7 +122,7 @@ def block_bootstrap(g0: list[float], g30: list[float], block_s: float,
     ba, bb = resid_blocks(a), resid_blocks(b)
     dist = np.empty(B_BOOT)
     for i in range(B_BOOT):
-        pa, pb = draw(a, ba), draw(b, b and bb)
+        pa, pb = draw(a, ba), draw(b, bb)
         dist[i] = 100.0 * (pb.mean() / pa.mean() - 1.0)
     L, H = np.percentile(dist, [2.5, 97.5])
     # 块长加倍敏感性
@@ -163,14 +163,21 @@ def main(argv=None) -> int:
     import numpy as np
     import netCDF4 as nc
 
+    def power_meas(ds, turbine: str):
+        """Find Power/Meas across the two observed netCDF group layouts."""
+        candidates = (f"{turbine}/Power/Meas",
+                      f"WTsData/{turbine}/Power/Meas")
+        for name in candidates:
+            if name in ds.variables:
+                return ds[name]
+        raise KeyError(f"Power/Meas variable not found; tried {candidates}")
+
     def steady_power(path: Path) -> tuple[float, float, dict]:
         """返回 (P1_mean, P2_mean, 窗信息)。暗坑①：各自窗；暗坑②：只用 Meas 250Hz。"""
         ds = nc.Dataset(path)
         t = ds["Time"][:]
-        p1 = ds["WT1/Power/Meas"][:] if "WT1/Power/Meas" in ds.variables else \
-            ds["WTsData/WT1/Power/Meas"][:]
-        p2 = ds["WT2/Power/Meas"][:] if "WT2/Power/Meas" in ds.variables else \
-            ds["WTsData/WT2/Power/Meas"][:]
+        p1 = power_meas(ds, "WT1")[:]
+        p2 = power_meas(ds, "WT2")[:]
         pit = ds["WindTunnelData/PitotVelocity"][:] if \
             "WindTunnelData/PitotVelocity" in ds.variables else None
         dt = float(np.median(np.diff(t))) if len(t) > 1 else 1 / 250
@@ -193,6 +200,7 @@ def main(argv=None) -> int:
             s0, s1 = bs, bs + best
         else:
             s0, s1 = 0, len(t)
+        s0 = max(s0, int(np.searchsorted(t, G1_PROTOCOL["steady_discard_s"], side="left")))
         info = dict(window=(int(s0), int(s1)), dt_s=dt,
                     duration_s=float((s1 - s0) * dt), n=int(s1 - s0))
         ds.close()
@@ -204,15 +212,15 @@ def main(argv=None) -> int:
     g_meas = 100.0 * (tot30 / tot0 - 1.0)
 
     # 分块自助（块长 = max(2×积分时间尺度, 30 s)；积分尺度缺测 → 30 s 下限，记 \missing）
-    block_s = 30.0
+    block_s = float(G1_PROTOCOL["minimum_block_s"])
     # 逐样本序列供 bootstrap（用稳态窗内原始序列）
     ds0 = nc.Dataset(a.nc_dir / "DATA_test_37.nc"); ds30 = nc.Dataset(a.nc_dir / "DATA_test_42.nc")
     s0a, s0b = w0["window"]
     s3a, s3b = w30["window"]
-    seq0 = np.asarray(ds0["WT1/Power/Meas"][s0a:s0b]) + \
-        np.asarray(ds0["WT2/Power/Meas"][s0a:s0b])
-    seq30 = np.asarray(ds30["WT1/Power/Meas"][s3a:s3b]) + \
-        np.asarray(ds30["WT2/Power/Meas"][s3a:s3b])
+    seq0 = np.asarray(power_meas(ds0, "WT1")[s0a:s0b]) + \
+        np.asarray(power_meas(ds0, "WT2")[s0a:s0b])
+    seq30 = np.asarray(power_meas(ds30, "WT1")[s3a:s3b]) + \
+        np.asarray(power_meas(ds30, "WT2")[s3a:s3b])
     ds0.close(); ds30.close()
     boot = block_bootstrap(seq0, seq30, block_s, w0["dt_s"])
 

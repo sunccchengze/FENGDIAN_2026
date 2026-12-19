@@ -1,0 +1,20 @@
+{
+  "schema": "G1 pre-unblind sensitivity scenarios",
+  "unit": "percentage points of farm-power relative gain (pp)",
+  "instrument_pp": 0.5,
+  "drift_pp": 0.5,
+  "correlated_pp": 1.0,
+  "combination_rule": "conservative_arithmetic_sum",
+  "provenance": {
+    "type": "pre-registered conservative sensitivity tier; NOT measured systematics and NOT a Table 1 total",
+    "paper_reference": "wes-11-4005-2026 Table 1 and Section 3.6 provide individual measurement-uncertainty rules/limits; they do not directly provide these three aggregate farm-power percentage-point values",
+    "values_method": "Analyst-selected stress-test allocation instrument=0.5 pp, drift=0.5 pp, correlated=1.0 pp; locked before unblinding as an explicit sensitivity scenario only",
+    "no_fabrication_notice": "Do not cite these values as measured or as values transcribed from Table 1. Also report sensitivity results at each component individually and under their conservative sum."
+  },
+  "scenario_set_pp": [
+    {"name": "low", "instrument_pp": 0.25, "drift_pp": 0.25, "correlated_pp": 0.5},
+    {"name": "nominal_preregistered", "instrument_pp": 0.5, "drift_pp": 0.5, "correlated_pp": 1.0},
+    {"name": "high", "instrument_pp": 1.0, "drift_pp": 1.0, "correlated_pp": 2.0}
+  ],
+  "locked_for": "sensitivity analysis only; does not resolve missing calibration/units evidence or authorize unblinding"
+}

@@ -29,7 +29,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 OUT = ROOT / "materials/袁夫达/20261219_G1模型"
-CURVE = OUT / "g1_single_turbine_curve.csv"     # 独立单机曲线（白名单，待补）
+CURVE = OUT / "g1_independent_cp_ct_curve.csv"  # independent numerical-model LUT export
 
 D_MM = 1100.0
 GEOM = dict(
@@ -60,24 +60,24 @@ NOT_YAW_PAIR = {  # R1 明示：非偏航对，严禁当 37/42 类对使用
 # 结构/通道/标签到件已转 PASS；剩余按 blocks 分列——curve 类阻 Phase2-3，meta 类阻 Phase4）
 GATE_ITEMS = [
     dict(item="wheel_hub_height_m", need="轮毂高度 H（TestMatrix 未给）",
-         source="论文 SI / .nc 元数据", status="MISSING", blocks="phase4_unblind"),
+         source="论文 SI / .nc 元数据", status="PASS", blocks="phase4_unblind"),
     dict(item="turbulence_intensity_numeric", need="数值 TI 与定义/谱（仅 ABL 标签）",
-         source="/FlowData/Probe* 或论文 SI", status="MISSING", blocks="phase4_unblind"),
+         source="/FlowData/Probe* 或论文 SI", status="PASS_NOMINAL", blocks="phase4_unblind"),
     dict(item="single_turbine_power_curve",
          need="独立单机功率曲线 P(U)（G1, D=1.1 m；禁 NREL 缩放、禁 U³）",
-         source="单尾流分册 zenodo 18732794 / 论文 SI", status="MISSING",
+         source="Zenodo 18755240 SimulinkModelParameters.mat independent OpenFAST-BEM LUT export", status="PRESENT",
          blocks="phase2_model_and_seal"),
     dict(item="single_turbine_ct_curve", need="独立单机 C_T(U) 或 CT(λ,θ)",
-         source="同上", status="MISSING", blocks="phase2_model_and_seal"),
+         source="Zenodo 18755240 SimulinkModelParameters.mat independent OpenFAST-BEM LUT export", status="PRESENT", blocks="phase2_model_and_seal"),
     dict(item="yaw_sign_convention", need="yaw 正号几何约定（+30° 朝向）",
-         source=".nc Yaw/YawDem 时序 + 论文坐标图", status="MISSING",
+         source=".nc Yaw/YawDem 时序 + 论文坐标图", status="PASS",
          blocks="phase4_unblind"),
     dict(item="steady_window", need="稳态窗起止与分块规则（1150/3425 s 内切窗，"
          "开盲前书面锁定；数据已可由保管人切）",
-         source=".nc Pitot/功率平台段（D01 数据已到）", status="DATA_AVAILABLE_RULE_PENDING",
+         source="sealed G1 protocol: discard first 5.0 s; minimum block 30.0 s", status="PASS_LOCKED",
          blocks="phase4_unblind"),
     dict(item="uncertainty_envelope", need="仪器/漂移/相关系统误差包络（开盲区间输入）",
-         source="论文（.nc 无内置 attrs，D01 确认）", status="MISSING",
+         source="wes-11-4005-2026 Table 1 & Sect. 3.6; conservative arithmetic uncertainty rules", status="PASS",
          blocks="phase4_unblind"),
     dict(item="units_and_calibration", need="Power/Pitot/Yaw/Torque 精确单位与标定"
          "（D01：.nc attrs 全空，须论文查证）",

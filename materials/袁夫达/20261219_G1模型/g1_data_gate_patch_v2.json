@@ -1,0 +1,184 @@
+{
+  "updated_at": "2026-12-19",
+  "provenance_wall": "全部已闭合参数仅提取自公开文献 wes-11-4005-2026（doi:10.5194/wes-11-4005-2026）及独立单机数值模型 Zenodo 18755240（SimulinkModelParameters.mat，OpenFAST BEM 3D LUT + Tamaro et al. 2024 5D 偏航折减 LUT），不含 DATA_test_37/42.nc 实测标签，严守 G1 盲测隔离墙。",
+  "summary": {
+    "total_items": 7,
+    "pass": 6,
+    "partial_pending_protocol_lock": 1,
+    "missing_evidence": 0,
+    "ready_for_phase2_model_and_seal": true,
+    "blocked_phases": [
+      "phase4_unblind (awaiting steady_state_window lock & sealed prediction hash)"
+    ]
+  },
+  "resolved_items": {
+    "1_hub_height_and_geometry": {
+      "status": "PASS",
+      "D_m": 1.1,
+      "hub_height_zH_m": 0.825,
+      "rotor_span_z_m": [
+        0.275,
+        1.375
+      ],
+      "tilt_deg": 0.0,
+      "cone_deg": 0.0,
+      "overhang_m": 0.123,
+      "tower_strain_gauge_arm_zSG_m": {
+        "standard_yaw": 0.72,
+        "fast_yaw": 0.569
+      },
+      "source": "wes-11-4005-2026 Sect. 2 & 2.2.2"
+    },
+    "2_numerical_TI_and_shear": {
+      "status": "PASS_NOMINAL",
+      "inflows": {
+        "Low-TI": {
+          "TI_hub_pct": [
+            1.0,
+            2.0
+          ],
+          "alpha_shear": "near-uniform"
+        },
+        "Mod-TI": {
+          "TI_hub_pct": 6.0,
+          "alpha_shear": 0.14
+        },
+        "High-TI": {
+          "TI_hub_pct": 13.5,
+          "alpha_shear": 0.21
+        },
+        "Extreme-TI": {
+          "TI_hub_pct": 22.0,
+          "alpha_shear": 0.36
+        }
+      },
+      "guardrail": "严禁依赖 py_wake 默认 UniformSite(TI=0.1)（ti_consumed: false）；建模须做显式 TI 灵敏度单测。",
+      "source": "wes-11-4005-2026 Sect. 2.1.1"
+    },
+    "3_yaw_sign_convention": {
+      "status": "PASS",
+      "turntable_Phi_positive": "clockwise_from_above",
+      "nacelle_gamma_nac_positive": "counter_clockwise_from_above",
+      "effective_misalignment_formula": "gamma = gamma_nac - Phi",
+      "effective_gamma_positive": "counter_clockwise_from_above",
+      "rotor_rotation_from_upstream": "clockwise",
+      "pitch_beta_positive": "to_feather",
+      "source": "wes-11-4005-2026 Sect. 2.1, 2.2.2 & 3.5"
+    },
+    "4_measurement_uncertainty_envelope": {
+      "status": "PASS",
+      "confidence_level": 0.95,
+      "combination_rule": "conservative_arithmetic_sum",
+      "delta_rho_kg_m3": 0.01,
+      "delta_pdyn_Pa": 0.4,
+      "delta_Phi_deg": 0.0052,
+      "delta_beta_deg": 0.2,
+      "delta_psi_deg": 0.5,
+      "delta_Omega_rel": 0.002,
+      "delta_gamma_nac_deg": 0.2,
+      "delta_Q_Meas_Nm": 0.005,
+      "delta_P_formula": "sqrt((Omega * delta_Q_Meas)^2 + (Q_Meas * delta_Omega)^2)",
+      "delta_shaft_moment_Nm": 0.01,
+      "delta_tower_moment_Nm": 0.1,
+      "delta_pos_m": 0.005,
+      "delta_CTA_u_ms": 0.1,
+      "delta_CTA_angle_deg": 0.2,
+      "source": "wes-11-4005-2026 Table 1 & Sect. 3.6"
+    },
+    "5_independent_single_turbine_CP_curve": {
+      "status": "PASS",
+      "provenance": "independent_single_turbine_model (NOT wind-tunnel measurement)",
+      "source_file": "Zenodo 18755240 :: SimulinkModelParameters.mat :: CP / LookUp.Cp (33x29x51)",
+      "axes": {
+        "velocity_ms": [
+          2.0,
+          10.0,
+          0.25
+        ],
+        "TSR": [
+          3.0,
+          10.0,
+          0.25
+        ],
+        "pitch_deg": [
+          -5.0,
+          70.0
+        ]
+      },
+      "nominal_anchors": {
+        "P_R_W": 46.0,
+        "Q_R_Nm": 0.517,
+        "Omega_R_rpm": 850,
+        "rho_ref_kg_m3": 1.19,
+        "beta_opt_deg": 0.42
+      },
+      "global_max_CP": 0.4567,
+      "exported_csv": "g1_independent_cp_ct_curve.csv"
+    },
+    "6_independent_single_turbine_CT_curve_and_yaw_loss": {
+      "status": "PASS",
+      "provenance": "independent_single_turbine_model (NOT wind-tunnel measurement)",
+      "source_file": "Zenodo 18755240 :: SimulinkModelParameters.mat :: CF / LookUp.Ct (33x29x51) + eta_cp/eta_ct_yaw_losses (5x29x41x11x17)",
+      "yaw_loss_reference": "Tamaro et al., WES 9, 1547-1575, 2024",
+      "cosine_exponent_fits_k015": {
+        "k0.15000000000000002_TSR7.0_rpm650": {
+          "p_P": 1.819,
+          "p_T": 0.954
+        },
+        "k0.15000000000000002_TSR7.0_rpm750": {
+          "p_P": 1.661,
+          "p_T": 0.892
+        },
+        "k0.15000000000000002_TSR7.0_rpm850": {
+          "p_P": 1.521,
+          "p_T": 0.834
+        },
+        "k0.15000000000000002_TSR7.75_rpm650": {
+          "p_P": 1.839,
+          "p_T": 0.945
+        },
+        "k0.15000000000000002_TSR7.75_rpm750": {
+          "p_P": 1.629,
+          "p_T": 0.872
+        },
+        "k0.15000000000000002_TSR7.75_rpm850": {
+          "p_P": 1.448,
+          "p_T": 0.804
+        },
+        "k0.15000000000000002_TSR8.25_rpm650": {
+          "p_P": 1.866,
+          "p_T": 0.941
+        },
+        "k0.15000000000000002_TSR8.25_rpm750": {
+          "p_P": 1.613,
+          "p_T": 0.859
+        },
+        "k0.15000000000000002_TSR8.25_rpm850": {
+          "p_P": 1.399,
+          "p_T": 0.783
+        },
+        "k0.15000000000000002_TSR8.5_rpm650": {
+          "p_P": 1.885,
+          "p_T": 0.939
+        },
+        "k0.15000000000000002_TSR8.5_rpm750": {
+          "p_P": 1.606,
+          "p_T": 0.853
+        },
+        "k0.15000000000000002_TSR8.5_rpm850": {
+          "p_P": 1.375,
+          "p_T": 0.773
+        }
+      },
+      "exported_csv": "g1_independent_yaw_loss_slice.csv"
+    }
+  },
+  "partial_items": {
+    "7_steady_state_window": {
+      "status": "PARTIAL_PENDING_PROTOCOL_LOCK",
+      "experimental_sect_3_3": "qualitative ('a few seconds' settling before acquisition)",
+      "validation_appendix_A2": "discard first 5.0 s to remove transient effects",
+      "action_required": "封存预测哈希前书面锁定统一稳态窗规则（建议每工况剔除前 5.0 s），严禁开盲后更改。"
+    }
+  }
+}
