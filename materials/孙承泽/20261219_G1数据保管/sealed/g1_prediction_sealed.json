@@ -1,0 +1,147 @@
+{
+  "status": "SEALED",
+  "g_hat_pp": -0.948251,
+  "rule_choice": "0",
+  "model": "FLORIS 4.7; Gaussian velocity + Crespo-Hernandez turbulence; Gaussian deflection",
+  "input": {
+    "D_m": 1.1,
+    "hub_height_m": 0.825,
+    "spacing_m": 5.5,
+    "wind_speed_m_s": 5.73,
+    "rho_kg_m3": 1.19,
+    "TI_nominal": 0.135,
+    "shear_alpha": 0.21,
+    "yaw_cases_deg": [
+      0.0,
+      30.0
+    ],
+    "rotor_speed_rpm_interpolated": 820.7360000000001
+  },
+  "primary_results": {
+    "0": {
+      "P1_W": 42.93177101247731,
+      "P2_W": 20.461537758064775,
+      "farm_W": 63.39330877054209,
+      "TI_effective": [
+        0.13510676278450984,
+        0.1677906249195373
+      ],
+      "yaw_lut_factors": {
+        "eta_cp": 1.0,
+        "eta_ct": 1.0
+      },
+      "rpm_at_inflow": 820.7360000000001
+    },
+    "30": {
+      "P1_W": 35.05203357670956,
+      "P2_W": 27.740147573614962,
+      "farm_W": 62.792181150324524,
+      "TI_effective": [
+        0.14688714261872993,
+        0.1629399258209268
+      ],
+      "yaw_lut_factors": {
+        "eta_cp": 0.816459064,
+        "eta_ct": 0.8848687168
+      },
+      "rpm_at_inflow": 820.7360000000001
+    }
+  },
+  "alternative_models": {
+    "cc+gauss": {
+      "yaw0": {
+        "P1_W": 42.93177101247731,
+        "P2_W": 15.571771358413464,
+        "farm_W": 58.50354237089078,
+        "TI_effective": [
+          0.13505338139225492,
+          0.1676919299879217
+        ],
+        "yaw_lut_factors": {
+          "eta_cp": 1.0,
+          "eta_ct": 1.0
+        },
+        "rpm_at_inflow": 820.7360000000001
+      },
+      "yaw30": {
+        "P1_W": 35.05203357670956,
+        "P2_W": 23.76368269241219,
+        "farm_W": 58.81571626912175,
+        "TI_effective": [
+          0.15622764216884896,
+          0.16611614746050113
+        ],
+        "yaw_lut_factors": {
+          "eta_cp": 0.816459064,
+          "eta_ct": 0.8848687168
+        },
+        "rpm_at_inflow": 820.7360000000001
+      },
+      "g_hat_pp": 0.5335982841037312
+    },
+    "gauss+jimenez": {
+      "yaw0": {
+        "P1_W": 42.93177101247731,
+        "P2_W": 20.461539511374884,
+        "farm_W": 63.39331052385219,
+        "TI_effective": [
+          0.13510676278450984,
+          0.16779062491550675
+        ],
+        "yaw_lut_factors": {
+          "eta_cp": 1.0,
+          "eta_ct": 1.0
+        },
+        "rpm_at_inflow": 820.7360000000001
+      },
+      "yaw30": {
+        "P1_W": 35.05203357670956,
+        "P2_W": 32.38761344829422,
+        "farm_W": 67.43964702500378,
+        "TI_effective": [
+          0.14688714261872993,
+          0.1626170681869043
+        ],
+        "yaw_lut_factors": {
+          "eta_cp": 0.816459064,
+          "eta_ct": 0.8848687168
+        },
+        "rpm_at_inflow": 820.7360000000001
+      },
+      "g_hat_pp": 6.382907703848528
+    }
+  },
+  "TI_sensitivity": {
+    "0.1": {
+      "yaw0_farm_W": 58.7803234952393,
+      "yaw30_farm_W": 61.17757159687265,
+      "g_hat_pp": 4.078317299202183,
+      "downstream_effective_TI_yaw0": 0.1391365852223289
+    },
+    "0.135": {
+      "yaw0_farm_W": 63.39330877054209,
+      "yaw30_farm_W": 62.792181150324524,
+      "g_hat_pp": -0.9482508988344573,
+      "downstream_effective_TI_yaw0": 0.1677906249195373
+    },
+    "0.22": {
+      "yaw0_farm_W": 71.22547609980246,
+      "yaw30_farm_W": 67.09859020041374,
+      "g_hat_pp": -5.794114866436351,
+      "downstream_effective_TI_yaw0": 0.24358791932171434
+    }
+  },
+  "provenance": {
+    "single_turbine_power_ct": "independent G1 numerical OpenFAST-BEM LUT export, Zenodo 18755240; not wind-tunnel measurements",
+    "yaw_factors": "independent single-turbine 5D LUT, Zenodo 18755240; k=0.15, TSR=8.25, pitch=0.5 deg, rpm linearly interpolated; no extrapolation",
+    "TI_and_shear": "user-provided gate patch: High-TI nominal 13.5%, shear alpha=0.21; sensitivity 10% and 22%",
+    "unavailable_model_note": "FLORIS 4.7 does not expose a model named GCH; primary uses its Gauss velocity model with Crespo-Hernandez turbulence. CC velocity and Jimenez deflection are reported as alternatives, not mislabelled GCH."
+  },
+  "assumptions": [
+    "CSV nominal power/thrust curves are interpolated on wind speed; pitch/TSR schedule from the CSV is used as supplied.",
+    "Yaw LUT is available only at selected RPM values; linear RPM interpolation at target U is used, and factors are held across the turbine power/thrust curve for the 30-degree operating case.",
+    "FLORIS steady-state farm model; no dynamic controller, tower/drivetrain response, or experimental labels used.",
+    "This is a sealed model forecast under the specified FLORIS model, not a validation result and not a claim that FLORIS GCH was run."
+  ],
+  "blind_data_access": "DATA_test_37/42.nc not opened or read"
+}
