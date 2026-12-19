@@ -464,7 +464,7 @@ def cmd_sameswitch(_):
         model_effect_tp_vs_gch_default_pct=dict(mean=float(mf.mean()), max_abs=float(abs(mf).max())),
         model_effect_tp_vs_gch_sameswitch_pct=dict(mean=float(mf_ss.mean()), max_abs=float(abs(mf_ss).max())),
         anchors=anchors,
-        ms_per_case=t,
+        s_per_case=t,  # 秒/例（dt=Δt/n；勿再写 ms_per_case——键名须与单位一致）
         note=("R1 T-YFD-01 同开关对照：GCH同开关=关二级偏转/横流/偏航附加恢复，"
               "与 TurbOPark 可用开关集一致；代理层口径，非 RANS"))
     (OUTD / "sameswitch_summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False))
