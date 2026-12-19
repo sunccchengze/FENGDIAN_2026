@@ -63,9 +63,13 @@ def check_interlocks(sealed: Path, systematics: dict) -> list[str]:
         g = {}
     else:
         g = json.loads(GATE.read_text(encoding="utf-8"))
-    bad = [i["item"] for i in g["items"]
-           if i.get("blocks") == "phase4_unblind"
-           and i["status"] in ("MISSING", "DATA_AVAILABLE_RULE_PENDING")]
+    items = g.get("items", []) if isinstance(g, dict) else []
+    bad = [i.get("item", "<unnamed>") for i in items
+           if isinstance(i, dict)
+           and i.get("blocks") == "phase4_unblind"
+           and i.get("status") in ("MISSING", "DATA_AVAILABLE_RULE_PENDING")]
+    if not isinstance(items, list) or not items:
+        errs.append("I1 数据门结构无效：缺少非空 items 列表")
     if g.get("gate") != "PASS" or bad:
         errs.append(f"I1 数据门未过（gate={g.get('gate')}，phase4 缺项={bad}）")
     # I2 封存件
@@ -122,7 +126,7 @@ def block_bootstrap(g0: list[float], g30: list[float], block_s: float,
     ba, bb = resid_blocks(a), resid_blocks(b)
     dist = np.empty(B_BOOT)
     for i in range(B_BOOT):
-        pa, pb = draw(a, ba), draw(b, b and bb)
+        pa, pb = draw(a, ba), draw(b, bb)
         dist[i] = 100.0 * (pb.mean() / pa.mean() - 1.0)
     L, H = np.percentile(dist, [2.5, 97.5])
     # 块长加倍敏感性
@@ -163,14 +167,21 @@ def main(argv=None) -> int:
     import numpy as np
     import netCDF4 as nc
 
+    def power_meas(ds, turbine: str):
+        """Find Power/Meas across the two observed netCDF group layouts."""
+        candidates = (f"{turbine}/Power/Meas",
+                      f"WTsData/{turbine}/Power/Meas")
+        for name in candidates:
+            if name in ds.variables:
+                return ds[name]
+        raise KeyError(f"Power/Meas variable not found; tried {candidates}")
+
     def steady_power(path: Path) -> tuple[float, float, dict]:
         """返回 (P1_mean, P2_mean, 窗信息)。暗坑①：各自窗；暗坑②：只用 Meas 250Hz。"""
         ds = nc.Dataset(path)
         t = ds["Time"][:]
-        p1 = ds["WT1/Power/Meas"][:] if "WT1/Power/Meas" in ds.variables else \
-            ds["WTsData/WT1/Power/Meas"][:]
-        p2 = ds["WT2/Power/Meas"][:] if "WT2/Power/Meas" in ds.variables else \
-            ds["WTsData/WT2/Power/Meas"][:]
+        p1 = power_meas(ds, "WT1")[:]
+        p2 = power_meas(ds, "WT2")[:]
         pit = ds["WindTunnelData/PitotVelocity"][:] if \
             "WindTunnelData/PitotVelocity" in ds.variables else None
         dt = float(np.median(np.diff(t))) if len(t) > 1 else 1 / 250
@@ -209,10 +220,10 @@ def main(argv=None) -> int:
     ds0 = nc.Dataset(a.nc_dir / "DATA_test_37.nc"); ds30 = nc.Dataset(a.nc_dir / "DATA_test_42.nc")
     s0a, s0b = w0["window"]
     s3a, s3b = w30["window"]
-    seq0 = np.asarray(ds0["WT1/Power/Meas"][s0a:s0b]) + \
-        np.asarray(ds0["WT2/Power/Meas"][s0a:s0b])
-    seq30 = np.asarray(ds30["WT1/Power/Meas"][s3a:s3b]) + \
-        np.asarray(ds30["WT2/Power/Meas"][s3a:s3b])
+    seq0 = np.asarray(power_meas(ds0, "WT1")[s0a:s0b]) + \
+        np.asarray(power_meas(ds0, "WT2")[s0a:s0b])
+    seq30 = np.asarray(power_meas(ds30, "WT1")[s3a:s3b]) + \
+        np.asarray(power_meas(ds30, "WT2")[s3a:s3b])
     ds0.close(); ds30.close()
     boot = block_bootstrap(seq0, seq30, block_s, w0["dt_s"])
 
