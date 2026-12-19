@@ -64,6 +64,11 @@ ax.text(0.5, 0.963,
         "协同 energy-cfd-vvuq-auditor, sciml-surrogate-auditor, "
         "premortem-redteam] ｜ 2026-12-17",
         fontsize=9.8, ha="center", va="top", color="#444444")
+ax.text(0.5, 0.938,
+        "〔ADR-2026-007 · 2026-12-19〕原申报书路径（S4 MADDPG 双模式 / "
+        "twin_viz 实时线）已冻结、不再作为主线：主线 = 三轨重构 + G1 盲测 + "
+        "决策基线（MADDPG 仅留 Paper 2 归档，见归档清单）",
+        fontsize=10.2, ha="center", va="top", color="#AA3377", weight="bold")
 
 # ---------- 研究内容带 ----------
 rcs = [
@@ -74,7 +79,7 @@ rcs = [
      C["warn"], C["warnfill"]),
     ("研究内容②  偏航角实时优化控制",
      "指标：输入风况→自动输出各机最优偏航角，全场发电提升\n"
-     "状态：部分·代理层 —— 静态协同[已完成]（四策略33流场，p 值全算）\n"
+     "状态：部分·代理层 —— 静态协同[已完成]（四策略33流场；跨流 p 值按 R-4 撤回）\n"
      "动态实时 / PPO 单机 → S4·Paper 2 口径",
      C["warn"], C["warnfill"]),
     ("研究内容③  基于功率需求的线上运维系统",
@@ -117,8 +122,8 @@ stages = [
         right=("部分 · 命名与标签已纠偏",
                "[部分] PPO 单机[已完成]（合成标签口径）；PINN 因无 PDE 残差\n"
                "判否 → 改名 PG-MFS（ADR-006）\n"
-               "[已完成] 模型形式战役：5 种子真实训练 + OOD + Break-even\n"
-               "（代理层，EVID-2026-007）",
+               "[已完成] 模型形式战役：5 种子真实训练 + OOD + 成本台账\n"
+               "（原 Break-even 启发式已撤回·R-5；EVID-2026-007）",
                C["warn"], C["warnfill"]),
         flag="偏离②  申报书“代理PINN”→实际 PG-MFS（结题口径需确认）"),
     dict(

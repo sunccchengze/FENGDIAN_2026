@@ -1,0 +1,7 @@
+estimator,truth,value_pct,n_flows,note
+total_ratio,GCH,4.902,33,总量比=ΣP_table/ΣP_greedy−1（能量口径）
+group_mean,GCH,7.046,33,组均值=33 个流场增益的算术平均（等权口径）
+aep_windrose,GCH,,33,风玫瑰加权 AEP：**频率权重表缺失 → \missing**（待各风向/风速频率表；不得用等权冒充）
+total_ratio,TP,-1.164,33,总量比=ΣP_table/ΣP_greedy−1（能量口径）
+group_mean,TP,-2.464,33,组均值=33 个流场增益的算术平均（等权口径）
+aep_windrose,TP,,33,风玫瑰加权 AEP：**频率权重表缺失 → \missing**（待各风向/风速频率表；不得用等权冒充）

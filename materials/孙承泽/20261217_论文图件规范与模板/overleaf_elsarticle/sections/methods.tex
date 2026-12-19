@@ -35,7 +35,11 @@ export schema.
 Rotor and wake quantities are extracted only through gated procedures. First,
 two independent integrations of the rotor plane---a surface-integration route
 and a grid re-sampling route---must agree within 2\%; on the present
-verification case the maximum mutual difference is 1.295\%. Second, probe-level
+verification case the maximum mutual difference is 1.295\%. This gates the
+integration step only---two integrators fed the same sampled points would
+also agree---so sampling correctness is validated separately by
+manufactured-field tests (constant, linear, parabolic-translation and
+rotation invariance), reported alongside this verification case. Second, probe-level
 sanity checks reject out-of-range velocities and duplicated neighbouring
 probes; an automated export validator enforces both classes of checks and
 scores 27 passes / 22 failures on the pre-repair export, which is therefore
@@ -99,10 +103,14 @@ independent training seeds as mean~$\pm$~std; whole flow fields, not
 individual rows, are the unit of the train/test/OOD split. Compute
 accounting pairs offline cost (CFD sampling plus training time) against
 online single-sample latency with hardware and batch size disclosed,
-condensed into the break-even query count $N^*$. Significance testing is
-two-sided Wilcoxon signed-rank and paired $t$ at $\alpha=0.05$ with $n$
-reported; no superiority language is permitted without a significant
-paired test.
+condensed into the offline/online cost ledger
+$F_{\mathrm{proxy}}+N\,c_{\mathrm{proxy}} \le F_{\mathrm{direct}}+N\,c_{\mathrm{direct}}$
+with any break-even query count $N^{*}$ read off that ledger (hardware,
+wall-clock, core-hours and assumed engineering hours as separate
+columns). Cross-flow significance testing is not used: uncertainty is
+reported as seed spread (mean $\pm$ std over five seeds) and as
+per-flow / physical-group loss tables, never as $p$-values across
+flows, and no superiority language is attached to such tables.
 \missing{OOD degradation curves and segmented (shear-layer / large-yaw)
 error tables on RANS labels（解锁：第四部分第 3、4 条）}
 

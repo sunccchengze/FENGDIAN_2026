@@ -1,0 +1,63 @@
+{
+ "n_cases": 108,
+ "switch_effect_pct": {
+  "mean": 0.5573410134551298,
+  "max_abs": 5.875718366164295
+ },
+ "model_effect_tp_vs_gch_default_pct": {
+  "mean": 1.6866890496693543,
+  "max_abs": 37.78091525550013
+ },
+ "model_effect_tp_vs_gch_sameswitch_pct": {
+  "mean": 2.280478924289309,
+  "max_abs": 37.98459089678525
+ },
+ "anchors": [
+  {
+   "model": "gch_default",
+   "yaw": "0",
+   "pfarm": 3565031.4327401984
+  },
+  {
+   "model": "gch_sameswitch",
+   "yaw": "0",
+   "pfarm": 3561822.627621266
+  },
+  {
+   "model": "tp",
+   "yaw": "0",
+   "pfarm": 4157384.03636912
+  },
+  {
+   "model": "gch_default",
+   "yaw": "15",
+   "pfarm": 3660276.58477312
+  },
+  {
+   "model": "gch_sameswitch",
+   "yaw": "15",
+   "pfarm": 3581253.327049901
+  },
+  {
+   "model": "tp",
+   "yaw": "15",
+   "pfarm": 4099298.2858193824
+  },
+  {
+   "model": "pywake_BP2014_Jimenez",
+   "yaw": "15",
+   "pfarm": 3277225.5045072455
+  },
+  {
+   "model": "pywake_BP2014_Jimenez",
+   "yaw": "0",
+   "pfarm": 3232705.346680183
+  }
+ ],
+ "s_per_case": {
+  "gch_default": 0.00034053719444407897,
+  "gch_sameswitch": 9.898499074215242e-05,
+  "tp": 0.0001218711481480265
+ },
+ "note": "R1 T-YFD-01 同开关对照：GCH同开关=关二级偏转/横流/偏航附加恢复，与 TurbOPark 可用开关集一致；代理层口径，非 RANS"
+}

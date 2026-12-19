@@ -1,0 +1,141 @@
+{
+ "gate": "FAIL",
+ "n_missing": 7,
+ "blocked_phases": [
+  "phase2_model_and_seal",
+  "phase4_unblind"
+ ],
+ "items": [
+  {
+   "item": "wheel_hub_height_m",
+   "need": "轮毂高度 H（TestMatrix 未给）",
+   "source": "论文 SI / .nc 元数据",
+   "status": "MISSING",
+   "blocks": "phase4_unblind"
+  },
+  {
+   "item": "turbulence_intensity_numeric",
+   "need": "数值 TI 与定义/谱（仅 ABL 标签）",
+   "source": "/FlowData/Probe* 或论文 SI",
+   "status": "MISSING",
+   "blocks": "phase4_unblind"
+  },
+  {
+   "item": "single_turbine_power_curve",
+   "need": "独立单机功率曲线 P(U)（G1, D=1.1 m；禁 NREL 缩放、禁 U³）",
+   "source": "单尾流分册 zenodo 18732794 / 论文 SI",
+   "status": "MISSING",
+   "blocks": "phase2_model_and_seal"
+  },
+  {
+   "item": "single_turbine_ct_curve",
+   "need": "独立单机 C_T(U) 或 CT(λ,θ)",
+   "source": "同上",
+   "status": "MISSING",
+   "blocks": "phase2_model_and_seal"
+  },
+  {
+   "item": "yaw_sign_convention",
+   "need": "yaw 正号几何约定（+30° 朝向）",
+   "source": ".nc Yaw/YawDem 时序 + 论文坐标图",
+   "status": "MISSING",
+   "blocks": "phase4_unblind"
+  },
+  {
+   "item": "steady_window",
+   "need": "稳态窗起止与分块规则（1150/3425 s 内切窗，开盲前书面锁定；数据已可由保管人切）",
+   "source": ".nc Pitot/功率平台段（D01 数据已到）",
+   "status": "DATA_AVAILABLE_RULE_PENDING",
+   "blocks": "phase4_unblind"
+  },
+  {
+   "item": "uncertainty_envelope",
+   "need": "仪器/漂移/相关系统误差包络（开盲区间输入）",
+   "source": "论文（.nc 无内置 attrs，D01 确认）",
+   "status": "MISSING",
+   "blocks": "phase4_unblind"
+  },
+  {
+   "item": "units_and_calibration",
+   "need": "Power/Pitot/Yaw/Torque 精确单位与标定（D01：.nc attrs 全空，须论文查证）",
+   "source": "论文 wes-11-4005-2026",
+   "status": "MISSING",
+   "blocks": "phase4_unblind"
+  },
+  {
+   "item": "label_files_sealed",
+   "need": "DATA_test_37/42.nc 标签（保管人本地只读锁定，禁上 GitHub）",
+   "source": "D01 远程 ZIP 分块下载（CRC32+SHA256 双校验）",
+   "status": "PRESENT_CUSTODIAN",
+   "value": "37: c0a357454a565f7ca480eaad34d1910c543056d9a395d2653d47af70e85c66f0 (558.49 MB)；42: db824f0ff49b866111b7f18b3e647aef2d40cc8ff19e2c1afa2a45b30320510c (1664.71 MB)；C:\\Users\\45120\\g1_blind_custodian\\ READ-ONLY",
+   "blocks": null
+  }
+ ],
+ "whitelist_pass": [
+  {
+   "item": "structure_integrity_D01",
+   "status": "PASS",
+   "value": "37/42 双文件远程 ZIP 分块提取 + CRC32 + SHA256 双校验（D01 证据包）"
+  },
+  {
+   "item": "channel_inventory_D01",
+   "status": "PASS",
+   "value": "Power{Meas,RefAbs,RefRel}/RotorSpeed/Azimuth/Yaw/YawDem/Pitch/Hub/Tower/FilteredLoads + WindTunnelData + FlowData 全通道核验（D01）"
+  },
+  {
+   "item": "sampling_rates_D01",
+   "status": "PASS",
+   "value": "慢信号 250 Hz（37: 287500=1150s；42: 856250=3425s）；Ref 功率 125 Hz（暗坑②）；高频 2.5 kHz；FlowData 探针 32/96 个 × 120000 @2kHz=60s"
+  },
+  {
+   "item": "geometry_spacing",
+   "status": "PASS",
+   "value": "WT1(-5500,-1650) WT2(0,-1650) D=1100mm → 5.0D 同 y 串列"
+  },
+  {
+   "item": "inflow_pitot",
+   "status": "PASS",
+   "value": "5.73 m/s（37/42 一致）"
+  },
+  {
+   "item": "turntable",
+   "status": "PASS",
+   "value": "0°（来流沿 +x）"
+  },
+  {
+   "item": "yaw_actions",
+   "status": "PASS",
+   "value": "WT1: 0°（37）/ +30°（42）；WT2 恒 0°"
+  },
+  {
+   "item": "non_pair_guard",
+   "status": "PASS",
+   "value": "60/63/66 标记 Extreme-TI@3.2D 全 Greedy，非偏航对"
+  },
+  {
+   "item": "license",
+   "status": "PASS",
+   "value": "CC BY 4.0（Zenodo 18743973）"
+  },
+  {
+   "item": "label_isolation",
+   "status": "PASS",
+   "value": "白名单=试验条件；无任何 .nc 标签入库（隔离红线未破坏）"
+  }
+ ],
+ "forbidden": [
+  "NREL-5MW 曲线硬缩放",
+  "直接 U³ 修正",
+  "临时换终点"
+ ],
+ "consequence": "门未过 ⇒ T-LJF-04 不得封存预测；G1 盲测主线按 Phase1 判 数据门未过，走遗留项补数据（准入卡 §7）",
+ "missing": [
+  "wheel_hub_height_m",
+  "turbulence_intensity_numeric",
+  "single_turbine_power_curve",
+  "single_turbine_ct_curve",
+  "yaw_sign_convention",
+  "uncertainty_envelope",
+  "units_and_calibration"
+ ]
+}

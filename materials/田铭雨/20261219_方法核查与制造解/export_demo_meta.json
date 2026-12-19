@@ -1,0 +1,14 @@
+{
+ "PASS": true,
+ "checks": {
+  "required_fields_present": true,
+  "mask_version_hashed": true,
+  "git_commit": true,
+  "inputs_hashed": true,
+  "timestamped": true,
+  "cfd_export_fields_present": true
+ },
+ "missing": [],
+ "cfd_missing": [],
+ "sidecar": "export_demo.csv.meta.json"
+}

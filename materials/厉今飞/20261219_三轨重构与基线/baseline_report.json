@@ -1,0 +1,43 @@
+{
+ "budget": {
+  "gbr": {
+   "n_estimators": 300,
+   "max_depth": 3,
+   "learning_rate": 0.05
+  },
+  "shallow_gbr": {
+   "n_estimators": 300,
+   "max_depth": 1,
+   "learning_rate": 0.05
+  },
+  "ridge_lam": 0.001,
+  "gp_noise": 0.0001,
+  "boot_replicates": 30,
+  "boot_seed": 20261219
+ },
+ "models": [
+  "mean",
+  "direct_lf",
+  "affine_calib",
+  "u3_only",
+  "sf_gbr_samefeat",
+  "shallow_gbr",
+  "ridge",
+  "gp_matern",
+  "resid_gp_lfmean",
+  "fixed_lf_small_resid"
+ ],
+ "n_target": 32,
+ "n_id": 20,
+ "n_ood": 12,
+ "n_train_rows": 76,
+ "n_train_flows": 19,
+ "unique_flows_total": 33,
+ "notes": [
+  "同一批目标组/均匀权重/先验固定超参（相同调参上限）",
+  "full=未重采样全训练集×5 模型种子；flow_boot=按 19 训练来流重采样×30（整条管线重拟合）",
+  "R-4：不报跨来流/跨物理显著性 p 值；分栏 perflow_loss.csv（来流损失差）+ rmse_std（种子/重复波动）",
+  "偏航增量误差单列 incr_rmse_*（真值=TP 案例−该流 greedy(TP)）",
+  "ood_01 保留原值并给逐组删一（ood01_sensitivity.json）"
+ ]
+}

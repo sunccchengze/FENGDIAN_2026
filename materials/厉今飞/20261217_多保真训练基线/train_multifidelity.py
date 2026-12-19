@@ -8,12 +8,16 @@
   - ≥5 种子 × {baseline_mean, baseline_single_fid, pgmfs_multi_fid} 的
     mean±std 误差表（含剪切段/大偏航段分层）
   - OOD 曲线（按 doecases 的 ood 组）
-  - Break-even N（多保真相对单保真省下的高保真样本数）
   - 离线训练小时数 + 在线推理时延（含硬件信息）
+  - 〔R1·T-LJF-01/02/03〕三轨评测（--tracks）、强基线两套口径（--baselines）、
+    真实成本分账（--cost，替代已撤回的 Break-even N* 启发式）
 
 用法：
   python3 train_multifidelity.py --selftest        # 合成数据端到端自检（演示数据）
   python3 train_multifidelity.py --data <dir>      # 真实数据（缺则明确报错，不静默降级）
+  python3 train_multifidelity.py --tracks          # R1 三轨评测（委托 r1_eval.py）
+  python3 train_multifidelity.py --baselines       # R1 强基线两套口径
+  python3 train_multifidelity.py --cost            # R1 持久化+predict 单测+分账
 """
 from __future__ import annotations
 
@@ -185,25 +189,25 @@ def summarize(runs: list[dict]) -> dict:
     return out
 
 
-def breakeven_n(runs, rho: float = 0.1) -> float:
-    """Break-even N：多保真每样本边际成本等效高保真样本数 ρ，
-    N* = N_low / (ρ · (1 − rmse_mf/rmse_sf 口径增益)) 的简化下界。
-    ρ 默认占位 0.1；data/rho.json（实测墙钟比）存在时由 main 注入。"""
-    r = summarize(runs)
-    gain = r["rmse_sf"]["mean"] - r["rmse_mf"]["mean"]
-    if gain <= 0:
-        return None   # mf 未优于 sf：代理层未达 break-even，如实返回 N/A
-    return float(rho * r["rmse_sf"]["mean"] / gain)
-
-
 def main(argv) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--data")
     ap.add_argument("--model", choices=["ridge", "gbr"], default=None,
                     help="实跑模型核（缺省 gbr；selftest 恒 ridge）")
+    ap.add_argument("--tracks", action="store_true", help="R1 三轨评测")
+    ap.add_argument("--baselines", action="store_true", help="R1 强基线两套口径")
+    ap.add_argument("--cost", action="store_true", help="R1 成本分账（R-5）")
     a = ap.parse_args(argv)
     global MODEL
+    if a.tracks or a.baselines or a.cost:
+        import importlib.util as _iu
+        _spec = _iu.spec_from_file_location(
+            "r1_eval", Path(__file__).resolve().parent.parent
+            / "20261219_三轨重构与基线/r1_eval.py")
+        _m = _iu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+        mode = "tracks" if a.tracks else ("baselines" if a.baselines else "cost")
+        return _m.main([mode])
     if a.selftest:
         data = make_synthetic()
         label = "SYNTHETIC-DEMO（合成标签，非物理结论）"
@@ -221,7 +225,6 @@ def main(argv) -> int:
     summ = summarize(runs)
     report = dict(
         label=label, seeds=SEEDS, metrics=summ, runs=runs,
-        breakeven_n=breakeven_n(runs, data.get("rho", 0.1)),
         offline_hours=offline_h,
         hardware=dict(platform=platform.platform(),
                       processor=platform.processor() or "unknown",
@@ -238,10 +241,9 @@ def main(argv) -> int:
     print(f"[{label}] 5 种子 mean±std：")
     for k, v in summ.items():
         print(f"  {k:20s} {v['mean']:.4f} ± {v['std']:.4f}")
-    be = report["breakeven_n"]
-    print("  Break-even N = "
-          + (f"{be:.1f} 高保真样本" if be is not None
-             else "N/A（mf 未优于 sf，代理层未达 break-even）"))
+    # R-5（2026-12-19 撤回旧启发式 breakeven_n）：成本只认真实分账
+    print("  成本口径：R-5 分账见 r1_eval.py --cost → cost_ledger.csv"
+          "（F_代理+N·c_代理 ≤ F_直接+N·c_直接；旧 breakeven_n 已删除）")
     print(f"  离线 {offline_h*3600:.1f} s；在线 "
           f"{summ['online_ms_per_sample']['mean']:.3f} ms/样本")
     print(f"  硬件 {report['hardware']['platform']}")

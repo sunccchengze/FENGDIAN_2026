@@ -68,6 +68,32 @@ def header_of(path: Path) -> list[str]:
         return next(csv.reader(fh))
 
 
+# ---------- T-TMY-01：三个独立 QC 掩码（互不混用，分别输出计数） ----------
+def mask_coord_domain(r: np.ndarray, th: np.ndarray) -> np.ndarray:
+    """掩码① 坐标域：盘面采样点落在 annulus [R_MIN, R_MAX] 内（几何合法性）。"""
+    return (r >= R_MIN) & (r <= R_MAX)
+
+
+def mask_fluid_region(r: np.ndarray, u: np.ndarray, ti: np.ndarray | None = None
+                      ) -> tuple[np.ndarray, str]:
+    """掩码② 流体区：坐标域内且 U/TI 有限（非 NaN/Inf）= 流体点。
+
+    叶片固体/轮毂/MRF 属 zone 概念：交付表**无 zone/cell_id 列**，无法逐点归区
+    → 显式记 GAP（见 C12），不以坐标域冒充流体区。
+    """
+    m = mask_coord_domain(r, np.zeros_like(r)) & np.isfinite(u)
+    if ti is not None:
+        m &= np.isfinite(ti)
+    note = ("zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），"
+            "本掩码只保证「有限流体值」")
+    return m, note
+
+
+def mask_velocity_qc(u: np.ndarray, u_inf: float) -> np.ndarray:
+    """掩码③ 速度 QC：0 ≤ U_forward ≤ 1.05·U∞（物理界）。"""
+    return (u >= 0) & (u <= 1.05 * u_inf)
+
+
 def integrate(r, th, u):
     u_a = float(np.sum(u * r) / np.sum(r))
     x, y = r * np.cos(th), r * np.sin(th)
@@ -84,6 +110,8 @@ def integrate(r, th, u):
 class Report:
     def __init__(self) -> None:
         self.checks: list[tuple[str, str, bool, str]] = []
+        self.gaps: list[str] = []          # 交付缺列类缺口（不冒充 PASS）
+        self.masks: list[dict] = []        # 三掩码逐盘计数（T-TMY-01 输出）
 
     def add(self, cid: str, name: str, ok: bool, detail: str) -> None:
         self.checks.append((cid, name, bool(ok), detail))
@@ -94,7 +122,14 @@ class Report:
             mark = "PASS" if ok else "FAIL"
             fails += 0 if ok else 1
             print(f"[{mark}] {cid} {name}: {detail}")
-        verdict = "PASS" if fails == 0 else f"FAIL ({fails} 项未过)"
+        for g in self.gaps:
+            print(f"[GAP] 交付缺列：{g}")
+        if fails == 0:
+            verdict = ("PASS" if not self.gaps
+                       else f"PASS（附 {len(self.gaps)} 项 GAP：缺列待交付补，"
+                            f"不以值判重/坐标域冒充）")
+        else:
+            verdict = f"FAIL ({fails} 项未过)"
         print(f"\nvalidate_cfd_export: {verdict}")
         return 0 if fails == 0 else 1
 
@@ -129,7 +164,22 @@ def validate(case_dir: Path, u_inf: float, rep: Report) -> None:
         r = np.array([float(x["r_m"]) for x in prows_p])
         th = np.array([float(x["theta_rad"]) for x in prows_p])
         u = np.array([float(x["U_forward_m_s"]) for x in prows_p])
-        oor = float(((u < 0) | (u > 1.05 * u_inf)).mean())
+        ti = np.array([float(x["TI"]) for x in prows_p]) \
+            if "TI" in ph else None
+        # 三独立掩码（T-TMY-01）：分别计数，不互相替代
+        m_coord = mask_coord_domain(r, th)
+        m_fluid, fluid_note = mask_fluid_region(r, u, ti)
+        m_vel = mask_velocity_qc(u, u_inf)
+        rep.masks.append(dict(
+            case=name, rotor=k, n_points=int(len(r)),
+            coord_domain=dict(passed=int(m_coord.sum()),
+                              frac=float(m_coord.mean())),
+            fluid_region=dict(passed=int(m_fluid.sum()),
+                              frac=float(m_fluid.mean()), note=fluid_note),
+            velocity_qc=dict(passed=int(m_vel.sum()),
+                             frac=float(m_vel.mean()),
+                             rule="0 <= U <= 1.05*U_inf")))
+        oor = float((~m_vel).mean())
         oor_plane.append(oor)
         u_a, u_b = integrate(r, th, u)
         rel_int.append(abs(u_a - u_b) / abs(u_b) if u_b else math.inf)
@@ -165,8 +215,30 @@ def validate(case_dir: Path, u_inf: float, rep: Report) -> None:
                 same += a == b
         frac = same / tot if tot else math.inf
         ident_adj.append(frac)
-        rep.add("C6", f"{name} 相邻探针同值率 <30%", frac < 0.30,
-                f"{frac:.1%}（{same}/{tot} 对完全相同）")
+        rep.add("C6a", f"{name} 相邻探针【值相同】率 <30%（值判重，非 ID 判重）",
+                frac < 0.30,
+                f"{frac:.1%}（{same}/{tot} 对数值完全相同；数值相同≠cell ID 相同）")
+        # C11：cell ID 判重（与值判重严格区分——两 cell 数值可偶然相同，ID 相同才是重复导出）
+        has_cid = "cell_id" in (header_of(wf) if wf.exists() else [])
+        if has_cid:
+            crows = rows(wf)
+            by_id: dict[tuple, list[float]] = {}
+            for row in crows:
+                by_id.setdefault((row["turbine"], row["dist_D"], row["cell_id"]),
+                                 []).append(float(row["U_forward_m_s"]))
+            dup_id = sum(1 for v in by_id.values() if len(v) > 1)
+            rep.add("C11", f"{name} 相邻探针【cell ID 相同】判重", dup_id == 0,
+                    f"重复 ID 组 {dup_id}（ID 相同=重复导出；与 C6a 值判重分列）")
+        else:
+            rep.gaps.append(f"{name}: wake_profiles 缺 cell_id 列 → ID 判重不可做"
+                        f"（C6a 值判重仅是下限，不等价于 ID 判重）")
+
+    # C12：zone 列（叶片固体/轮毂/MRF 逐点归区）——T-TMY-01/03 要求的显式区分
+    ph_hdr = header_of(case_dir / "rotor1_plane.csv") \
+        if (case_dir / "rotor1_plane.csv").exists() else []
+    if not any(k in ph_hdr for k in ("zone", "cell_id", "cell_zone")):
+        rep.gaps.append(f"{name}: rotor 平面表缺 zone/cell_id 列 → "
+                    f"叶片固体/轮毂/MRF 区不可逐点区分（需交付方补列）")
 
     rep.add("C7", f"{name} P = T·u_disk 自洽 <1e-6",
             all(x < 1e-6 for x in rel_p),
@@ -175,12 +247,16 @@ def validate(case_dir: Path, u_inf: float, rep: Report) -> None:
             all(x < 0.02 for x in rel_int),
             "最大 " + (f"{max(rel_int):.2%}" if rel_int else "n/a"))
     if len(u_vals) == 3:
-        # 严格单调（不放容差）：3D 串列下 T2 必须明显低于 T1，「差在 1% 内」本身就是
-        # EVID-2026-003 §4.1.1 判否的 T2/T1≈0.998 矛盾，容差会把它掩盖掉。
+        # 严格单调（不放容差）：3D 串列下 Ū2 必须明显低于 Ū1，「差在 1% 内」本身就是
+        # EVID-2026-003 §4.1.1 判否的 Ū2/Ū1≈0.998 矛盾（原记 T2/T1，R6 改名），容差会把它掩盖掉。
         mono_ok = u_vals[0] > u_vals[1] > u_vals[2]
-        rep.add("C10", f"{name} 盘面均速严格单调 T1>T2>T3", mono_ok,
-                " / ".join(f"{u:.3f}" for u in u_vals)
-                + ("" if mono_ok else "（出现 T2≥T1，即「串列尾流未体现在盘面」）"))
+        ratio21 = u_vals[1] / u_vals[0] if u_vals[0] else float("nan")
+        ratio31 = u_vals[2] / u_vals[0] if u_vals[0] else float("nan")
+        rep.add("C10", f"{name} 盘面均速严格单调 Ū1>Ū2>Ū3", mono_ok,
+                f"Ū1/Ū2/Ū3 = " + " / ".join(f"{u:.3f}" for u in u_vals)
+                + f"；Ū2/Ū1={ratio21:.4f} Ū3/Ū1={ratio31:.4f}"
+                + "（推力另记 thrust_N/F_x，不并入速度比）"
+                + ("" if mono_ok else "（出现 Ū2≥Ū1，即「串列尾流未体现在盘面」）"))
 
 
 def check_scaling(cases: dict[str, Path], uinfs: dict[str, float], rep: Report) -> None:
@@ -213,6 +289,8 @@ def main() -> int:
     ap.add_argument("cases_dir", type=Path)
     ap.add_argument("--uinf-map", type=Path,
                     help="JSON {case_name: U_inf} 覆盖默认风速表")
+    ap.add_argument("--qc-out", type=Path, default=None,
+                    help="三掩码逐盘计数 JSON 输出路径（T-TMY-01）")
     args = ap.parse_args()
     cases_dir: Path = args.cases_dir
     if not cases_dir.is_dir():
@@ -246,6 +324,17 @@ def main() -> int:
                 continue
         validate(sub, u, rep)
     check_scaling(cases, uinfs, rep)
+    if args.qc_out:
+        args.qc_out.parent.mkdir(parents=True, exist_ok=True)
+        args.qc_out.write_text(json.dumps(
+            dict(masks=rep.masks, gaps=rep.gaps,
+                 definitions=dict(
+                     coord_domain="r in [10, 61] m（几何合法域）",
+                     fluid_region="坐标域 ∧ 有限 U/TI；zone 列缺失不冒充归区",
+                     velocity_qc="0 <= U_forward <= 1.05*U_inf",
+                     value_vs_id="数值相同（C6a）≠ cell ID 相同（C11）")),
+            indent=1, ensure_ascii=False), encoding="utf-8")
+        print(f"qc masks → {args.qc_out}")
     return rep.dump()
 
 
