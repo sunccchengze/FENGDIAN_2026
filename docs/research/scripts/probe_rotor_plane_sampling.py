@@ -90,7 +90,7 @@ def main(argv: list[str]) -> int:
         print()
 
     print("逐台趋势（同一批采样点的两种汇总方式）")
-    print("   算例            口径            T1     T2     T3    T2/T1   T3/T2")
+    print("   算例            口径           Ū1     Ū2     Ū3   Ū2/Ū1  Ū3/Ū2   （原记 T2/T1，R6 改名）")
     for case, (meds, wts) in summary.items():
         for label, vals in (("中位数", meds), ("面积加权(交付)", wts)):
             r21 = vals[1] / vals[0]
@@ -104,12 +104,12 @@ def main(argv: list[str]) -> int:
     for case, (_meds, wts) in summary.items():
         loss = 1 - wts[1] / wts[0]
         print(f"  {case:14s} 交付 CSV 的面积加权口径：P2/P1 = {wts[1] / wts[0]:.3f}，"
-              f"即 T1→T2 亏损 {100 * loss:+.1f}%（亏损 >0 表示 T2 更低）")
+              f"即 Ū1→Ū2 亏损 {100 * loss:+.1f}%（亏损 >0 表示 Ū2 更低；推力另记 Fx）")
     print("  三处口径互不一致：CSV 面积加权 ≈ +0.2%，文档自述 4.4%，两者都由同一批采样点得出。")
     print()
     print("读法（不得越过）")
     print("  · 越界点占四到五成、且在每个半径上都出现，说明盘面平均不是被尾流污染的，是被取样污染的；")
-    print("  · 中位数口径下 T1>T2>T3 单调下降，说明尾流在流场里是存在的，"
+    print("  · 中位数口径下 Ū1>Ū2>Ū3 单调下降，说明尾流在流场里是存在的，"
           "不能据此说「CFD 没有尾流」；")
     print("  · 结论：串列干扰量仍不可用（判否），但理由应从「数据自相矛盾」改为"
           "「盘面平均与剖面的取样口径不可靠、两种汇总互相矛盾」。")

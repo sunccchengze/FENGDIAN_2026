@@ -3,7 +3,7 @@
 
 三模型：FLORIS-GCH（低保真先验）× FLORIS-TurbOPark（高保真代理）× py_wake
 Bastankhah2016（独立代码交叉验证）。执行 108 工况 DOE、偏航四策略对比、
-导出多保真 npy 数据包（流场分组零泄漏）。
+导出多保真 npy 数据包（按流场分组划分；〔R2〕108 工况=19/5/9 独立来流，三轨口径见 T-LJF-01）。
 
 ⚠️ 标签纪律：全部输出为【代理】级——**不是 RANS、不构成物理验证**；
 RANS 层仍待 Fluent（验收清单第 1 条），本战役只证明"架构端到端可跑、
@@ -14,6 +14,7 @@ RANS 层仍待 Fluent（验收清单第 1 条），本战役只证明"架构端�
     mf_campaign.py doe      # 108 工况 × GCH+TurbOPark(+py_wake 尝试) → model_form_doe.csv
     mf_campaign.py yawopt   # 贪心/GCH表/TP表(oracle)/代理 四策略 → yaw_policies.csv
     mf_campaign.py export   # 导出 npy 数据包 + 归一化参数 + 实测 rho
+    mf_campaign.py sameswitch  # R1·T-YFD-01 GCH 同开关对照（新产物，不动钉死 CSV）
 """
 from __future__ import annotations
 
@@ -39,15 +40,21 @@ HARNESS = ROOT / "materials/厉今飞/20261217_多保真训练基线/train_multi
 DATADIR = ROOT / "materials/厉今飞/20261217_多保真训练基线/data_model_form"
 
 
-def make(vel: str):
+def make(vel: str, sameswitch: bool = False):
+    """构造三机模型。
+
+    sameswitch=True（R1·T-YFD-01 同开关对照）：把 GCH 的二级偏转/横流速度/
+    偏航附加恢复三开关也关掉，与 TurbOPark 可用开关集一致——消除
+    “切模型时开关不一致”混杂（R-3 缺口）。默认 False = 论文口径（GCH 三开关开）。
+    """
     from floris import FlorisModel
 
     m = FlorisModel("defaults")
     d = m.core.as_dict()
     d["wake"]["model_strings"]["velocity_model"] = vel
-    if vel != "gauss":
+    if vel != "gauss" or sameswitch:
         # TurbOPark/Jensen 求解器不支持二级偏转/横流速度/偏航附加恢复
-        # （solver.py 显式 NotImplementedError）；GCH 保持默认开=论文口径。
+        # （solver.py 显式 NotImplementedError）；GCH 默认保持开=论文口径。
         d["wake"]["enable_secondary_steering"] = False
         d["wake"]["enable_transverse_velocities"] = False
         d["wake"]["enable_yaw_added_recovery"] = False
@@ -383,6 +390,88 @@ def cmd_yawopt(_):
     return 0
 
 
+# ---------------- sameswitch (R1 · T-YFD-01) ----------------
+def cmd_sameswitch(_):
+    """GCH 同开关对照（R-3 缺口修复）：108 工况 × {GCH默认, GCH同开关, TurbOPark}
+    + 9 m/s 锚点四模型交叉（含 py_wake Jimenez 经验证偏转交叉）。
+
+    产物（**不触碰哈希钉死的 model_form_doe.csv / yaw_policies.csv**）：
+      oracle/model_form_doe_sameswitch.csv、oracle/sameswitch_summary.json
+    """
+    ws, wd, ti, yaw, meta = read_doe()
+    n = len(ws)
+    cols = dict(meta)
+    cfgs = [("gauss", False, "gch_default"),
+            ("gauss", True, "gch_sameswitch"),
+            ("turbopark", False, "tp")]
+    t = {}
+    for vel, ss, key in cfgs:
+        pf, pt, dt = ev(make(vel, sameswitch=ss), ws, wd, ti, yaw)
+        cols[f"pf_{key}"] = pf
+        for j in range(3):
+            cols[f"p{j+1}_{key}"] = pt[:, j]
+        t[key] = dt
+        print(f"{key}: {n} cases, {dt*1e3:.1f} ms/case")
+    # 逐工况配对差（开关效应 = gch_default − gch_sameswitch；模型效应 = tp − gch_default）
+    sw = (cols["pf_gch_default"] / cols["pf_gch_sameswitch"] - 1) * 100
+    mf = (cols["pf_tp"] / cols["pf_gch_default"] - 1) * 100
+    mf_ss = (cols["pf_tp"] / cols["pf_gch_sameswitch"] - 1) * 100
+    print(f"开关效应 (GCH默认 vs 同开关): mean {sw.mean():+.3f}%  max|·| {abs(sw).max():.3f}%")
+    print(f"模型效应 (TP vs GCH默认)   : mean {mf.mean():+.3f}%  max|·| {abs(mf).max():.3f}%")
+    print(f"模型效应 (TP vs GCH同开关) : mean {mf_ss.mean():+.3f}%  max|·| {abs(mf_ss).max():.3f}%")
+    # 9 m/s 锚点交叉（0 yaw）+ 偏航交叉（yaw1=15°，经验证偏转模型对照）
+    anchors = []
+    for label, (vel, ss), yaws in [
+            ("gch_default", ("gauss", False), np.zeros((1, 3))),
+            ("gch_sameswitch", ("gauss", True), np.zeros((1, 3))),
+            ("tp", ("turbopark", False), np.zeros((1, 3)))]:
+        pf, _, _ = ev(make(vel, sameswitch=ss), [9.0], [270.0], [0.10], yaws)
+        anchors.append(dict(model=label, yaw="0", pfarm=float(pf[0])))
+    # 偏航 15°（WT1）锚点：GCH 默认 / GCH 同开关 / TP / py_wake Jimenez
+    y15 = np.array([[15.0, 0.0, 0.0]])
+    for label, (vel, ss) in [("gch_default", ("gauss", False)),
+                             ("gch_sameswitch", ("gauss", True)),
+                             ("tp", ("turbopark", False))]:
+        pf, _, _ = ev(make(vel, sameswitch=ss), [9.0], [270.0], [0.10], y15)
+        anchors.append(dict(model=label, yaw="15", pfarm=float(pf[0])))
+    try:
+        wf = pywake_wf()
+        z = np.zeros((3, 1))
+        r = wf(x=X3, y=Y3, wd=[270.0], ws=[9.0], time=True,
+               yaw=np.array([[15.0], [0.0], [0.0]]), tilt=z)
+        anchors.append(dict(model="pywake_BP2014_Jimenez", yaw="15",
+                            pfarm=float(np.asarray(r.Power, float).sum())))
+        r0 = wf(x=X3, y=Y3, wd=[270.0], ws=[9.0], time=True, yaw=z, tilt=z)
+        anchors.append(dict(model="pywake_BP2014_Jimenez", yaw="0",
+                            pfarm=float(np.asarray(r0.Power, float).sum())))
+    except Exception as e:  # noqa: BLE001
+        print("py_wake anchor SKIPPED:", type(e).__name__, str(e)[:160])
+    print("anchors:", json.dumps(anchors, indent=1))
+    # 写 CSV（新文件）
+    header = ["case_id", "flow_group", "split", "is_ood", "ws", "wd", "ti",
+              "yaw1", "yaw2", "yaw3"] + [k for k in cols if k.startswith(("pf_", "p1_", "p2_", "p3_"))]
+    out = OUTD / "model_form_doe_sameswitch.csv"
+    with open(out, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(header)
+        for i in range(n):
+            row = [meta["case_id"][i], meta["flow_group"][i], meta["split"][i],
+                   int(meta["is_ood"][i]), ws[i], wd[i], ti[i], *yaw[i]]
+            row += [cols[k][i] for k in header if k.startswith(("pf_", "p1_", "p2_", "p3_"))]
+            w.writerow(row)
+    summary = dict(
+        n_cases=n,
+        switch_effect_pct=dict(mean=float(sw.mean()), max_abs=float(abs(sw).max())),
+        model_effect_tp_vs_gch_default_pct=dict(mean=float(mf.mean()), max_abs=float(abs(mf).max())),
+        model_effect_tp_vs_gch_sameswitch_pct=dict(mean=float(mf_ss.mean()), max_abs=float(abs(mf_ss).max())),
+        anchors=anchors,
+        ms_per_case=t,
+        note=("R1 T-YFD-01 同开关对照：GCH同开关=关二级偏转/横流/偏航附加恢复，"
+              "与 TurbOPark 可用开关集一致；代理层口径，非 RANS"))
+    (OUTD / "sameswitch_summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False))
+    print("wrote", out, "and sameswitch_summary.json")
+    return 0
+
+
 # ---------------- export ----------------
 def cmd_export(_):
     ws, wd, ti, yaw, meta = read_doe()
@@ -487,10 +576,11 @@ def cmd_hiablate(_):
 
 def main(argv):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["cross", "doe", "yawopt", "export", "hiablate"])
+    ap.add_argument("cmd", choices=["cross", "doe", "yawopt", "export", "hiablate", "sameswitch"])
     a = ap.parse_args(argv)
     return {"cross": cmd_cross, "doe": cmd_doe, "yawopt": cmd_yawopt,
-            "export": cmd_export, "hiablate": cmd_hiablate}[a.cmd](a)
+            "export": cmd_export, "hiablate": cmd_hiablate,
+            "sameswitch": cmd_sameswitch}[a.cmd](a)
 
 
 if __name__ == "__main__":

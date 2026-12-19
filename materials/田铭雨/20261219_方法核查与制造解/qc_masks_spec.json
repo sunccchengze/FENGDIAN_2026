@@ -1,0 +1,25 @@
+{
+ "window_s": 30.0,
+ "step_s": 1.0,
+ "stats": [
+  "std_rolling",
+  "mean_rolling_drift",
+  "range_rolling"
+ ],
+ "thresholds": {
+  "tau_s": "待 .nc 稳态噪声底一次标定后锁定（不得按 g 回调）",
+  "tau_d": "同上",
+  "tau_r": "同上"
+ },
+ "duration_check": "稳态有效时长 ∈ [300 s, 全长]；37 全长 1150 s，42 全长 3425 s",
+ "order": "先掩码 → 时长校验 → 才入盲测对比",
+ "variables": [
+  "PitotVelocity",
+  "TurntableAngle",
+  "WT1_Power",
+  "WT2_Power",
+  "WT1_Yaw",
+  "WT2_Yaw"
+ ],
+ "note": "规格开盲前锁定；执行体待 DATA_test_*.nc 到位（不换终点）"
+}

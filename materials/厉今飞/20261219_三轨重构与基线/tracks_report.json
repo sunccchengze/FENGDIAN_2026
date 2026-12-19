@@ -1,0 +1,34 @@
+{
+ "audit_432": {
+  "lo_total": 540,
+  "lo_target_rows": 32,
+  "lo_432_rows": 0,
+  "held_domains": 14,
+  "held_domains_hit_432": [],
+  "note": "432 补点采样域 ws∈[6,12],wd∈[240,300],ti∈[0.04,0.16],yaw∈[±30] 与 OOD 极端域（ws5/13,wd230/310,ti0.03/0.20,yaw±35）按构造不交；test 域为精确 (ws,wd,ti) 元组，连续采样命中概率≈0——Track3 仍按元组精确排除并留审计数。"
+ },
+ "tracks": {
+  "track1_direct_lf": {
+   "rmse_ID": 443287.407825364,
+   "rmse_OOD": 676412.174041467,
+   "bias_ID": -68117.00248471124,
+   "bias_OOD": -275669.33655470464
+  },
+  "track2_pool_sealed_target": {
+   "rmse_ID": 349168.3877401525,
+   "rmse_OOD": 623576.2003780574,
+   "bias_ID": 201557.8332111865,
+   "bias_OOD": 176916.97416397577
+  },
+  "track3_strict_inductive": {
+   "rmse_ID": 525872.2918570918,
+   "rmse_OOD": 800046.0243323701,
+   "bias_ID": 386461.89006993745,
+   "bias_OOD": 43013.63756876221
+  }
+ },
+ "online_lf_cost": {
+  "t_gch_batch_s": 9.958958101787243e-05,
+  "note": "Track1 在线 LF 成本 = GCH 单例墙钟（批108 实测，另见 cost 模式单例实测）"
+ }
+}

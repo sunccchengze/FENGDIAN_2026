@@ -1,0 +1,19 @@
+test,quantity,analytic,sampled,tol,PASS,note
+const,A mean,7.3,7.300000000000001,1e-12,1,
+const,E energy=<F^2>,53.29,53.290000000000006,1e-12,1,
+const,D std,0.0,8.881784197001252e-16,1e-12,1,
+const,C corr,1.0,1.0,1e-12,1,
+linear,F(center),2.0,2.0,1e-12,1,
+linear,disk mean = F(center),2.0,2.0,1e-10,1,线性场盘均恒等（平移/采样口径同点）
+linear,∫F dA = F(center)·|Ω|,6.283185307179586,6.283185307179587,1e-10,1,一次项在对称域积分为 0
+linear,E=<F^2> (correct),7.624988671875,7.624988671875,1e-12,1,
+linear,E vs <F>^2 misuse gap,7.624988671875,4.0,n/a,1,⟨F⟩² 低估 3.6250（禁混用，R-6）
+parabolic,disk mean = U0(1-a/2) [translation],8.5,8.500004687499999,1e-05,1,中点网格 O(h²) 离散误差 ~5e-6（h=1/400）
+parabolic,translation vs U0(1-a),8.5,7.0,n/a,1,两口径差 1.5000（R-6 抛物=平移口径）
+parabolic,E=<F^2>,73.00007031255127,73.00007031255127,1e-12,1,
+rotation,invariance A,8.500004687499999,8.500004687499999,1e-09,1,旋转 37° 后不变
+rotation,invariance D,0.866019991125665,0.866019991125665,1e-09,1,旋转 37° 后不变
+rotation,invariance E,73.00007031255127,73.00007031255127,1e-09,1,旋转 37° 后不变
+random_field,F integral scale (0..0.1),0.01772453850902791,0.016856350454269073,0.15,1,同量 erf 解析 vs 采样；有效 DOF≈ℓ 缩放后 ~10²，容差 15%
+random_field,C corr,0.6,0.5996870020313563,0.02,1,MC 容差 0.02（n=8192）
+random_field,D std,1.0,1.0,0.01,1,

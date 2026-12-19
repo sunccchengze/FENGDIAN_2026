@@ -1,0 +1,24 @@
+T-SCZ-01 基准提交 2286c49 双 CSV SHA256 审计
+baseline commit : 2286c49a84cc6f9f6b75ce7865bc005c57a40ab9
+repo root       : /home/user/FENGDIAN_2026
+utc timestamp   : 2026-12-19T01:55:55+00:00
+
+== docs/research/oracle/model_form_doe.csv ==
+[PASS] working-tree sha256
+       got  = 34e0de495dd1633edeb8177b4c6d241daba70e668f89afadcd0e7eee6d9a3e80
+       want = 34e0de495dd1633edeb8177b4c6d241daba70e668f89afadcd0e7eee6d9a3e80
+[PASS] blob@2286c49 sha256
+       got  = 34e0de495dd1633edeb8177b4c6d241daba70e668f89afadcd0e7eee6d9a3e80
+       want = 34e0de495dd1633edeb8177b4c6d241daba70e668f89afadcd0e7eee6d9a3e80
+[PASS] working-tree == blob@2286c49 (byte-identical)
+
+== docs/research/oracle/yaw_policies.csv ==
+[PASS] working-tree sha256
+       got  = 0046f8dbc267b6d860e1e55241dc38b9ec67b2b838787321138b8130af6410ca
+       want = 0046f8dbc267b6d860e1e55241dc38b9ec67b2b838787321138b8130af6410ca
+[PASS] blob@2286c49 sha256
+       got  = 0046f8dbc267b6d860e1e55241dc38b9ec67b2b838787321138b8130af6410ca
+       want = 0046f8dbc267b6d860e1e55241dc38b9ec67b2b838787321138b8130af6410ca
+[PASS] working-tree == blob@2286c49 (byte-identical)
+
+RESULT: ALL PASS

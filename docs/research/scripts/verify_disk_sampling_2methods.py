@@ -19,7 +19,8 @@
      （0.5 m），在环带 10≤r≤61 m 内逐格面积平均。
    两种方法互不共享代码路径，误差 = |u_A−u_B|/u_B。
 3. **重算功率**：P = T·u（推力取交付 thrust_N），与交付 power_W 对照；
-   给出逐台 T2/T1、T3/T1 与单调性，检查是否仍与「盘面平均亏损 4.4%」的自述矛盾。
+   给出逐台 Ū2/Ū1、Ū3/Ū1（原记 T2/T1、T3/T1，R6 改名；推力单列 F_x 不并入）与单调性，
+   检查是否仍与「盘面平均亏损 4.4%」的自述矛盾。
 4. **稳健口径（修复建议）**：逐半径中位数 → 再面积加权（median-then-area），
    检验其是否同时满足物理界与 T1>T2>T3 单调性，作为交付侧重提取前的过渡口径。
 
@@ -197,8 +198,8 @@ def analyse_case(case_dir: Path, u_inf: float, tag: str) -> dict:
         u2 = out["turbines"]["T2"][key]
         u3 = out["turbines"]["T3"][key]
         return {
-            "T2/T1": u2 / u1,
-            "T3/T1": u3 / u1,
+            "Ū2/Ū1": u2 / u1,   # 原 T2/T1（速度比，非推力）
+            "Ū3/Ū1": u3 / u1,
             "monotonic_decreasing": bool(u1 > u2 > u3),
         }
 
@@ -255,8 +256,8 @@ def main() -> int:
     print(f"\n**两法最大相对误差（全部工况全部盘面）：{worst_ab:.3%}**"
           f"　验收阈值 2% → {'✅ 通过' if worst_ab < 0.02 else '❌ 未通过'}")
 
-    print("\n## 逐台趋势（T2/T1、T3/T1 与单调性）\n")
-    print("| 工况 | 口径 | T2/T1 | T3/T1 | 单调 T1>T2>T3 |")
+    print("\n## 逐台趋势（Ū2/Ū1、Ū3/Ū1 与单调性；推力另列 thrust_N/F_x）\n")
+    print("| 工况 | 口径 | Ū2/Ū1 | Ū3/Ū1 | 单调 Ū1>Ū2>Ū3 |")
     print("|---|---|---:|---:|---|")
     for res in results:
         for key, label in (
@@ -267,7 +268,7 @@ def main() -> int:
         ):
             rr = res["ratios"][key]
             print(
-                f"| {res['case']} | {label} | {rr['T2/T1']:.3f} | {rr['T3/T1']:.3f} | "
+                f"| {res['case']} | {label} | {rr['Ū2/Ū1']:.3f} | {rr['Ū3/Ū1']:.3f} | "
                 f"{'✅' if rr['monotonic_decreasing'] else '❌'} |"
             )
 
@@ -311,8 +312,8 @@ def main() -> int:
           f"{'✅' if max(wp_ident) < 0.66 else '❌ 未改善'}")
     print(f"4. 两法积分误差：最大 {worst_ab:.3%} < 2% → "
           f"{'✅' if worst_ab < 0.02 else '❌'}")
-    print(f"5. 交付口径 T2/T1 单调性：{'全部单调 ✅' if all(mono_del) else f'{mono_del.count(False)}/{len(mono_del)} 个工况非单调 ❌'}"
-          "（非单调即「T2/T1≈1 与自述亏损失配」的矛盾仍在）")
+    print(f"5. 交付口径 Ū2/Ū1 单调性（原记 T2/T1，R6 改名）：{'全部单调 ✅' if all(mono_del) else f'{mono_del.count(False)}/{len(mono_del)} 个工况非单调 ❌'}"
+          "（非单调即「Ū2/Ū1≈1 与自述亏损失配」的矛盾仍在）")
 
     if args.json:
         Path(args.json).write_text(

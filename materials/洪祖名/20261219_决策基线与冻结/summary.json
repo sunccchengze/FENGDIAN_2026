@@ -1,0 +1,85 @@
+{
+ "delta_pp": 1.0,
+ "n_flows": 33,
+ "action_set": [
+  "greedy",
+  "table_GCH",
+  "table_TP",
+  "surrogate"
+ ],
+ "regret_def": "R = max_a P_meas(a) − P_meas(chosen)，只在已测离散动作集合内",
+ "abstain_calibrated_on": "预测 ΔP（相对 0°），非两条独立绝对功率区间",
+ "baselines": {
+  "greedy_no_yaw|GCH": {
+   "mean_regret_kW": 321759.1842950293,
+   "max_regret_kW": 1745517.799122028,
+   "mean_regret_pct": 5.945468202816115,
+   "max_regret_pct": 22.893275167301336,
+   "n_actions": 33
+  },
+  "greedy_no_yaw|TP": {
+   "mean_regret_kW": 61412.41616671707,
+   "max_regret_kW": 527323.8669566866,
+   "mean_regret_pct": 0.9360486039684833,
+   "max_regret_pct": 4.076174129832064,
+   "n_actions": 33
+  },
+  "table_GCH|GCH": {
+   "mean_regret_kW": 0.0,
+   "max_regret_kW": 0.0,
+   "mean_regret_pct": 0.0,
+   "max_regret_pct": 0.0,
+   "n_actions": 22
+  },
+  "table_GCH|TP": {
+   "mean_regret_kW": 138557.35633718752,
+   "max_regret_kW": 638168.9475957938,
+   "mean_regret_pct": 3.3908806819192225,
+   "max_regret_pct": 24.71908294769529,
+   "n_actions": 22
+  },
+  "table_TP|GCH": {
+   "mean_regret_kW": 190087.0916874401,
+   "max_regret_kW": 1156165.5701094912,
+   "mean_regret_pct": 4.131864142614585,
+   "max_regret_pct": 22.753718824483993,
+   "n_actions": 19
+  },
+  "table_TP|TP": {
+   "mean_regret_kW": 231.09200955539322,
+   "max_regret_kW": 7626.036315327976,
+   "mean_regret_pct": 0.006021343976665727,
+   "max_regret_pct": 0.198704351229969,
+   "n_actions": 19
+  },
+  "model_mean_opt|GCH": {
+   "mean_regret_kW": 254331.3243018894,
+   "max_regret_kW": 1745517.799122028,
+   "mean_regret_pct": 4.775683335973745,
+   "max_regret_pct": 22.893275167301336,
+   "n_actions": 11
+  },
+  "model_mean_opt|TP": {
+   "mean_regret_kW": 28216.432560497105,
+   "max_regret_kW": 527323.8669566866,
+   "mean_regret_pct": 0.303400221817157,
+   "max_regret_pct": 4.076174129832064,
+   "n_actions": 11
+  },
+  "robust_worst_case|GCH": {
+   "mean_regret_kW": 189177.1643455808,
+   "max_regret_kW": 1146997.5473898519,
+   "mean_regret_pct": 4.113750462174764,
+   "max_regret_pct": 22.893275167301336,
+   "n_actions": 13
+  },
+  "robust_worst_case|TP": {
+   "mean_regret_kW": 1838.3670601593753,
+   "max_regret_kW": 16258.304859425407,
+   "mean_regret_pct": 0.05275527306350731,
+   "max_regret_pct": 0.5553241557388532,
+   "n_actions": 13
+  }
+ },
+ "note": "Proxy：P_meas 为 FLORIS 模型互比，非实测；R1 清单 T-HZM-02/03"
+}

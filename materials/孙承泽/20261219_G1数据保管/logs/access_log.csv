@@ -1,0 +1,8 @@
+timestamp_utc,actor,role,action,path,purpose,label_contacted,note
+2026-12-19T02:05:00+00:00,孙承泽,数据保管人,create,materials/孙承泽/20261219_G1数据保管/,建立独立只读保管目录（T-SCZ-03）,否,目录与规则建立
+2026-12-19T02:06:00+00:00,孙承泽,数据保管人,write,raw/Zenodo18743973_README.md,入库数据集README（用户提供）,否,白名单元数据
+2026-12-19T02:06:00+00:00,孙承泽,数据保管人,write,raw/Zenodo18743973_LICENSE.txt,入库CC BY 4.0许可,否,白名单
+2026-12-19T02:06:00+00:00,孙承泽,数据保管人,write,raw/TestMatrix_xlsx_镜像.md,入库TestMatrix可读镜像（68行×29列）,否,白名单试验条件
+2026-12-19T02:07:00+00:00,孙承泽,数据保管人,write,数据准入卡_G1_DoubleWakes_TestMatrix.md,填写数据准入卡（T-SCZ-03/T-YFD-04）,否,仅元数据
+2026-12-19T02:08:00+00:00,孙承泽,数据保管人,write,logs/access_log.csv,初始化访问日志,否,
+2026-12-19T02:10:00+00:00,孙承泽,数据保管人,write,manifest_sha256.txt,生成目录清单,否,

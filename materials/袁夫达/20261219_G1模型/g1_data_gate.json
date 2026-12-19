@@ -1,0 +1,107 @@
+{
+ "gate": "FAIL",
+ "n_missing": 8,
+ "items": [
+  {
+   "item": "wheel_hub_height_m",
+   "need": "轮毂高度 H（TestMatrix 未给）",
+   "source": "论文 SI / .nc 元数据",
+   "status": "MISSING"
+  },
+  {
+   "item": "turbulence_intensity_numeric",
+   "need": "数值 TI 与定义/谱（仅 ABL 标签）",
+   "source": "/FlowData/Probe* 或论文 SI",
+   "status": "MISSING"
+  },
+  {
+   "item": "single_turbine_power_curve",
+   "need": "独立单机功率曲线 P(U)（G1, D=1.1 m；禁 NREL 缩放、禁 U³）",
+   "source": "单尾流分册 zenodo 18732794 / 论文 SI",
+   "status": "MISSING"
+  },
+  {
+   "item": "single_turbine_ct_curve",
+   "need": "独立单机 C_T(U) 或 CT(λ,θ)",
+   "source": "同上",
+   "status": "MISSING"
+  },
+  {
+   "item": "yaw_sign_convention",
+   "need": "yaw 正号几何约定（+30° 朝向）",
+   "source": ".nc Yaw/YawDem 时序 + 论文坐标图",
+   "status": "MISSING"
+  },
+  {
+   "item": "steady_window",
+   "need": "稳态窗起止（1150/3425 s 内切窗）",
+   "source": ".nc Pitot/功率平台段",
+   "status": "MISSING"
+  },
+  {
+   "item": "uncertainty_envelope",
+   "need": "仪器/漂移/相关系统误差包络（开盲区间输入）",
+   "source": ".nc + 论文",
+   "status": "MISSING"
+  },
+  {
+   "item": "label_files_sealed",
+   "need": "DATA_test_37/42.nc（标签，保管人 sealed/）",
+   "source": "作者邮件 / Zenodo 整包",
+   "status": "NOT_REQUESTED"
+  }
+ ],
+ "whitelist_pass": [
+  {
+   "item": "geometry_spacing",
+   "status": "PASS",
+   "value": "WT1(-5500,-1650) WT2(0,-1650) D=1100mm → 5.0D 同 y 串列"
+  },
+  {
+   "item": "inflow_pitot",
+   "status": "PASS",
+   "value": "5.73 m/s（37/42 一致）"
+  },
+  {
+   "item": "turntable",
+   "status": "PASS",
+   "value": "0°（来流沿 +x）"
+  },
+  {
+   "item": "yaw_actions",
+   "status": "PASS",
+   "value": "WT1: 0°（37）/ +30°（42）；WT2 恒 0°"
+  },
+  {
+   "item": "non_pair_guard",
+   "status": "PASS",
+   "value": "60/63/66 标记 Extreme-TI@3.2D 全 Greedy，非偏航对"
+  },
+  {
+   "item": "license",
+   "status": "PASS",
+   "value": "CC BY 4.0（Zenodo 18743973）"
+  },
+  {
+   "item": "label_isolation",
+   "status": "PASS",
+   "value": "白名单=试验条件；无任何 .nc 标签入库（隔离红线未破坏）"
+  }
+ ],
+ "forbidden": [
+  "NREL-5MW 曲线硬缩放",
+  "直接 U³ 修正",
+  "临时换终点"
+ ],
+ "consequence": "门未过 ⇒ T-LJF-04 不得封存预测；G1 盲测主线按 Phase1 判 数据门未过，走遗留项补数据（准入卡 §7）",
+ "missing": [
+  "wheel_hub_height_m",
+  "turbulence_intensity_numeric",
+  "single_turbine_power_curve",
+  "single_turbine_ct_curve",
+  "yaw_sign_convention",
+  "steady_window",
+  "uncertainty_envelope",
+  "label_files_sealed"
+ ]
+}

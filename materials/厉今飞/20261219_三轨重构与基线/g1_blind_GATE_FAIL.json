@@ -1,0 +1,29 @@
+{
+ "status": "GATE_FAIL",
+ "timestamp_utc": "2026-12-19T03:13:42+00:00",
+ "delta_pp": 1.0,
+ "eps_pp": 2.0,
+ "gate_missing": [
+  "wheel_hub_height_m",
+  "turbulence_intensity_numeric",
+  "single_turbine_power_curve",
+  "single_turbine_ct_curve",
+  "yaw_sign_convention",
+  "steady_window",
+  "uncertainty_envelope",
+  "label_files_sealed"
+ ],
+ "why": "数据门未过 → 按院士 Phase1 硬门禁，**不生成、不封存任何预测**；临时换终点/用 NREL 缩放或 U³ 顶替均被禁止。",
+ "next_actions": [
+  "孙承泽：向作者索取 DATA_test_37.nc / DATA_test_42.nc 与 xlsx 原件（准入卡 §7-1/2）",
+  "袁夫达：补轮毂高度、数值 TI、yaw 正号（准入卡 §7-3/5）+ 独立单机 P/C_T 曲线（§7-4）",
+  "门转 PASS 后重跑本脚本 → sealed/ 生成封存件（commit+环境+输入哈希+时间戳）",
+  "封存后交孙承泽按 T-SCZ-04 SOP 核验接收"
+ ],
+ "rule_locked": {
+  "g": "100[(P1+P2)_30/(P1+P2)_0 − 1] pp",
+  "g_hat": "mean(ĝ_GCH, ĝ_second_model)（TP 仅探索）",
+  "action": "两模型 g 均 > δ ⇒ 30°；否则 0°",
+  "thresholds": "δ=1.0 pp, ε=2.0 pp（开盲前锁定，禁开盲后改门槛）"
+ }
+}

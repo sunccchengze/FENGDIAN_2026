@@ -1,0 +1,43 @@
+{
+ "units": {
+  "x_m": "m",
+  "y_m": "m",
+  "F_mps": "m/s"
+ },
+ "sampling": {
+  "method": "polar midpoint grid (disk)",
+  "n_points": 23040,
+  "radius_m": 1.0,
+  "area_weight": "r·dr·dθ（中点法）"
+ },
+ "corr_length": {
+  "estimate": null,
+  "method": "N/A for deterministic manufactured field",
+  "note": "随机场导出时填 实测 F_int 与估计方法"
+ },
+ "cfd_export": {
+  "coordinate_frame": "笛卡尔，原点=风场中心，z 向上（制造场测试用例）",
+  "face_distance": "n/a（测试用例无面距）",
+  "normal": "+x（流向）",
+  "velocity_kind": "绝对速度",
+  "cell_ids": "测试用例无单元编号（真实导出必须携带）",
+  "region": "fluid（测试用例）",
+  "area": "π·1² = 3.14159 m²（解析）",
+  "missing_count": 0,
+  "no_renormalize": "已声明：不删除任何点、不做归一化冒充全盘",
+  "zones": "叶片固体/轮毂/MRF 三分区 + 诱导速度定义：真实导出必须单列（u_ind = u_绝对 − u_来流，分区边界随 zone 列）"
+ },
+ "mask_version": {
+  "file": "qc_masks_spec.json",
+  "sha256": "78b1a40ad63bc1afc30883729a14171553735aaa25876cbb249f4d42c42eb85e"
+ },
+ "provenance": {
+  "generator": "export_metadata.py",
+  "git_commit": "fcdf39dd4964f09b4e947f432a3bf3b0b07f3616",
+  "timestamp_utc": "2026-12-19T03:13:48+00:00",
+  "inputs": {
+   "/home/user/FENGDIAN_2026/materials/田铭雨/20261219_方法核查与制造解/qc_masks_spec.json": "78b1a40ad63bc1afc30883729a14171553735aaa25876cbb249f4d42c42eb85e",
+   "/home/user/FENGDIAN_2026/materials/田铭雨/20261219_方法核查与制造解/manufactured_results.csv": "a20c59635b63fa245473115cc527042a0cc4ff873391f9e9eef55074dd62b795"
+  }
+ }
+}

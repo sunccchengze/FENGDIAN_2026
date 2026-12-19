@@ -1,0 +1,366 @@
+{
+ "masks": [
+  {
+   "case": "case_07_keps",
+   "rotor": 1,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 359,
+    "frac": 0.5540123456790124,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_07_keps",
+   "rotor": 2,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 385,
+    "frac": 0.5941358024691358,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_07_keps",
+   "rotor": 3,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 376,
+    "frac": 0.5802469135802469,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_085_keps",
+   "rotor": 1,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 357,
+    "frac": 0.5509259259259259,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_085_keps",
+   "rotor": 2,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 388,
+    "frac": 0.5987654320987654,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_085_keps",
+   "rotor": 3,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 377,
+    "frac": 0.5817901234567902,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_08_keps",
+   "rotor": 1,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 359,
+    "frac": 0.5540123456790124,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_08_keps",
+   "rotor": 2,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 386,
+    "frac": 0.595679012345679,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_08_keps",
+   "rotor": 3,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 377,
+    "frac": 0.5817901234567902,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_09_keps",
+   "rotor": 1,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 362,
+    "frac": 0.558641975308642,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_09_keps",
+   "rotor": 2,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 386,
+    "frac": 0.595679012345679,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_09_keps",
+   "rotor": 3,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 377,
+    "frac": 0.5817901234567902,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_09_komega",
+   "rotor": 1,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 363,
+    "frac": 0.5601851851851852,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_09_komega",
+   "rotor": 2,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 387,
+    "frac": 0.5972222222222222,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_09_komega",
+   "rotor": 3,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 381,
+    "frac": 0.5879629629629629,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_10_keps",
+   "rotor": 1,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 367,
+    "frac": 0.566358024691358,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_10_keps",
+   "rotor": 2,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 388,
+    "frac": 0.5987654320987654,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  },
+  {
+   "case": "case_10_keps",
+   "rotor": 3,
+   "n_points": 648,
+   "coord_domain": {
+    "passed": 648,
+    "frac": 1.0
+   },
+   "fluid_region": {
+    "passed": 648,
+    "frac": 1.0,
+    "note": "zone 列缺失：叶片固体/轮毂/MRF 无法逐点归区（C12 GAP），本掩码只保证「有限流体值」"
+   },
+   "velocity_qc": {
+    "passed": 377,
+    "frac": 0.5817901234567902,
+    "rule": "0 <= U <= 1.05*U_inf"
+   }
+  }
+ ],
+ "gaps": [
+  "case_07_keps: wake_profiles 缺 cell_id 列 → ID 判重不可做（C6a 值判重仅是下限，不等价于 ID 判重）",
+  "case_07_keps: rotor 平面表缺 zone/cell_id 列 → 叶片固体/轮毂/MRF 区不可逐点区分（需交付方补列）",
+  "case_085_keps: wake_profiles 缺 cell_id 列 → ID 判重不可做（C6a 值判重仅是下限，不等价于 ID 判重）",
+  "case_085_keps: rotor 平面表缺 zone/cell_id 列 → 叶片固体/轮毂/MRF 区不可逐点区分（需交付方补列）",
+  "case_08_keps: wake_profiles 缺 cell_id 列 → ID 判重不可做（C6a 值判重仅是下限，不等价于 ID 判重）",
+  "case_08_keps: rotor 平面表缺 zone/cell_id 列 → 叶片固体/轮毂/MRF 区不可逐点区分（需交付方补列）",
+  "case_09_keps: wake_profiles 缺 cell_id 列 → ID 判重不可做（C6a 值判重仅是下限，不等价于 ID 判重）",
+  "case_09_keps: rotor 平面表缺 zone/cell_id 列 → 叶片固体/轮毂/MRF 区不可逐点区分（需交付方补列）",
+  "case_09_komega: wake_profiles 缺 cell_id 列 → ID 判重不可做（C6a 值判重仅是下限，不等价于 ID 判重）",
+  "case_09_komega: rotor 平面表缺 zone/cell_id 列 → 叶片固体/轮毂/MRF 区不可逐点区分（需交付方补列）",
+  "case_10_keps: wake_profiles 缺 cell_id 列 → ID 判重不可做（C6a 值判重仅是下限，不等价于 ID 判重）",
+  "case_10_keps: rotor 平面表缺 zone/cell_id 列 → 叶片固体/轮毂/MRF 区不可逐点区分（需交付方补列）"
+ ],
+ "definitions": {
+  "coord_domain": "r in [10, 61] m（几何合法域）",
+  "fluid_region": "坐标域 ∧ 有限 U/TI；zone 列缺失不冒充归区",
+  "velocity_qc": "0 <= U_forward <= 1.05*U_inf",
+  "value_vs_id": "数值相同（C6a）≠ cell ID 相同（C11）"
+ }
+}
