@@ -1,9 +1,7 @@
 {
- "gate": "FAIL",
- "n_missing": 1,
- "blocked_phases": [
-  "phase4_unblind"
- ],
+ "gate": "PASS",
+ "n_missing": 0,
+ "blocked_phases": [],
  "items": [
   {
    "item": "wheel_hub_height_m",
@@ -219,9 +217,26 @@
   {
    "item": "units_and_calibration",
    "need": "Power/Pitot/Yaw/Torque 精确单位与标定（D01：.nc attrs 全空，须论文查证）",
-   "source": "论文 wes-11-4005-2026",
-   "status": "MISSING",
-   "blocks": "phase4_unblind"
+   "source": "论文 wes-11-4005-2026 正文（§2.1.2, §2.2.1–2.2.3, §3.2, §3.4, §3.6）；Table 1 XLSX 未获取，本项不冒充 Table 1 终表",
+   "status": "PASS_PROVISIONAL",
+   "blocks": "phase4_unblind",
+   "evidence": {
+    "status": "PASS_PROVISIONAL",
+    "basis": "论文正文硬件规格与标定描述（已逐段核实）；Table 1 XLSX 未下载、未核对",
+    "power": "P = Ω × Q_shaft（W）；§3.4：功率为转速与轴扭矩乘积，扭矩降采样至 250 Hz；额定 P_R = 46 W（§2.2）",
+    "torque": "Q（N·m）；额定 Q_R = 0.517 N·m（§2.2）；扭矩计 Lorenz DR2112-R 不确定度 ±0.002 N·m（§2.2.2）；Q_Meas 为扭矩计与应变片轴扭矩经摩擦估计融合后的值（§2.2.2）；应变片扭矩漂移修正见 §3.4.2",
+    "rotor_speed": "Ω（rpm）；额定 Ω_R = 850 rpm（§2.2）；发电机侧 HEDL 5540 测速计 500 PPR，齿轮比 14:1（§2.2.1）",
+    "pitot_dynamic_pressure": "p_dyn（Pa）；MKS Baratron 226A，精度 ±0.4 Pa（§2.1.2）；u∞ = √(2 p_dyn / ρ)",
+    "air_density": "ρ（kg/m³）由气压（±0.5 hPa）、温度（±0.1 °C）、相对湿度（±2 %RH）按 Davis (1992) 推算（§2.1.2）；图4 标称 ρ = 1.19（论文原文单位写作 kg m−3，按 kg/m³ 记）",
+    "yaw_angle": "γ_nac（°）；逆时针（俯视）为正（§2.2.2）；标准偏航编码器 US-DIGITAL E6-10000-750，10000 PPR（§2.2.1）；快速偏航编码器 HEDS 5540，500 PPR，经 100:1 齿轮箱（§2.2.1）；偏航零点按 USB 存储值复位（§3.2）",
+    "pitch_angle": "β（°）；正值为顺桨（§2.2.2）；俯仰编码器 ENX10 EASY 128 PPR，齿轮比 62:1；俯仰斜率经实验室标定（§2.2.3）",
+    "calibration": "载荷传感器：已知质量（±0.1 g）砝码，3×3 / 2×2 标定矩阵最小二乘（§2.2.3）；载荷线性不确定度取残差标准差（§3.6）；扭矩计、Pitot 压力计、转台位置每次试验前后调零（§3.2）",
+    "not_verified": [
+     "Table 1 XLSX 未下载或核对（见 G1_封存预测前协议与来源记录.md）",
+     "NetCDF attrs 未读取（.nc 按盲测规则不读取）",
+     "uncertainty_envelope 中 delta_Q_Meas_Nm = 0.005 大于论文扭矩计 ±0.002 N·m，属更保守的预登记值，未改动"
+    ]
+   }
   },
   {
    "item": "label_files_sealed",
@@ -290,9 +305,7 @@
   "临时换终点"
  ],
  "consequence": "门未过 ⇒ T-LJF-04 不得封存预测；G1 盲测主线按 Phase1 判 数据门未过，走遗留项补数据（准入卡 §7）",
- "missing": [
-  "units_and_calibration"
- ],
+ "missing": [],
  "independent_evidence_patch_v2": {
   "updated_at": "2026-12-19",
   "provenance_wall": "全部已闭合参数仅提取自公开文献 wes-11-4005-2026（doi:10.5194/wes-11-4005-2026）及独立单机数值模型 Zenodo 18755240（SimulinkModelParameters.mat，OpenFAST BEM 3D LUT + Tamaro et al. 2024 5D 偏航折减 LUT），不含 DATA_test_37/42.nc 实测标签，严守 G1 盲测隔离墙。",
@@ -478,6 +491,6 @@
   }
  },
  "phase2_decision": "READY_FOR_MODEL_FORECAST; unblind remains blocked",
- "phase2_note": "Independent LUT files resolve the curve evidence; units/calibration evidence remains missing for I1, so this FAIL is intentionally retained.",
+ "phase2_note": "Independent LUT files resolve the curve evidence; units_and_calibration 已由论文正文核实为 PASS_PROVISIONAL（Table 1 XLSX 未获取，不冒充 Table 1 终表），I1 据此放行；I2 封存哈希、I3 稳态窗、I4 系统误差仍由 g1_unblind.py 独立检查。",
  "evidence_sync_date": "2026-12-19"
 }
