@@ -1,0 +1,76 @@
+\section{Introduction}
+\label{sec:intro}
+
+Wind farms operate in wake-polluted flow: downstream turbines extract energy from
+velocity-deficit wakes, cutting farm-level yield and raising structural loading
+\cite{TBD_gwec}. Active wake steering---static or dynamic yaw misalignment of
+upstream turbines---is one of the few control levers that recover part of this
+loss without hardware retrofits \cite{TBD_wake_steering}.
+
+Two modeling families dominate the design loop. Analytical wake models such as
+the Gaussian-curve family implemented in FLORIS evaluate in milliseconds and fit
+optimization loops, but their near-wake predictions remain biased against
+resolved simulations unless recalibrated \cite{TBD_gaussian_wake}.
+Reynolds-averaged Navier--Stokes (RANS) computations resolve the tandem
+interaction explicitly, at orders of magnitude higher cost per operating
+condition, and their credibility rests on three pillars: mesh independence,
+turbulence-model sensitivity, and---most fragile in practice---the validity of
+the sampling procedure that extracts rotor and wake quantities.
+
+Machine-learning surrogates promise to bridge the two families, yet they are
+commonly trained on whatever export the solver produced, without auditing grid
+convergence or probe validity, and are validated on aggregate error metrics
+alone \cite{TBD_surrogate}. For tandem arrays the failure mode is concrete: an
+unvalidated sampling layer can inject out-of-bounds velocities and duplicated
+probes, and the surrogate will faithfully learn a flow that was never
+simulated.
+
+This paper closes that loop for a $1\times3$ tandem configuration (spacing
+$3D=378$~m; inflow 9~m/s at 10\% turbulence intensity). We ask three
+questions: (i) when are tandem CFD interference quantities usable---that is,
+which mesh and sampling gates must pass before data enters a training set;
+(ii) what accuracy and computational break-even does a multi-fidelity surrogate
+achieve over single-fidelity baselines; and (iii) does static yaw coordination
+built on that surrogate beat greedy, FLORIS-table, and tuned-PI baselines with
+statistical significance?
+
+The contributions are:
+\begin{itemize}
+\item a \textbf{sampling validity gate} for rotor and wake extraction: two
+independent integral routes must agree within 2\%, backed by probe-level sanity
+checks and an automated export validator enforced before any datum enters the
+training set;
+\item a \textbf{pre-registered mesh-verification protocol}: three systematically
+refined grids (1.5/3.5/6 million cells) with a-priori GCI acceptance bounds and
+a dual turbulence-model cross-check, so no tandem claim can be reported before
+it passes;
+\item \textbf{PG-MFS}, a multi-fidelity surrogate that keeps FLORIS as the
+low-fidelity stream, learns a residual correction from quality-gated RANS with
+fidelity-separated inputs, and is named honestly: without PDE residual terms it
+is physics-guided, not physics-informed;
+\item an \textbf{evaluation protocol} combining a flow-group-disjoint 108-case
+design, out-of-distribution extremes, at least five independent seeds, strong
+classical baselines, and a hardware-disclosed break-even analysis, feeding a
+static yaw-coordination study reported with paired significance tests.
+\end{itemize}
+
+Section~\ref{sec:methods} presents the verification chain;
+Section~\ref{sec:results} reports the gated results
+\missing{结果章整体冻结：至第四部分第 1--5 条闭环};
+Section~\ref{sec:limitations} states the scope boundaries;
+Section~\ref{sec:conclusion} concludes.
+
+\begin{figure}[t]
+\centering
+% TODO(fig-forge): \includegraphics[width=0.92\linewidth]{figures/fig1_system.pdf}
+% 按论文图件规范生成（Schematic 标签；矢量 PDF；单位与图注自明）
+\textit{\missing{Figure 1 system schematic: quality-gated RANS exports $\to$
+FLORIS prior + residual correction (PG-MFS) $\to$ static yaw coordination,
+with the four acceptance gates marked}}
+\caption{System overview of the verification-first chain. Data flow from
+quality-gated steady-RANS exports through the FLORIS prior and residual
+correction to static yaw coordination; the four acceptance gates (mesh GCI,
+dual-integration sampling, multi-seed evaluation, paired significance) are
+marked on the path. Figure class: schematic (not a measurement).}
+\label{fig:system}
+\end{figure}

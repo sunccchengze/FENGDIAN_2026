@@ -1,0 +1,81 @@
+% Paper 1 · Draft v1（2026-12-17 晚 · latex-paper-composer 双轨：中文逻辑已锁 → 英文 LaTeX）
+% 门禁：energy-cfd-vvuq-auditor + sciml-surrogate-auditor（BLOCKED 只锁结论，不锁写作）
+% 占位规则：凡无 docs/evidence/ 单源支撑的数字/结论一律 \missing{...}；
+%   删除占位必须同步 sections/traceability.csv（开写纪律②③，见 docs/research/2026-12-17_论文写作现状.md）。
+% 冻结章：results/conclusion 的数字句至补算闭环（工作汇报第四部分 1–5 条）。
+\documentclass[review,12pt]{elsarticle}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+\newcommand{\missing}[1]{\textcolor{red}{[MISSING-EVIDENCE: #1]}}
+
+\journal{Renewable Energy}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Multi-Fidelity Physics-Guided Surrogate of Tandem-Turbine Wakes with
+FLORIS Prior and RANS Residual Correction for Static Yaw Coordination}
+
+\author[a]{\missing{作者列表与单位排序（以申请书封面为准）}}
+\affiliation[a]{organization=School of Energy and Power Engineering, Xi'an Jiaotong University}
+
+\begin{abstract}
+We propose a multi-fidelity physics-guided surrogate (PG-MFS) that fuses an
+analytic FLORIS prior with residual correction from quality-gated steady RANS,
+and couple it to static yaw coordination for a $1\times3$ tandem wind plant at
+spacing $3D=378$~m. Tandem wakes demand both resolved physics and trustworthy
+sampling, yet typical workflows feed solver exports into machine-learning
+surrogates without auditing grid convergence or probe validity. Our chain
+imposes two independent rotor-plane integrations agreeing within 2\%, a
+three-tier mesh-verification protocol with a-priori GCI bounds, a dual
+turbulence-model cross-check, and a 108-case Latin hypercube design split by
+whole flow fields into train, test, and out-of-distribution sets.
+At the model-form tier of the verification chain---high-fidelity labels
+come from a second FLORIS velocity model rather than RANS---the
+multi-fidelity chain cuts held-out RMSE from $1514\pm95$~kW to
+$402\pm20$~kW over five seeds (paired $t$ $p<10^{-4}$), while the
+model-form gap shrinks the prior's static-yaw gain from $+4.9\%$ to
+$+0.9\%$ and flips a prior-optimised policy to $-1.2\%$ under the
+higher-fidelity proxy.
+\missing{validation sentence: three-tier GCI outcome + external benchmark anchoring（解锁条件：第四部分第 1 条）}
+\missing{headline numbers: farm-power gain vs.\ baselines, surrogate error bars over
+$\ge$5 seeds, break-even query count $N^*$（解锁条件：第四部分第 1--5 条）}
+\end{abstract}
+
+\begin{highlights}
+FLORIS prior fused with quality-gated RANS residuals for wind-farm wake surrogates
+Rotor-plane sampling gated by two independent integrations agreeing within 2 percent
+Three-tier GCI protocol fixed a priori for 1.5/3.5/6-million-cell RANS
+108-case LHS design split by whole flow fields into train, test, and OOD sets
+Static yaw coordination benchmarked against greedy, FLORIS-table, and tuned PI
+\end{highlights}
+
+\begin{keyword}
+wind farm \sep wake steering \sep multi-fidelity surrogate \sep grid convergence \sep yaw coordination
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/introduction}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/limitations}
+\input{sections/conclusion}
+
+% ---------------- 参考文献脚手架（四级阶梯：全部 UNVERIFIED，提交前逐条核原文） ----------------
+\begin{thebibliography}{0}
+\bibitem{TBD_gwec} [UNVERIFIED] GWEC, Global Wind Report (latest edition) --- verify edition/year before use.
+\bibitem{TBD_wake_steering} [UNVERIFIED] Wake-steering review and field-experiment papers (Fleming et al., around 2019--2021) --- locate exact references.
+\bibitem{TBD_gaussian_wake} [UNVERIFIED] Bastankhah and Port\'{e}-Agel (2016), analytical Gaussian wake model, Wind Energy --- verify title/volume/pages.
+\bibitem{TBD_gci} [UNVERIFIED] Roache, grid convergence index methodology --- verify exact edition/year.
+\bibitem{TBD_nrel5mw} [UNVERIFIED] NREL 5-MW reference wind turbine report (Jonkman et al., 2009) --- verify report number and revision.
+\bibitem{TBD_surrogate} [UNVERIFIED] Machine-learning wake-surrogate literature (RANS/LES-trained) --- shortlist 4--6 papers during Introduction revision.
+\end{thebibliography}
+
+\end{document}

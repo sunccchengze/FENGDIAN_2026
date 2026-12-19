@@ -1,0 +1,2 @@
+ambient_wind_speed_m_s,ambient_wind_direction_rad,turbulence_intensity,yaw1,pitch1,rotor_speed1,yaw2,pitch2,rotor_speed2,yaw3,pitch3,rotor_speed3,P1,P2,P3,Ueff1,Ueff2,Ueff3
+9.0,0.0,0.10,0.0,0.0,1.070,0.0,0.0,1.070,0.0,0.0,1.070,2385433,2098787,1314081,6.1486,6.1371,4.0489

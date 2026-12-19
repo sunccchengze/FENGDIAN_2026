@@ -1,0 +1,25 @@
+{
+ "case": "FLTG-5.cas.h5",
+ "data": "FLTG-5-04801.dat.h5",
+ "label": "8 m/s",
+ "turbulence": "epsilon",
+ "inlet_velocity_m_s": 8.0,
+ "omega_rad_s": 0.951,
+ "R_m": 63.5,
+ "turbine_z_m": [
+  8.006,
+  -369.994,
+  -747.994
+ ],
+ "axis": [
+  0.0,
+  0.09622496246144666,
+  0.9953596116978493
+ ],
+ "hub_y": 81.333,
+ "cells": 1055512,
+ "flow_cells": 769932,
+ "iteration": 4800,
+ "convention": "U_forward = -U_axial",
+ "iteration_note": "4800 per case (Fluent wb-iteration-count is cumulative across sessions)"
+}

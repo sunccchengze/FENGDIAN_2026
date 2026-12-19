@@ -1,0 +1,14 @@
+# 仓库科研脚本统一依赖（2026-12-17 锁定，ADR-2026-006）
+#
+# FLORIS 全仓唯一版本 = 4.6.6：项目 oracle（docs/research/oracle/floris_gch_oracle_v1.json）、
+# twin 自检与 docs/research/scripts/floris_probe.py 均在 4.6.6 下复现；
+# 4.7 曾产生第二套数字（5.02D/TI6% P2/P1=0.261 vs 4.6.6 的 0.249），已禁止混用。
+# 任何脚本 import floris 前先断言版本（见 floris_baseline_3d.py）。
+floris==4.6.6
+
+# 科研脚本数值栈（docs/research/scripts/*.py；与 optimization_control/requirements.txt 的冻结环境互不干扰）
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+scikit-learn>=1.3

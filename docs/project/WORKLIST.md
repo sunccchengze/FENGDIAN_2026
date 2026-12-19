@@ -37,6 +37,36 @@
 
 ---
 
+### 0.2 五人分工与清零状态（2026-12-17 增设；主线=五人清零清单）
+
+> 主线口径见 [`ADR-2026-006 §4`](../decisions/ADR-2026-006-统一基准间距3D与主线口径.md)；
+> 逐项 Default-FAIL 验收见 [`../audits/2026-12-17_全量清零验收清单.md`](../audits/2026-12-17_全量清零验收清单.md)。
+> 与 §0/§0.1 冲突时**以本表为准**（答辩已完成，材料转存档）。
+
+| 分工 | 任务 | 状态（2026-12-17） | 证据/落点 |
+|---|---|---|---|
+| 零 P0 基线 | 锁定唯一间距 | ✅ | [ADR-2026-006](../decisions/ADR-2026-006-统一基准间距3D与主线口径.md) §2：**3D=378 m** |
+| 零 P0 基线 | 交付件强制真实/代理/演示/示意标注 | ✅ 规则生效 | 根 `README.md` §数据口径；无标签默认 FAIL |
+| 零 P0 基线 | 封存 `viz/figures_nature/` 18 张 3×3 图（+24.04%/+67.26%） | ✅ | `viz/figures_nature/QUARANTINE.md` |
+| 田铭雨 | 盘面/尾流采样修复（双积分离散 <2% 等） | ✅ 判否与根因完成；点级修复待 Fluent 重导出 | [EVID-2026-006](../evidence/EVID-2026-006_盘面取样双法复核.md)、`verify_disk_sampling_2methods.py`、`validate_cfd_export.py`（27 PASS/22 FAIL） |
+| 田铭雨 | 三档网格 GCI + 残差（1.5M→3.5M→6M） | ❌ 协议已交，网格未跑 | [GCI 协议](../research/GCI网格收敛性验证协议.md) |
+| 田铭雨 | 60–120 工况 RANS 多条件 DOE + 统一 CSV 导出 | ❌ 需 Fluent 环境 | 导出规范见协议 §6 / `validate_cfd_export.py` |
+| 袁夫达 | 锁定 FLORIS 版本 + 一键基线 JSON/CSV | ✅ | `requirements.txt`（floris==4.6.6）、`docs/research/scripts/floris_baseline_3d.py` → `oracle/floris_baseline_3d_v1.{json,csv}` |
+| 袁夫达 | LHS DOE 60–120 工况 + 零泄漏划分 | ✅ | `materials/袁夫达/20261217_DOE采样与零泄漏划分/`（108 工况，`--check` PASS） |
+| 厉今飞 | 单一权威版本合并 + README 合成标签声明 | ✅ | `materials/厉今飞/20261217_代理模型数据交付_权威版本/` + `00_入库台账.md` |
+| 厉今飞 | PG-MFS 改名规则（除非补 PDE 残差项） | ✅ 规则生效 | [ADR-2026-006 §3](../decisions/ADR-2026-006-统一基准间距3D与主线口径.md) |
+| 厉今飞 | 多保真训练 + 3 基线 ≥5 种子 mean±std、误差表、OOD、Break-even、时延 | ❌ | 训练骨架 `materials/厉今飞/20261217_多保真训练基线/train_multifidelity.py`（待数据） |
+| 洪祖名 | stage3 重跑、18.14/1.69 溯源、种子数核实、显著性 p 值 | ✅ | [优化数字复核与显著性](../audits/2026-12-17_优化数字复核与显著性.md)（R²≥0.9997 复现；vs PI p=0.28 不显著；3 派生流≠5 种子） |
+| 洪祖名 | Paper 1 三基线对比 + 运行时表 + 通道旗标 | ❌ | 对比骨架 `optimization_control/experiments/paper1_baseline_compare/compare_baselines.py` |
+| 洪祖名 | DRL 顺延论文 2 | ✅ 决策记录 | 本表 + 任务书 |
+| 孙承泽 | g19 重生成（含网格加密说明） | ✅ | `docs/defense/assets/generated/g19_fluent_status.png` + `g19_mesh_refinement_note.md` |
+| 孙承泽 | 隔离含"3×3/验证成功"的答辩素材 | ✅ | `QUARANTINE.md`；素材清单/生成器 grep 无"验证成功" |
+| 孙承泽 | 14 页讲稿实念 3 遍取平均（人工） | 🚫 **已作废**（10-24 中期答辩已完成，彩排失效；12-17 孙承泽本人确认无此任务，旧任务未标旧已更正） | 原依据：[口播实念记录表](../defense/2026-12-17_口播实念记录表.md)（已加作废横幅） |
+| 孙承泽 | 论文图件规范 + Overleaf 骨架 | ✅ | `materials/孙承泽/20261217_论文图件规范与模板/` |
+| 全员 | 门禁 `repo_quality.py` 0 error / 0 warning | ✅ 每批提交后复跑 | 见验收清单 §5 终值 |
+
+---
+
 ## 1. 全组共同的三个红灯
 
 1. **两周检查点整体 miss**。9.19 §九 给了每人三个截止日（9/21、9/25、10/2），并约定「每周一次 20–30 分钟检查，每人只汇报交付文件、证据、当前阻塞、下次日期」。**仓库里没有任何一次检查的记录**。这不是某一个人的问题，是检查机制没跑起来。
