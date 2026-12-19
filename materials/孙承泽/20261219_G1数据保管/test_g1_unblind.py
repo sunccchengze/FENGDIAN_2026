@@ -75,21 +75,39 @@ class SteadyWindowTests(unittest.TestCase):
 
 
 class BlockTests(unittest.TestCase):
-    def test_block_count_formula_and_coverage(self):
-        x = np.arange(285000, dtype=float)
+    def test_floor_block_counts_match_ledger(self):
+        # 台账 D5 口径：floor(n/L)，L = 30 s→7,500 样本；60 s→15,000 样本
+        self.assertEqual(len(g.make_blocks(np.zeros(284877), 1 / FS, 30.0)), 37)
+        self.assertEqual(len(g.make_blocks(np.zeros(284877), 1 / FS, 60.0)), 18)
+        self.assertEqual(len(g.make_blocks(np.zeros(855000), 1 / FS, 30.0)), 114)
+        self.assertEqual(len(g.make_blocks(np.zeros(855000), 1 / FS, 60.0)), 57)
+
+    def test_blocks_are_equal_length_and_drop_tail(self):
+        x = np.arange(284877, dtype=float)
         blocks = g.make_blocks(x, 1 / FS, 30.0)
-        self.assertEqual(len(blocks), 38)  # int(285000*0.004/30)=38, size=7500
-        self.assertTrue(np.array_equal(np.concatenate(blocks), x))
+        self.assertTrue(all(len(b) == 7500 for b in blocks))
+        self.assertTrue(np.array_equal(np.concatenate(blocks), x[: 37 * 7500]))
+
+    def test_too_short_raises(self):
+        with self.assertRaises(ValueError):
+            g.make_blocks(np.zeros(10000), 1 / FS, 30.0)
 
     def test_bootstrap_is_seeded_and_reports_blocks(self):
         rng = np.random.default_rng(1)
-        a = 50 + rng.normal(0, 1, 20000)
-        b = 50 * 0.98 + rng.normal(0, 1, 20000)
-        r1 = g.block_bootstrap(a, b, 30.0, 1 / FS)
-        r2 = g.block_bootstrap(a, b, 30.0, 1 / FS)
+        a = 50 + rng.normal(0, 1, 100000)
+        b = 50 * 0.98 + rng.normal(0, 1, 100000)
+        old_b = g.B_BOOT
+        g.B_BOOT = 200  # 仅为测试提速
+        try:
+            r1 = g.block_bootstrap(a, b, 30.0, 1 / FS)
+            r2 = g.block_bootstrap(a, b, 30.0, 1 / FS)
+        finally:
+            g.B_BOOT = old_b
         self.assertEqual(r1["L"], r2["L"])
         self.assertEqual(r1["H"], r2["H"])
-        self.assertTrue(r1["L"] < r1["H"])
+        self.assertLess(r1["L"], r1["H"])
+        self.assertEqual(r1["n_blocks"], (13, 13))
+        self.assertEqual(r1["n_blocks_double"], (6, 6))
         self.assertTrue(all(math.isfinite(r1[k]) for k in ("L", "H", "L_double", "H_double")))
 
 

@@ -122,10 +122,16 @@ def discard_samples(discard_s: float, fs: float) -> int:
 
 
 def make_blocks(x, dt: float, block_s: float) -> list:
-    """按块长切分（块数口径与原脚本一致：nblk = int(n·dt/block_s)）。"""
-    nblk = max(1, int(len(x) * dt / block_s))
-    size = max(2, int(round(len(x) / nblk)))
-    return [x[i:i + size] for i in range(0, len(x), size)]
+    """固定样本长 L = round(block_s/dt) 分块，丢弃不完整尾块：floor(n/L) 块。
+
+    2026-12-19 开盲后改动（D2 审计项）：统一为丢弃尾块口径，避免尾块不等权引入方差偏差。
+    示例：test37 有效样本 284,877 → 30 s：37 块；60 s：18 块。test42 855,000 → 114 / 57 块。
+    """
+    L = int(round(block_s / dt))
+    nblk = len(x) // L
+    if nblk < 2:
+        raise ValueError(f"样本不足以切出 2 个 {block_s:g} s 块（n={len(x)}, L={L}）")
+    return [x[i * L:(i + 1) * L] for i in range(nblk)]
 
 
 def steady_stats(p1, p2, fs: float, discard_s: float) -> dict:
@@ -158,32 +164,29 @@ def steady_stats(p1, p2, fs: float, discard_s: float) -> dict:
 
 
 def block_bootstrap(g0, g30, block_s: float, dt: float) -> dict:
-    """分块自助：两序列各自按块重采样 → g 分布 → [L,H] 与块长加倍敏感性。"""
+    """分块自助（固定块长、丢弃尾块）：两序列各自按块重采样 → g 分布 → [L,H]。
+
+    块长加倍敏感性：同一口径下以 2×block_s 重新分块（非循环拼接），即 60 s 块。
+    """
     import numpy as np
     rng = np.random.default_rng(SEED)
-
-    def draw(x: np.ndarray, blocks: list) -> np.ndarray:
-        pick = rng.integers(0, len(blocks), len(blocks))
-        return np.concatenate([blocks[i] for i in pick])[:len(x)]
-
     a, b = np.asarray(g0, dtype=float), np.asarray(g30, dtype=float)
-    ba, bb = make_blocks(a, dt, block_s), make_blocks(b, dt, block_s)
-    dist = np.empty(B_BOOT)
-    for i in range(B_BOOT):
-        pa, pb = draw(a, ba), draw(b, bb)
-        dist[i] = 100.0 * (pb.mean() / pa.mean() - 1.0)
-    L, H = np.percentile(dist, [2.5, 97.5])
-    # 块长加倍敏感性
-    dist2 = np.empty(B_BOOT)
-    ba2 = [np.concatenate([ba[i], ba[(i + 1) % len(ba)]]) for i in range(len(ba))]
-    bb2 = [np.concatenate([bb[i], bb[(i + 1) % len(bb)]]) for i in range(len(bb))]
-    for i in range(B_BOOT):
-        pa = np.concatenate([ba2[j] for j in rng.integers(0, len(ba2), len(ba2))])[:len(a)]
-        pb = np.concatenate([bb2[j] for j in rng.integers(0, len(bb2), len(bb2))])[:len(b)]
-        dist2[i] = 100.0 * (pb.mean() / pa.mean() - 1.0)
-    L2, H2 = np.percentile(dist2, [2.5, 97.5])
-    return dict(L=float(L), H=float(H), L_double=float(L2), H_double=float(H2),
-                block_s=block_s, n_blocks=(len(ba), len(bb)), B=B_BOOT, seed=SEED)
+
+    def run(bs: float):
+        ba, bb = make_blocks(a, dt, bs), make_blocks(b, dt, bs)
+        out = np.empty(B_BOOT)
+        for i in range(B_BOOT):
+            pa = np.concatenate([ba[j] for j in rng.integers(0, len(ba), len(ba))])
+            pb = np.concatenate([bb[j] for j in rng.integers(0, len(bb), len(bb))])
+            out[i] = 100.0 * (pb.mean() / pa.mean() - 1.0)
+        lo, hi = np.percentile(out, [2.5, 97.5])
+        return float(lo), float(hi), (len(ba), len(bb))
+
+    L, H, nb = run(block_s)
+    L2, H2, nb2 = run(2.0 * block_s)
+    return dict(L=L, H=H, L_double=L2, H_double=H2, block_s=block_s,
+                n_blocks=nb, n_blocks_double=nb2, B=B_BOOT, seed=SEED,
+                block_rule="floor(n/L), tail block dropped (post-unblind D2 audit item)")
 
 
 def decide(g_meas: float, g_hat: float, L: float, H: float,
