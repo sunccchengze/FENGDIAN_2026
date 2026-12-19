@@ -52,15 +52,26 @@
 | ABL 类型 | Low-TI / Mod-TI / High-TI / Extreme-TI（37/42 = **High-TI**） | ✅ |
 | 数值 TI、定义（ux 方差口径）、剪切指数、谱型 | **TestMatrix 未给**（须由 `/FlowData/Probe*` 或论文提取） | ❌ 数据门未过项 |
 
+## 4.5 D01 到件登记（2026-12-19 · 详见 `docs/evidence/G1_D01_数据门通过与封存证据包.md`）
+
+| 项 | 值 |
+|---|---|
+| `DATA_test_37.nc` | 558.49 MB · SHA256 `c0a357454a565f7ca480eaad34d1910c543056d9a395d2653d47af70e85c66f0` · 保管人本地只读 · **禁上 GitHub** |
+| `DATA_test_42.nc` | 1664.71 MB · SHA256 `db824f0ff49b866111b7f18b3e647aef2d40cc8ff19e2c1afa2a45b30320510c` · 同上 |
+| 获取方式 | remotezip 定位 41 GB 包内字节区间 → 6 线程 HTTP Range → zlib 流式解压 + ZIP CRC32/字节长度双校验 |
+| 结构/通道核查 | **PASS**（Power{Meas,RefAbs,RefRel}、RotorSpeed、Yaw/YawDem、Pitch、Hub、Tower、FilteredLoads、WindTunnelData、FlowData） |
+| 三暗坑 | ① 42 时长=37×2.98（禁等长硬配对，按各自稳态窗分块）② **Ref 功率 125 Hz**（慢信号一半，直接按 250 Hz 索引会错位）③ **attrs 全空**（单位/标定/不确定度须论文查证） |
+| 黑名单执行 | Power/*、Hub/Torque、RotorSpeed、Tower/*、Probe u* 数值 **开盲前仅保管人可读**（提前接触=取消该轮资格） |
+
 ## 5. 测面 / 稳态窗 / 系统误差
 
 | 项 | 值 | 状态 |
 |---|---|---|
 | 尾流测面 | CTA 水平线 @ x=10D (11000 mm) from WT1（37/42/29/34）；7.5D（52/57） | ✅ |
-| 探针 | `/FlowData/Probe1..26`，三分量 2 kHz，坐标 (x,y,z)+InitTime | ✅ 结构已知 |
-| 采样率 | 快信号 2.5 kHz（方位/轮毂载荷）/ 慢信号 250 Hz（风洞+SCADA）/ 探针 2 kHz | ✅ README |
-| 稳态窗 | 时长 1150 s（37）/ 3425 s（42）；**起止稳态窗须 .nc 到位后按 Pitot/功率平台段切** | ❌ 待 .nc |
-| 仪器不确定度 / 漂移 / 相关系统误差 | 未随元数据提供（开盲区间包络输入，T-SCZ-05 必需） | ❌ 待 .nc/论文 |
+| 探针 | **37: Probe1–32；42: Probe1–96**（D01 实测；Zenodo README 之 26 为通用说明），每探针 ux/uy/uz ×120000 @2 kHz=60 s，坐标 (x,y,z)+InitTime | ✅ D01 实核 |
+| 采样率 | 快信号 2.5 kHz（方位/轮毂）/ 慢信号 250 Hz（37:287500=1150 s；42:856250=3425 s）/ **Ref 功率 125 Hz（暗坑②）** / 探针 2 kHz | ✅ D01 实核 |
+| 稳态窗 | 时长 1150 s（37）/ 3425 s（42）；**数据已到（D01），切窗规则须开盲前书面锁定**（Pitot 平台段 + 分块参数 + 块长加倍敏感性） | ⚠️ 数据到、规则待锁 |
+| 仪器不确定度 / 漂移 / 相关系统误差 | **D01 确认 .nc attrs 全空** → 必须从论文 wes-11-4005-2026 查证（开盲区间包络输入，T-SCZ-05 必需） | ❌ 待论文 |
 | 备注字段 | 部分行有 “Error in the measurement of the Pitot wind speed…”（13/16/17/27/28 等，**37/42 无此备注**） | ✅ 已核 |
 
 ## 6. 白名单 / 标签隔离判定

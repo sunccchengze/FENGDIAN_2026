@@ -58,4 +58,4 @@
       [`docs/audits/2026-12-19_R1六条禁语全仓清查与改写.md`](../audits/2026-12-19_R1六条禁语全仓清查与改写.md)
 - [x] MADDPG 归档清单：`optimization_control/maddpg_wind_farm/`（46 份协议/结果文档）+
       `optimization_control/experiments/`（20260922–20261106 各批次）**原样只读封存**，
-      索引见 [`materials/洪祖名/20261219_决策基线与冻结/MADDPG归档清单.md`](../../materials/洪祖名/20261219_决策基线与冻结/MADDPG归档清单.md)
+      索引见 [`docs/decisions/2026-12-19_MADDPG归档清单.md`](2026-12-19_MADDPG归档清单.md)

@@ -33,8 +33,11 @@ materials/孙承泽/20261219_G1数据保管/
 - 原始 `TestMatrix.xlsx` 自身 SHA256（镜像头注）：`670543d91f4ad4f7eea71602fb5bf77d764f0a8d6203e95a1abbaa775f25aa7c`
   —— **待取得 xlsx 原件后复核**（见准入卡遗留项）。
 - 许可：**CC BY 4.0**，引用格式见 LICENSE（Campagnolo, F. et al., WES, 2026）。
-- **标签状态**：`DATA_test_37.nc` / `DATA_test_42.nc`（含 `/WTsData/*/Power` 测量标签）**未入库、未打开**；
-  本目录无任何 .nc 文件。白名单输入 = TestMatrix 条件元数据（风速/几何/偏航/时长/控制模式）。
+- **标签状态（D01 更新 2026-12-19）**：`DATA_test_37.nc`（558 MB）/ `DATA_test_42.nc`（1.66 GB）
+  已到**保管人本地** `C:/Users/45120/g1_blind_custodian/`，只读锁定、SHA256 在案
+  （`docs/evidence/G1_D01_数据门通过与封存证据包.md`）；**未入仓、未读数值**（零功率泄露）。
+  本目录仍无任何 .nc 文件。白名单输入 = TestMatrix 条件元数据 + D01 通道结构/采样率/哈希。
+  **开盲前 Power/*、Torque、RotorSpeed、Tower/*、Probe u* 数值仅保管人可读。**
 
 ## 访问日志规则
 

@@ -56,27 +56,50 @@ NOT_YAW_PAIR = {  # R1 明示：非偏航对，严禁当 37/42 类对使用
     "63": dict(abl="Extreme-TI", wt2_x_mm=-1980.0, spacing_D=3.2, ctrl="Greedy"),
     "66": dict(abl="Extreme-TI", wt2_x_mm=-1980.0, spacing_D=3.2, ctrl="Greedy"),
 }
-# 数据门缺项（与 数据准入卡 ADM-G1-001 §6 联动）
+# 数据门缺项（与 数据准入卡 ADM-G1-001 §6 联动；D01 2026-12-19 更新：
+# 结构/通道/标签到件已转 PASS；剩余按 blocks 分列——curve 类阻 Phase2-3，meta 类阻 Phase4）
 GATE_ITEMS = [
     dict(item="wheel_hub_height_m", need="轮毂高度 H（TestMatrix 未给）",
-         source="论文 SI / .nc 元数据", status="MISSING"),
+         source="论文 SI / .nc 元数据", status="MISSING", blocks="phase4_unblind"),
     dict(item="turbulence_intensity_numeric", need="数值 TI 与定义/谱（仅 ABL 标签）",
-         source="/FlowData/Probe* 或论文 SI", status="MISSING"),
+         source="/FlowData/Probe* 或论文 SI", status="MISSING", blocks="phase4_unblind"),
     dict(item="single_turbine_power_curve",
          need="独立单机功率曲线 P(U)（G1, D=1.1 m；禁 NREL 缩放、禁 U³）",
-         source="单尾流分册 zenodo 18732794 / 论文 SI", status="MISSING"),
+         source="单尾流分册 zenodo 18732794 / 论文 SI", status="MISSING",
+         blocks="phase2_model_and_seal"),
     dict(item="single_turbine_ct_curve", need="独立单机 C_T(U) 或 CT(λ,θ)",
-         source="同上", status="MISSING"),
+         source="同上", status="MISSING", blocks="phase2_model_and_seal"),
     dict(item="yaw_sign_convention", need="yaw 正号几何约定（+30° 朝向）",
-         source=".nc Yaw/YawDem 时序 + 论文坐标图", status="MISSING"),
-    dict(item="steady_window", need="稳态窗起止（1150/3425 s 内切窗）",
-         source=".nc Pitot/功率平台段", status="MISSING"),
+         source=".nc Yaw/YawDem 时序 + 论文坐标图", status="MISSING",
+         blocks="phase4_unblind"),
+    dict(item="steady_window", need="稳态窗起止与分块规则（1150/3425 s 内切窗，"
+         "开盲前书面锁定；数据已可由保管人切）",
+         source=".nc Pitot/功率平台段（D01 数据已到）", status="DATA_AVAILABLE_RULE_PENDING",
+         blocks="phase4_unblind"),
     dict(item="uncertainty_envelope", need="仪器/漂移/相关系统误差包络（开盲区间输入）",
-         source=".nc + 论文", status="MISSING"),
-    dict(item="label_files_sealed", need="DATA_test_37/42.nc（标签，保管人 sealed/）",
-         source="作者邮件 / Zenodo 整包", status="NOT_REQUESTED"),
+         source="论文（.nc 无内置 attrs，D01 确认）", status="MISSING",
+         blocks="phase4_unblind"),
+    dict(item="units_and_calibration", need="Power/Pitot/Yaw/Torque 精确单位与标定"
+         "（D01：.nc attrs 全空，须论文查证）",
+         source="论文 wes-11-4005-2026", status="MISSING", blocks="phase4_unblind"),
+    dict(item="label_files_sealed",
+         need="DATA_test_37/42.nc 标签（保管人本地只读锁定，禁上 GitHub）",
+         source="D01 远程 ZIP 分块下载（CRC32+SHA256 双校验）",
+         status="PRESENT_CUSTODIAN",
+         value="37: c0a357454a565f7ca480eaad34d1910c543056d9a395d2653d47af70e85c66f0 "
+               "(558.49 MB)；42: db824f0ff49b866111b7f18b3e647aef2d40cc8ff19e2c1afa2a45b30320510c "
+               "(1664.71 MB)；C:\\Users\\45120\\g1_blind_custodian\\ READ-ONLY",
+         blocks=None),
 ]
 OK_ITEMS = [
+    dict(item="structure_integrity_D01", status="PASS",
+         value="37/42 双文件远程 ZIP 分块提取 + CRC32 + SHA256 双校验（D01 证据包）"),
+    dict(item="channel_inventory_D01", status="PASS",
+         value="Power{Meas,RefAbs,RefRel}/RotorSpeed/Azimuth/Yaw/YawDem/Pitch/"
+               "Hub/Tower/FilteredLoads + WindTunnelData + FlowData 全通道核验（D01）"),
+    dict(item="sampling_rates_D01", status="PASS",
+         value="慢信号 250 Hz（37: 287500=1150s；42: 856250=3425s）；Ref 功率 125 Hz（暗坑②）；"
+               "高频 2.5 kHz；FlowData 探针 32/96 个 × 120000 @2kHz=60s"),
     dict(item="geometry_spacing", status="PASS",
          value=f"WT1(-5500,-1650) WT2(0,-1650) D={D_MM:.0f}mm → 5.0D 同 y 串列"),
     dict(item="inflow_pitot", status="PASS", value="5.73 m/s（37/42 一致）"),
@@ -99,9 +122,13 @@ def gate() -> int:
         if i["item"] == "single_turbine_ct_curve" and curve_ok:
             i["status"] = "PRESENT"
     missing = [i for i in items if i["status"] in ("MISSING", "NOT_REQUESTED")]
+    blocked = {i["blocks"] for i in items
+               if i["status"] in ("MISSING", "DATA_AVAILABLE_RULE_PENDING")
+               and i.get("blocks")}
     rep = dict(
         gate="PASS" if not missing else "FAIL",
-        n_missing=len(missing), items=items, whitelist_pass=OK_ITEMS,
+        n_missing=len(missing), blocked_phases=sorted(blocked),
+        items=items, whitelist_pass=OK_ITEMS,
         forbidden=["NREL-5MW 曲线硬缩放", "直接 U³ 修正", "临时换终点"],
         consequence=("门未过 ⇒ T-LJF-04 不得封存预测；G1 盲测主线按 Phase1 "
                      "判 数据门未过，走遗留项补数据（准入卡 §7）"),
