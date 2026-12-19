@@ -163,14 +163,14 @@ def main(argv=None) -> int:
     import numpy as np
     import netCDF4 as nc
 
-    def power_meas(ds, turbine: str):
-        """Find Power/Meas across the two observed netCDF group layouts."""
-        candidates = (f"{turbine}/Power/Meas",
-                      f"WTsData/{turbine}/Power/Meas")
-        for name in candidates:
-            if name in ds.variables:
-                return ds[name]
-        raise KeyError(f"Power/Meas variable not found; tried {candidates}")
+    def power_meas(ds, wt):
+        if 'WTsData' in ds.groups and wt in ds.groups['WTsData'].groups:
+            g = ds.groups['WTsData'].groups[wt]
+        elif wt in ds.groups:
+            g = ds.groups[wt]
+        else:
+            raise KeyError(f'Turbine group not found: {wt}')
+        return g.groups['Power'].variables['Meas']
 
     def steady_power(path: Path) -> tuple[float, float, dict]:
         """返回 (P1_mean, P2_mean, 窗信息)。暗坑①：各自窗；暗坑②：只用 Meas 250Hz。"""

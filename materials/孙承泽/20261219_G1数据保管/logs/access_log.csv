@@ -8,3 +8,7 @@ timestamp_utc,actor,role,action,path,purpose,label_contacted,note
 2026-12-19T02:10:00+00:00,孙承泽,数据保管人,write,manifest_sha256.txt,生成目录清单,否,
 2026-12-19T04:40:00+00:00,孙承泽,数据保管人,receive,DATA_test_37.nc / DATA_test_42.nc（保管人本地 C:/Users/45120/g1_blind_custodian/，未入仓）,D01 到件：远程ZIP分块下载+CRC32+SHA256 双校验，只读锁定；零功率数值泄露,否,37:c0a35745…c66f0(558MB)；42:db824f0f…0510c(1665MB)
 2026-12-19T04:57:00+00:00,孙承泽,数据保管人,write,docs/evidence/G1_D01_数据门通过与封存证据包.md,D01 证据包入库（元数据/哈希/通道结构，无标签数值）,否,仅元数据
+2026-12-19T14:45:48+00:00,孙承泽,数据保管人,unblind,UNBLIND-START,"sealed=g1_prediction_sealed.json sha=8f6ed4942975",是,一次性开盲
+2026-12-19T14:50:15+00:00,孙承泽,数据保管人,unblind,UNBLIND-START,"sealed=g1_prediction_sealed.json sha=8f6ed4942975",是,一次性开盲
+2026-12-19T14:52:41+00:00,孙承泽,数据保管人,unblind,UNBLIND-START,"sealed=g1_prediction_sealed.json sha=8f6ed4942975",是,一次性开盲
+2026-12-19T14:52:59+00:00,孙承泽,数据保管人,unblind,UNBLIND-END,"verdict=NO-GO（方向错误或误差超限→立刻停止推广） g_meas=nanpp report=G1_开盲报告.json",是,一次性开盲
