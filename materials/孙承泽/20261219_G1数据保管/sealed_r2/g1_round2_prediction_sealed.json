@@ -1,0 +1,531 @@
+{
+  "status": "SEALED",
+  "schema": "g1_round2_prediction_v1",
+  "script": "predict_g1_round2 v1 (2026-12-20)",
+  "scope": "G1 Round 2：29/34（Mod-TI）与 52/57（High-TI）。代理预测，不是风洞测量。",
+  "label": "代理",
+  "primary_track": "floris_r2",
+  "auxiliary_track_group": "pywake_cross_check（pywake_fixed_ti01 与 pywake_explicit_ti 分开记录，不混称）",
+  "locked": {
+    "delta_pp": 1.0,
+    "eps_pp": 2.0,
+    "yaw_deg": 30.0,
+    "wd_deg": 270.0,
+    "spacing_m": 5.5,
+    "D_m": 1.1,
+    "hub_height_m": 0.825,
+    "rho_kg_m3": 1.19
+  },
+  "inputs": {
+    "source_matrix": "materials/孙承泽/20261219_G1数据保管/raw/TestMatrix_xlsx_镜像.md",
+    "tables": "g1_independent_cp_ct_curve.csv; g1_independent_yaw_loss_slice.csv（独立单机 OpenFAST-BEM LUT，Zenodo 18755240，非风洞测量）",
+    "TI_shear_source": "g1_data_gate_patch_v2.json（WES §2.1.1）：Mod-TI 6.0% / 0.14；High-TI 13.5% / 0.21",
+    "ref_37_42": "按 Round 1 规格（U=5.73 m/s，TI=13.5%，α=0.21）重算；未读取 sealed/"
+  },
+  "pairs": {
+    "29_34": {
+      "base_test": 29,
+      "yaw_test": 34,
+      "label": "Mod-TI",
+      "wake_line": "10D",
+      "duration_base_s": 1140,
+      "duration_yaw_s": 3950,
+      "pitot_source": "TestMatrix 镜像 Pitot_wind_speed_ms-1",
+      "literature_exposure_risk": true,
+      "tracks": {
+        "floris_r2": {
+          "track": "floris_r2",
+          "primary": {
+            "U_base_ms": 5.77,
+            "U_yaw_ms": 5.76,
+            "TI": 0.06,
+            "shear": 0.14,
+            "base": {
+              "WT1_W": 43.78566243193473,
+              "WT2_W": 9.841421040617886,
+              "Total_W": 53.62708347255262
+            },
+            "yaw": {
+              "WT1_W": 35.62706562254485,
+              "WT2_W": 25.198542231451356,
+              "Total_W": 60.8256078539962
+            },
+            "g_hat_pp": 13.423300159755902,
+            "action": "+30",
+            "eps_pp": 2.0,
+            "delta_pp": 1.0,
+            "decision_boundary_pp": [
+              -1.0,
+              1.0
+            ],
+            "tolerance_band_pp": [
+              11.4233,
+              15.4233
+            ],
+            "verdict_rule": "HOLD/GO/NO-GO 由 g1_unblind_r2.decide（锁定判据）在开盲后给出，本封存文件不预先给出裁决"
+          },
+          "equal_U_counterfactual": {
+            "U_both_ms": 5.77,
+            "g_hat_pp": 13.992733,
+            "pitot_effect_pp": -0.569433,
+            "base": {
+              "WT1_W": 43.78566243193473,
+              "WT2_W": 9.841421040617886,
+              "Total_W": 53.62708347255262
+            },
+            "yaw": {
+              "WT1_W": 35.8007289842032,
+              "WT2_W": 25.330249226491297,
+              "Total_W": 61.130978210694494
+            }
+          },
+          "vs_37_42": {
+            "g_hat_pp_R1": -0.948251,
+            "delta_g_pp": 14.371551,
+            "base_Total_pct_vs_R1": -15.405767,
+            "yaw_Total_pct_vs_R1": -3.131876,
+            "base_WT1_pct_vs_R1": 1.98895,
+            "base_WT2_pct_vs_R1": -51.902828,
+            "yaw_WT1_pct_vs_R1": 1.64051,
+            "yaw_WT2_pct_vs_R1": -9.162191
+          },
+          "reference_37_42": {
+            "g_hat_pp": -0.948251,
+            "base": {
+              "WT1_W": 42.93177101247731,
+              "WT2_W": 20.461537758064775,
+              "Total_W": 63.39330877054209
+            },
+            "yaw": {
+              "WT1_W": 35.05203357670956,
+              "WT2_W": 27.740147573614962,
+              "Total_W": 62.792181150324524
+            }
+          }
+        },
+        "pywake_fixed_ti01": {
+          "track": "pywake_fixed_ti01",
+          "primary": {
+            "U_base_ms": 5.77,
+            "U_yaw_ms": 5.76,
+            "TI": 0.06,
+            "shear": 0.14,
+            "base": {
+              "WT1_W": 43.94508,
+              "WT2_W": 15.656874935390281,
+              "Total_W": 59.60195493539028
+            },
+            "yaw": {
+              "WT1_W": 35.84813681285375,
+              "WT2_W": 25.99206120379626,
+              "Total_W": 61.840198016650014
+            },
+            "g_hat_pp": 3.755318233581484,
+            "action": "+30",
+            "eps_pp": 2.0,
+            "delta_pp": 1.0,
+            "decision_boundary_pp": [
+              -1.0,
+              1.0
+            ],
+            "tolerance_band_pp": [
+              1.755318,
+              5.755318
+            ],
+            "verdict_rule": "HOLD/GO/NO-GO 由 g1_unblind_r2.decide（锁定判据）在开盲后给出，本封存文件不预先给出裁决"
+          },
+          "equal_U_counterfactual": {
+            "U_both_ms": 5.77,
+            "g_hat_pp": 4.058728,
+            "pitot_effect_pp": -0.303409,
+            "base": {
+              "WT1_W": 43.94508,
+              "WT2_W": 15.656874935390281,
+              "Total_W": 59.60195493539028
+            },
+            "yaw": {
+              "WT1_W": 35.931074509031035,
+              "WT2_W": 26.08996146125047,
+              "Total_W": 62.0210359702815
+            }
+          },
+          "vs_37_42": {
+            "g_hat_pp_R1": 3.717217,
+            "delta_g_pp": 0.038101,
+            "base_Total_pct_vs_R1": 1.378618,
+            "yaw_Total_pct_vs_R1": 1.41586,
+            "base_WT1_pct_vs_R1": 1.4494,
+            "base_WT2_pct_vs_R1": 1.180477,
+            "yaw_WT1_pct_vs_R1": 1.361119,
+            "yaw_WT2_pct_vs_R1": 1.491456
+          },
+          "reference_37_42": {
+            "g_hat_pp": 3.717217,
+            "base": {
+              "WT1_W": 43.317240000000005,
+              "WT2_W": 15.474205567120594,
+              "Total_W": 58.7914455671206
+            },
+            "yaw": {
+              "WT1_W": 35.36675322546337,
+              "WT2_W": 25.610097944954923,
+              "Total_W": 60.97685117041829
+            }
+          }
+        },
+        "pywake_explicit_ti": {
+          "track": "pywake_explicit_ti",
+          "primary": {
+            "U_base_ms": 5.77,
+            "U_yaw_ms": 5.76,
+            "TI": 0.06,
+            "shear": 0.14,
+            "base": {
+              "WT1_W": 43.94508,
+              "WT2_W": 15.126832238080329,
+              "Total_W": 59.07191223808033
+            },
+            "yaw": {
+              "WT1_W": 35.84813681285375,
+              "WT2_W": 24.893117497787017,
+              "Total_W": 60.74125431064077
+            },
+            "g_hat_pp": 2.8259489312491004,
+            "action": "+30",
+            "eps_pp": 2.0,
+            "delta_pp": 1.0,
+            "decision_boundary_pp": [
+              -1.0,
+              1.0
+            ],
+            "tolerance_band_pp": [
+              0.825949,
+              4.825949
+            ],
+            "verdict_rule": "HOLD/GO/NO-GO 由 g1_unblind_r2.decide（锁定判据）在开盲后给出，本封存文件不预先给出裁决"
+          },
+          "equal_U_counterfactual": {
+            "U_both_ms": 5.77,
+            "g_hat_pp": 3.158241,
+            "pitot_effect_pp": -0.332292,
+            "base": {
+              "WT1_W": 43.94508,
+              "WT2_W": 15.126832238080329,
+              "Total_W": 59.07191223808033
+            },
+            "yaw": {
+              "WT1_W": 35.931074509031035,
+              "WT2_W": 25.006470788879746,
+              "Total_W": 60.93754529791078
+            }
+          },
+          "vs_37_42": {
+            "g_hat_pp_R1": -4.129057,
+            "delta_g_pp": 6.955006,
+            "base_Total_pct_vs_R1": -13.426474,
+            "yaw_Total_pct_vs_R1": -7.145953,
+            "base_WT1_pct_vs_R1": 1.4494,
+            "base_WT2_pct_vs_R1": -39.288653,
+            "yaw_WT1_pct_vs_R1": 1.361119,
+            "yaw_WT2_pct_vs_R1": -17.158488
+          },
+          "reference_37_42": {
+            "g_hat_pp": -4.129057,
+            "base": {
+              "WT1_W": 43.317240000000005,
+              "WT2_W": 24.915988697549427,
+              "Total_W": 68.23322869754944
+            },
+            "yaw": {
+              "WT1_W": 35.36675322546337,
+              "WT2_W": 30.04908638722274,
+              "Total_W": 65.41583961268611
+            }
+          }
+        }
+      }
+    },
+    "52_57": {
+      "base_test": 52,
+      "yaw_test": 57,
+      "label": "High-TI",
+      "wake_line": "7.5D",
+      "duration_base_s": 1130,
+      "duration_yaw_s": 1000,
+      "pitot_source": "TestMatrix 镜像 Pitot_wind_speed_ms-1",
+      "literature_exposure_risk": false,
+      "tracks": {
+        "floris_r2": {
+          "track": "floris_r2",
+          "primary": {
+            "U_base_ms": 5.74,
+            "U_yaw_ms": 5.76,
+            "TI": 0.135,
+            "shear": 0.21,
+            "base": {
+              "WT1_W": 43.1569782917312,
+              "WT2_W": 20.579966241469258,
+              "Total_W": 63.73694453320046
+            },
+            "yaw": {
+              "WT1_W": 35.644078691749996,
+              "WT2_W": 28.175431437956934,
+              "Total_W": 63.81951012970693
+            },
+            "g_hat_pp": 0.1295411901388821,
+            "action": "0",
+            "eps_pp": 2.0,
+            "delta_pp": 1.0,
+            "decision_boundary_pp": [
+              -1.0,
+              1.0
+            ],
+            "tolerance_band_pp": [
+              -1.870459,
+              2.129541
+            ],
+            "verdict_rule": "HOLD/GO/NO-GO 由 g1_unblind_r2.decide（锁定判据）在开盲后给出，本封存文件不预先给出裁决"
+          },
+          "equal_U_counterfactual": {
+            "U_both_ms": 5.74,
+            "g_hat_pp": -0.943293,
+            "pitot_effect_pp": 1.072835,
+            "base": {
+              "WT1_W": 43.1569782917312,
+              "WT2_W": 20.579966241469258,
+              "Total_W": 63.73694453320046
+            },
+            "yaw": {
+              "WT1_W": 35.25052198865929,
+              "WT2_W": 27.88519611232851,
+              "Total_W": 63.1357181009878
+            }
+          },
+          "vs_37_42": {
+            "g_hat_pp_R1": -0.948251,
+            "delta_g_pp": 1.077792,
+            "base_Total_pct_vs_R1": 0.542069,
+            "yaw_Total_pct_vs_R1": 1.636078,
+            "base_WT1_pct_vs_R1": 0.52457,
+            "base_WT2_pct_vs_R1": 0.578786,
+            "yaw_WT1_pct_vs_R1": 1.689046,
+            "yaw_WT2_pct_vs_R1": 1.569148
+          },
+          "reference_37_42": {
+            "g_hat_pp": -0.948251,
+            "base": {
+              "WT1_W": 42.93177101247731,
+              "WT2_W": 20.461537758064775,
+              "Total_W": 63.39330877054209
+            },
+            "yaw": {
+              "WT1_W": 35.05203357670956,
+              "WT2_W": 27.740147573614962,
+              "Total_W": 62.792181150324524
+            }
+          }
+        },
+        "pywake_fixed_ti01": {
+          "track": "pywake_fixed_ti01",
+          "primary": {
+            "U_base_ms": 5.74,
+            "U_yaw_ms": 5.76,
+            "TI": 0.135,
+            "shear": 0.21,
+            "base": {
+              "WT1_W": 43.54312,
+              "WT2_W": 15.56047126687601,
+              "Total_W": 59.10359126687601
+            },
+            "yaw": {
+              "WT1_W": 35.84813681285375,
+              "WT2_W": 25.99206120379626,
+              "Total_W": 61.840198016650014
+            },
+            "g_hat_pp": 4.630186916082901,
+            "action": "+30",
+            "eps_pp": 2.0,
+            "delta_pp": 1.0,
+            "decision_boundary_pp": [
+              -1.0,
+              1.0
+            ],
+            "tolerance_band_pp": [
+              2.630187,
+              6.630187
+            ],
+            "verdict_rule": "HOLD/GO/NO-GO 由 g1_unblind_r2.decide（锁定判据）在开盲后给出，本封存文件不预先给出裁决"
+          },
+          "equal_U_counterfactual": {
+            "U_both_ms": 5.74,
+            "g_hat_pp": 3.748911,
+            "pitot_effect_pp": 0.881276,
+            "base": {
+              "WT1_W": 43.54312,
+              "WT2_W": 15.56047126687601,
+              "Total_W": 59.10359126687601
+            },
+            "yaw": {
+              "WT1_W": 35.56592166020384,
+              "WT2_W": 25.753410883493707,
+              "Total_W": 61.31933254369755
+            }
+          },
+          "vs_37_42": {
+            "g_hat_pp_R1": 3.717217,
+            "delta_g_pp": 0.91297,
+            "base_Total_pct_vs_R1": 0.530937,
+            "yaw_Total_pct_vs_R1": 1.41586,
+            "base_WT1_pct_vs_R1": 0.521455,
+            "base_WT2_pct_vs_R1": 0.557481,
+            "yaw_WT1_pct_vs_R1": 1.361119,
+            "yaw_WT2_pct_vs_R1": 1.491456
+          },
+          "reference_37_42": {
+            "g_hat_pp": 3.717217,
+            "base": {
+              "WT1_W": 43.317240000000005,
+              "WT2_W": 15.474205567120594,
+              "Total_W": 58.7914455671206
+            },
+            "yaw": {
+              "WT1_W": 35.36675322546337,
+              "WT2_W": 25.610097944954923,
+              "Total_W": 60.97685117041829
+            }
+          }
+        },
+        "pywake_explicit_ti": {
+          "track": "pywake_explicit_ti",
+          "primary": {
+            "U_base_ms": 5.74,
+            "U_yaw_ms": 5.76,
+            "TI": 0.135,
+            "shear": 0.21,
+            "base": {
+              "WT1_W": 43.54312,
+              "WT2_W": 25.05693777379572,
+              "Total_W": 68.60005777379573
+            },
+            "yaw": {
+              "WT1_W": 35.84813681285375,
+              "WT2_W": 30.55532429550722,
+              "Total_W": 66.40346110836097
+            },
+            "g_hat_pp": -3.202033258744319,
+            "action": "0",
+            "eps_pp": 2.0,
+            "delta_pp": 1.0,
+            "decision_boundary_pp": [
+              -1.0,
+              1.0
+            ],
+            "tolerance_band_pp": [
+              -5.202033,
+              -1.202033
+            ],
+            "verdict_rule": "HOLD/GO/NO-GO 由 g1_unblind_r2.decide（锁定判据）在开盲后给出，本封存文件不预先给出裁决"
+          },
+          "equal_U_counterfactual": {
+            "U_both_ms": 5.74,
+            "g_hat_pp": -4.109549,
+            "pitot_effect_pp": 0.907516,
+            "base": {
+              "WT1_W": 43.54312,
+              "WT2_W": 25.05693777379572,
+              "Total_W": 68.60005777379573
+            },
+            "yaw": {
+              "WT1_W": 35.56592166020384,
+              "WT2_W": 30.214983008139292,
+              "Total_W": 65.78090466834314
+            }
+          },
+          "vs_37_42": {
+            "g_hat_pp_R1": -4.129057,
+            "delta_g_pp": 0.927024,
+            "base_Total_pct_vs_R1": 0.537611,
+            "yaw_Total_pct_vs_R1": 1.509759,
+            "base_WT1_pct_vs_R1": 0.521455,
+            "base_WT2_pct_vs_R1": 0.565697,
+            "yaw_WT1_pct_vs_R1": 1.361119,
+            "yaw_WT2_pct_vs_R1": 1.684703
+          },
+          "reference_37_42": {
+            "g_hat_pp": -4.129057,
+            "base": {
+              "WT1_W": 43.317240000000005,
+              "WT2_W": 24.915988697549427,
+              "Total_W": 68.23322869754944
+            },
+            "yaw": {
+              "WT1_W": 35.36675322546337,
+              "WT2_W": 30.04908638722274,
+              "Total_W": 65.41583961268611
+            }
+          }
+        }
+      }
+    }
+  },
+  "reference_37_42_floris_r2": {
+    "base_U_ms": 5.73,
+    "TI": 0.135,
+    "shear": 0.21,
+    "g_hat_pp": -0.948251,
+    "base": {
+      "WT1_W": 42.93177101247731,
+      "WT2_W": 20.461537758064775,
+      "Total_W": 63.39330877054209
+    },
+    "yaw": {
+      "WT1_W": 35.05203357670956,
+      "WT2_W": 27.740147573614962,
+      "Total_W": 62.792181150324524
+    }
+  },
+  "reproduction_check": {
+    "g_hat_R1_recomputed_pp": -0.948251,
+    "audit_doc_R1_ghat_pp": -0.9483,
+    "abs_diff_pp": 4.9e-05,
+    "note": "仅用于代码复现核对；37/42 由 Round 1 规格重算，未读取 sealed/。"
+  },
+  "ti_consumption_checks": {
+    "floris_r2": {
+      "TI_downstream_lo": 0.10976211615308322,
+      "TI_downstream_hi": 0.1676987226385767,
+      "WT2_lo_W": 9.841421040617886,
+      "WT2_hi_W": 20.937332316628417,
+      "ti_consumed": true
+    },
+    "pywake_explicit_ti": {
+      "WT2_lo_W": 15.126832238080329,
+      "WT2_hi_W": 25.477707068053334,
+      "ti_consumed": true
+    },
+    "pywake_fixed_ti01": {
+      "WT2_lo_W": 15.656874935390281,
+      "WT2_hi_W": 15.656874935390281,
+      "ti_consumed": false
+    }
+  },
+  "unit_consistency_check": {
+    "U_ms": 5.77,
+    "floris_WT1_W": 43.78566243193473,
+    "pywake_WT1_W": 43.94508,
+    "rel_diff": 0.003628,
+    "tolerance": 0.01,
+    "note": "FLORIS 与 py_wake 的 WT1 基准差异来自风速处理（py_wake 取轮毂风速）；须 < 1%。"
+  },
+  "limitations": [
+    "L1 [29/34] secondary_validation_literature_exposure_risk：TestMatrix 中 29/34 关联 https://wes.copernicus.org/articles/5/647/2020/ （WES 2020, 5/647）；对 29/34 的任何独立验证表述须带此风险标记。",
+    "L2 [52/57] 同 5.0D 间距（WT1 x=-5500 mm，WT2 x=0），仅尾流测线由 10D 移至 7.5D；52/57 不是间距外推测试，不得表述为间距外推。",
+    "L3 [全部] 起始时间 Test_Start_Data_Time 均为占位符 01-Jan-2016 00:00:00，无法辨识实验先后与日际漂移。",
+    "L4 [52/57] Pitot 风速 +0.02 m/s（5.74→5.76）的模型效应由等风速反事实直接计算，不再使用三次方律一阶估计。",
+    "L5 [29/34] Pitot 风速 −0.01 m/s（5.77→5.76）的模型效应同样由等风速反事实直接计算。",
+    "L6 [单位] 单机功率均以 W 报告。FLORIS 以 kW 表输入、输出 W（与 Round 1 相同约定）；py_wake 以 W 表输入、输出 W。两者上游 WT1 基准差异须 < 1%（见 unit_consistency_check）。",
+    "L7 [py_wake 辅助对照] PowerCtTabular 关闭内置 SimpleYawModel 与 DensityScale，偏航损失仅由同一 5D LUT 系数施加；偏航仅通过 Jimenez 偏转进入尾流。py_wake 轨道取轮毂高度风速，剪切指数不改变其轮毂风速。",
+    "L8 [代理] 全部预测为独立单机 OpenFAST-BEM 查表 + 尾流模型的代理输出，不是风洞实测，不得称作实测。"
+  ],
+  "blind_data_access": "DATA_test_29.nc / DATA_test_34.nc / DATA_test_52.nc / DATA_test_57.nc 未打开、未读取；无任何功率通道读取"
+}

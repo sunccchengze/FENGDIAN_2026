@@ -1,0 +1,4 @@
+1adf23f33b0b6a4f3fbc89ffaf90caf2a0810ef01e577e1dfe118688c9cd7abd  g1_round2_prediction_sealed.json
+# L1 [29/34] secondary_validation_literature_exposure_risk：TestMatrix 中 29/34 关联 https://wes.copernicus.org/articles/5/647/2020/ （WES 2020, 5/647）；对 29/34 的任何独立验证表述须带此风险标记。
+# L2 [52/57] 同 5.0D 间距（WT1 x=-5500 mm，WT2 x=0），仅尾流测线由 10D 移至 7.5D；52/57 不是间距外推测试，不得表述为间距外推。
+# L3 [全部] 起始时间 Test_Start_Data_Time 均为占位符 01-Jan-2016 00:00:00，无法辨识实验先后与日际漂移。
