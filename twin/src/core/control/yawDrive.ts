@@ -78,15 +78,20 @@ export function stepYaw(s: YawActuatorState, cmd: number, dt: number): YawActuat
   // ① 指令一阶滤波（控制器/PLC 滞后）
   const aF = 1 - Math.exp(-h / YAW_CMD_TAU)
   const cmdF = s.cmdF + (c - s.cmdF) * aF
-  const err = cmdF - s.actual
 
   // ② 死区 + 滞环：起动看 5°，停机看 3°（同一阈值会 hunting）
+  //    边界口径：死区 = |指令 − 实际| < 5° 不动；= 5° 恰好起动。
+  //    旧版 ① 用严格 >，且 ② 用滤波后指令 cmdF 判定 —— 5° 阶跃下 cmdF 永远
+  //    从下方逼近 5°，两个原因叠加使 0→5° 永不起动（审查 08）。
+  //    现在死区看**原始指令**，速率环仍看滤波值。
   let slewing = s.slewing
-  if (!slewing && Math.abs(err) > YAW_DEADBAND_DEG) slewing = true
-  else if (slewing && Math.abs(err) < YAW_STOP_BAND_DEG) slewing = false
+  if (!slewing && Math.abs(c - s.actual) >= YAW_DEADBAND_DEG) slewing = true
+  else if (slewing && Math.abs(c - s.actual) < YAW_STOP_BAND_DEG) slewing = false
 
   // ③ 速率限制 + 起停斜坡（变频器加减速：0→0.3°/s 约 1.2s）
-  const dir = Math.sign(err)
+  // 方向按**原始指令**判定：滤波后的 cmdF 在阶跃初期仍在 0 附近，
+  // 用它判方向/到位会把"刚要起动"误判成"已到目标"（审查 08）。
+  const dir = Math.sign(c - s.actual)
   const target = slewing ? dir * YAW_RATE_DPS : 0
   const aR = 1 - Math.exp(-h / YAW_RAMP_TAU)
   const rate = s.rate + (target - s.rate) * aR
@@ -98,9 +103,11 @@ export function stepYaw(s: YawActuatorState, cmd: number, dt: number): YawActuat
   let cycles = s.cycles
   let travelDeg = slewing ? s.travelDeg + Math.abs(eff * h) : 0
   if (slewing) {
-    const crossed = dir !== 0 && (cmdF - actual) * dir <= 0
-    if (crossed || Math.abs(cmdF - actual) < YAW_STOP_BAND_DEG) {
-      actual = cmdF - dir * Math.min(YAW_STOP_BAND_DEG * 0.8, Math.abs(err) * 0.5)
+    // err=0（指令尚未离开 0）不算"跨过目标"；否则 5° 阶跃每步都被判到位，
+    // 电机反复起停而机舱几乎不动（审查 08 的第二个根因）。
+    const crossed = dir !== 0 && Math.abs(cmdF - actual) > 1e-9 && (cmdF - actual) * dir <= 0
+    if (crossed || Math.abs(c - actual) < YAW_STOP_BAND_DEG) {
+      actual = c - dir * Math.min(YAW_STOP_BAND_DEG * 0.8, Math.abs(c - actual) * 0.5)
       slewing = false
       cycles += 1
       travelDeg = 0
@@ -115,7 +122,7 @@ export function stepYaw(s: YawActuatorState, cmd: number, dt: number): YawActuat
     slewing,
     travelDeg,
     cycles,
-    deadbandErr: Math.abs(c - actual) <= YAW_DEADBAND_DEG ? c - actual : 0,
+    deadbandErr: Math.abs(c - actual) < YAW_DEADBAND_DEG ? c - actual : 0,
   }
 }
 
@@ -130,7 +137,7 @@ export function yawEtaS(s: YawActuatorState): number {
 /** 同上，但只吃「指令 / 实际」两个数（HUD 轻量读数用，不必持有完整状态） */
 export function yawEtaFrom(cmd: number, actual: number): number {
   const err = Math.abs(cmd - actual)
-  if (err <= YAW_DEADBAND_DEG) return 0 // 死区保持：设计上就不动
+  if (err < YAW_DEADBAND_DEG) return 0 // 死区保持：设计上就不动（=5° 会起动）
   return err / YAW_RATE_DPS + YAW_RAMP_TAU * 1.6 // 两端加减速各 ~1.6τ
 }
 

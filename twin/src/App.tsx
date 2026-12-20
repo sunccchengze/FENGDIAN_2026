@@ -26,6 +26,10 @@ import GrassField from './scene/grassField'
 import { useSim } from './state/simStore'
 import { FREEZE } from './scene/freeze.ts'
 import DemoPanel from './demo/DemoPanel.tsx'
+import DirectorCut, { DirectorCamera } from './demo/DirectorCut.tsx'
+import DebugProbe from './debug/DebugProbe.tsx'
+import DebugPanel from './hud/DebugPanel.tsx'
+import ReplayPanel from './hud/ReplayPanel.tsx'
 
 // ============================================================================
 // 装配壳（v3）
@@ -35,6 +39,13 @@ import DemoPanel from './demo/DemoPanel.tsx'
 //  · 开场巡航期间：任意点击画布 = 跳过（C5）；
 //  · dpr 与画质档联动（high ≤2 / medium ≤1.5 / low =1）。
 // ============================================================================
+
+// 演示入口（在模块级求值一次：不属于渲染状态，不会被 HUD 重渲染带偏）
+const PARAMS = new URLSearchParams(typeof location === 'undefined' ? '' : location.search)
+const STEPS_MODE = PARAMS.has('demo') && PARAMS.get('panel') === 'steps'
+const DIRECTOR_MODE = PARAMS.has('demo') && !STEPS_MODE
+const DEBUG = PARAMS.has('debug')
+const REPLAY = PARAMS.has('replay')
 
 class SceneBoundary extends Component<{ children: ReactNode }, { err: string | null }> {
   state = { err: null as string | null }
@@ -154,6 +165,8 @@ export default function App() {
               <Callouts />
             </Suspense>
             <CameraRig />
+            {DIRECTOR_MODE && <DirectorCamera />}
+            {DEBUG && <DebugProbe />}
             <PerfGovernor />
             <OrbitControls
               makeDefault
@@ -191,8 +204,13 @@ export default function App() {
       <Hud />
       {/* T9 · 声场驱动层（Canvas 之外，rAF + Web Audio 自有时钟：软渲染掉帧不影响声音） */}
       <AudioField />
-      {/* R44 · 9.19 §二 七步演示面板（?demo=1；建议配 ?layout=1x3） */}
-      {new URLSearchParams(window.location.search).has('demo') && <DemoPanel />}
+      {/* 演示两种入口（互斥，避免"面板 + 导演"抢镜头）：
+          · ?demo=1                     → 30 s 确定性导演弧（v2）
+          · ?demo=1&panel=steps         → 9.19 §二 七步面板（1×3） */}
+      {DEBUG && <DebugPanel />}
+      {REPLAY && <ReplayPanel />}
+      {DIRECTOR_MODE && <DirectorCut />}
+      {STEPS_MODE && <DemoPanel />}
     </>
   )
 }

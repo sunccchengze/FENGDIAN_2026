@@ -1,0 +1,74 @@
+/* ================================================================
+   30 s 导演演示（?demo=1）覆盖层
+   纪律：不挡画面主体；只用一条边线 + 等宽数字，不叠圆角卡片。
+   ================================================================ */
+.director { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+
+.dir-chapter {
+  position: absolute; left: 26px; top: 96px;
+  display: flex; gap: 12px; align-items: flex-start;
+  max-width: 420px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(150, 235, 255, 0.65);
+}
+.dir-no { display: flex; align-items: baseline; gap: 3px; font-family: var(--font-num, 'Rajdhani', sans-serif); }
+.dir-no b { font-size: 34px; line-height: 1; color: #d7f6ff; letter-spacing: 0.02em; }
+.dir-no i { font-style: normal; font-size: 11px; color: #6f9cbb; letter-spacing: 0.1em; }
+.dir-text h3 { margin: 0; font-size: 17px; letter-spacing: 0.14em; color: #eafdff; font-weight: 500; }
+.dir-text h3 em { margin-left: 8px; font-style: normal; font-size: 9px; letter-spacing: 0.22em; color: #6f9cbb; }
+.dir-text p { margin: 5px 0 0; font-size: 11.5px; line-height: 1.6; color: #9fc4d8; }
+
+.dir-rail {
+  position: absolute; left: 50%; bottom: 86px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px;
+  width: min(560px, 62vw);
+  padding: 6px 10px;
+  background: rgba(3, 12, 21, 0.72);
+  border: 1px solid rgba(110, 215, 255, 0.22);
+  pointer-events: auto;
+}
+.dir-btn {
+  width: 26px; height: 22px; padding: 0;
+  font-size: 10px; color: #d7f6ff;
+  background: rgba(110, 215, 255, 0.12);
+  border: 1px solid rgba(110, 215, 255, 0.4);
+  cursor: pointer;
+}
+.dir-btn.ghost { width: auto; padding: 0 9px; letter-spacing: 0.1em; }
+.dir-track { flex: 1; height: 2px; background: rgba(110, 215, 255, 0.18); }
+.dir-track i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3fc6f2, #d7f6ff); }
+.dir-time { font-family: var(--font-mono, monospace); font-size: 10px; color: #8fb8cf; min-width: 84px; text-align: right; }
+
+.dir-end {
+  position: absolute; right: 26px; bottom: 108px;
+  display: none;
+  width: 300px;
+  padding: 12px 14px;
+  background: rgba(3, 12, 21, 0.86);
+  border: 1px solid rgba(110, 215, 255, 0.32);
+  border-left: 2px solid #fbbf24;
+  pointer-events: auto;
+}
+.dir-end.on { display: block; }
+.dir-kpi { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid rgba(110, 215, 255, 0.12); }
+.dir-kpi span { font-size: 10.5px; color: #8fb8cf; letter-spacing: 0.08em; }
+.dir-kpi b { font-family: var(--font-num, 'Rajdhani', sans-serif); font-size: 20px; color: #d7f6ff; font-weight: 600; }
+.dir-kpi b i { font-style: normal; font-size: 10px; color: #6f9cbb; }
+.dir-kpi.acc b { color: #6ee7b7; }
+.dir-kpi.acc em { font-style: normal; font-size: 11px; color: #6ee7b7; }
+.dir-meta { display: flex; flex-direction: column; gap: 3px; margin: 8px 0 10px; font-size: 9.5px; line-height: 1.5; color: #7fa9c4; }
+.dir-cta {
+  width: 100%; padding: 7px 10px;
+  font-size: 11px; letter-spacing: 0.12em; color: #04131f;
+  background: linear-gradient(180deg, #8be9ff, #3fc6f2);
+  border: none; cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .dir-chapter { top: 74px; left: 14px; max-width: 70vw; }
+  .dir-no b { font-size: 26px; }
+  .dir-text h3 { font-size: 14px; }
+  .dir-text p { font-size: 10.5px; }
+  .dir-rail { width: 92vw; bottom: 74px; }
+  .dir-end { right: 12px; left: 12px; width: auto; bottom: 122px; }
+}

@@ -5,7 +5,7 @@
 
 ## 技术栈
 Vite 8 + React 19 + TS 6 + three 0.185 + R3F 9 + drei + @react-three/postprocessing + zustand。
-字体全部 @fontsource 自托管（Noto Sans SC / Orbitron / Rajdhani / Share Tech Mono），无外部网络请求。（`public/fonts/` 的 Barlow Condensed 两件为历史选型留存、当前无引用，构建会原样拷贝，结题清理时再议——审计 AUD-23。）
+字体全部 @fontsource 自托管（Noto Sans SC / Orbitron / Rajdhani / Share Tech Mono），无外部网络请求；历史 Barlow Condensed 两件已删除（AUD-23 收口）。
 
 ## 运行 / 自检
 ```bash
@@ -13,42 +13,60 @@ npm install
 npm run dev        # http://localhost:5173/
 npm run build      # tsc -b && vite build → dist/（0 错误）
 npm run lint       # oxlint（0 警告 0 错误；R3F 每帧 ref/uniform 惯用法为带注释的文件级豁免）
-npm run selftest   # 数据契约/渲染口径断言（2026-10-22 实测 161 通过/0 失败；TWIN_LAYOUT=1x3 为 158/0；数字以当场运行为准，Node 22 原生类型剥离）
+npm run selftest   # 数据契约/渲染口径断言（当前 277 通过/0 失败；TWIN_LAYOUT=1x3 为 274/0；数字以当场运行为准，Node 22 原生类型剥离）
 node scripts/shot.mjs <url> <out.png> [settleMs] [w] [h]  # 无头自拍（沙箱需 /tmp/nsslibs，真机无需）
-node scripts/probe.mjs <url含debug> [settleMs] [fpsMs]  # FPS/DrawCall/三角面/控制台错误探针
+node scripts/perfstats.mjs <url含debug>  # DrawCall/三角面/几何/错误（读 __aeolus_stats；含后处理 pass）
+node scripts/probe.mjs <url含debug>       # 转子叶尖世界坐标探针（9 机，取证/穿模用）
 npm run perftier   # 三档画质单帧计数 + 帧时长（high/medium/low，同参同机位）
 npm run verify     # ★ 四条闸门一次跑完：lint → selftest → tsc + build（CI 同口径）
 node scripts/qa2.mjs <baseUrl含debug> <curtail.png> <optimize.png>  # 联动/闭环证据注入器
 ```
 
-## 数据口径（诚实三分法，界面有同色角标）
+## 数据口径（四类角标，界面逐面板挂标）
 | 角标 | 含义 | 本仓实例 |
 |---|---|---|
-| 【演示】 | 确定性演示数据皮肤，非实时/场站真值 | 功率总览、矩阵、雷达、告警流水 |
-| 【代理】 | 浏览器端代理模型推算（Jensen k=0.06 + NREL 5MW 曲线） | 尾流损失、年电量推算、实时功率曲线、偏航寻优 |
-| 【示意】 | 几何/构图示意，非工程数据 | 地形（程序噪声非 DEM）、场位布局（3×3 纵横 632 m=5.02D 与 1×3 串列均可切换，未做微观选址）、升压站构造 |
-| 真实 | 离线实算引用，**只出现在文档/报告**，不在演示界面与代理数字混写 | FLORIS：+24.04% 增益、97.97% 收敛、76.38% 捕获、MAE 0.523%（钦定表，docs/03） |
+| 真实 | **有明确离线计算/来源，可引用但必须带条件**；不是现场实测 | NREL 5MW 几何与功率/推力表；FLORIS 4.6.6 离线仿真（只作参考列，界面标【参考仿真】） |
+| 代理 | 浏览器端简化模型/推算，非物理验证 | Jensen 尾流（k=0.021）+ NREL 曲线、GCH 内核、逐机功率、年化电量、偏航寻优 |
+| 演示 | 确定性演示数据皮肤，非 SCADA | 日剖面、告警流水、故障注入、30 s 导演 |
+| 示意 | 几何/构图/概念，非工程数据 | 程序噪声地形（非 DEM）、场位布局、升压站构造 |
+
+**观测列永远是空的**：本仓没有任何机组实测数据（无 SCADA）。离线仿真/引用件可以标「真实」，
+但真实**观测**要进界面必须同时具备机组唯一编号、时间戳、单位、质量码（见 §遥测契约）；否则只能留在离线回放并标 `missing`。
 
 > **几何口径注（R42 · 2026-10-05）**：钦定表数字（+24.04% / 8095.15 kW 等）属 **3×3 几何**。
-> 1×3 串列的真实数字来自新的 FLORIS 三机串列 oracle（tandem3：none 2702.22 kW、贪心 [30°,25°,0°]
-> +22.11%），见 `../docs/research/round42` §3.3——两套几何的数字**不得混写**。
+> 1×3 串列数字来自 FLORIS 三机串列 oracle（tandem3：none 2702.22 kW、贪心 [30°,25°,0°] +22.11%），
+> 见 `../docs/research/round42` §3.3——两套几何的数字**不得混写**。
 
-页脚固定声明：**浏览器端演示数据 · 非 SCADA/FLORIS 实时值**。遥测接入按 `src/data/telemetry.ts` 契约
-（默认 DemoSource；`?ws=<url>` 启用 DTAP-JSON over WebSocket 骨架，断线自动回退演示源）。
+页脚固定声明：**浏览器端演示数据 · 非 SCADA/FLORIS 实时值**。遥测按 `src/data/telemetry.ts`
+契约（默认 DemoSource；`?ws=<url>` 仅在 `?debug=1` 下启用 DTAP 骨架，断线进入过期/断开状态）。
+
+## 模型与参数（两处偏航参数不是同一个数）
+| 场景 | 模型 | 关键参数 | 数据来源 | 布局 | 单位 |
+|---|---|---|---|---|---|
+| 主场景/HUD | Jensen 尾流 + 偏折 + NREL 5MW 功率表 | `WAKE_K = 0.021`（Jensen 扩张率，经 FLORIS 标定；`__setWakeTuning()` 可覆盖并自动失效缓存） | 浏览器端代理（【代理】） | 3×3 / 1×3（N 由 `scene/layouts.ts` 派生） | kW / MW / m·s⁻¹ / ° |
+| 七步演示·快速列 | TS GCH（FLORIS 4.6.6 GCH 同方程移植） | `TI = 0.06`（唯一对标工况）；`CAND` 5° 网格；不读 `WAKE_K` | 浏览器端（【快速计算·TS GCH】） | 1×3 串列 | kW / m·s⁻¹ / ° |
+| 七步演示·参考列 | FLORIS 4.6.6 GCH（离线） | GCH 默认常数 + Crespo–Hernandez 湍流 | 离线仿真存档（【参考仿真】） | 1×3 串列 | kW / m·s⁻¹ / ° |
+
+`k` 与 `TI` 不是一回事：`k` 是 Jensen 尾流扩张率（几何），`TI` 是来流湍流强度（气象输入），
+二者没有换算关系；GCH 内核的尾流恢复由后者驱动，主场景的 Jensen 模型由前者控制。
+两套模型**不共享参数**，界面也不混写。
 
 ## 运行语义（数据契约，docs/08 §一）
 - 坐标：+x=东，+z=南；风从北来 = windFrom 0°；**偏航 0°=对北来风**（绝对机舱方位，无 +8° 魔法偏移）。
 - 唯一真值源：`farmFrame(tHours, unitYaw[N], targetMW) → FarmFrame`（纯函数、确定性、双层 memo；N=`FARM.length`，3×3=9 / 1×3=3，R42 起全部派生自 `scene/layouts.ts`）。
   HUD / 3D（frameBus 推送）/ 告警 / 图表 / 雷达读同一对象——联动即同一帧。
 - 闭环（研究内容③）：需求功率 4–45MW（45=3×3 额定，1×3 自动 15）→ derateFrac/curtail 反馈；一键寻优 → N 机偏航角输出。
-- 时间：真实 50s = 模拟 24h；可暂停/任意 seek（=任意时刻确定性回放）。
+- 时间：真实 50s = 模拟 24h；拖轴 = **情景浏览**（只改日内风况，偏航指令/目标功率保持当前值），**不是历史回放**。
 
 ## 调试/QA 键（生产构建需先 `?debug=1` 解锁；dev 常开）
 `?cam=方位角,仰角,距离[,tx,ty,tz]` 机位锁定（自动跳过开场）· `?t=10.2` 锁定时刻并暂停（A/B 截图可复现）
 · `?noveil=1` 关闭风纱层 · `?q=low|medium|high` 画质锁定 · `?intro0=1` 跳过开场 ·
 `?layout=1x3|3x3` 布局切换（R42，默认 3×3；1×3=3×3 中列串列，T01–T03 北→南）·
 `?freeze=1` 渲染相位冻结（R42，取证用：同参数两次渲染逐像素可比；演示默认关）·
-`?demo=1` 航向角优化演示（R44，须配 `?layout=1x3`；九一九 §2 七步流程：选工况 → 查基准 → 调航向 → 求解优化 → 复核效果 → 展示可靠性 → 导出材料；数据源 = GCH 内核【代理】+ FLORIS 4.6.6 oracle【实测】，见 `../docs/research/round44`）·
+`?demo=1` **30 s 导演演示**（确定性时间轴，`?t=23` 钉帧；编舞 ×6 压缩偏航执行，界面明示）·
+`?demo=1&panel=steps` 九一九 §2 **七步面板**（1×3；参考列 = FLORIS 离线仿真存档【参考仿真】，快速列 = TS GCH【快速计算】，**未加载 PINN 权重**）·
+`?replay=1` 脱敏离线回放（只读，文件不出浏览器，缺测留空）·
+`?debug=1` 性能面板（p50/p95/p99 + draw calls/triangles）·
 `window.__aeolus`（useSim/farmFrameNow）与 `window.__aeolus_stats()`（手动单帧渲染计数；
 2026-10-05 重测 `?q=high` **3×3 267 calls / 586,756 tris**、**1×3 267 / 549,556**，medium 264/567,064 与 264/529,864，
 low 231/440,060 两布局同；旧 2026-09-17 的 642,556 作废，见 `../docs/research/round42` §6.3）。
@@ -77,6 +95,41 @@ low 231/440,060 两布局同；旧 2026-09-17 的 642,556 作废，见 `../docs/
 
 > 口径不变：3×3（九机，+24.04% 那套）与 1×3（三机串列，2702.22 kW / +22.11% 那套）的**数字不得混用**，
 > 见 `../docs/13` 与 `../docs/research/round42` §3.3。切换按钮只换几何，不换数据口径。
+
+## 遥测契约（09/10）
+- **本演示不控制任何真实机组**：没有 SCADA/OPC-UA/Modbus 连接，所有指令只写入浏览器状态。
+- 字段分三类（`src/data/telemetryDictionary.ts`）：**指令**（tHours/unitYaw/targetMW/playing/sentAt）、
+  **观测**（powerKw/windMs/yawDeg/quality，当前一律"无"）、**推算**（totalMW/wakeLossPct/actYaw）。
+- 控制帧 `{v, sentAt, tHours, unitYaw[], targetMW, playing?}` **整帧校验后一次提交**；
+  版本/长度/时间戳（>30 s 过期、超前 5 s 拒收）/数值不合法 → 整帧丢弃，绝不半更新。越界值（如 999°）钳到 ±30° 并记录。
+- 链路四态：**演示 / 在线 / 过期（>10 s 无帧）/ 断开**，界面显示最后有效帧时间。
+- 离线回放只接受**已脱敏**文件（`deidentified: true`），CSV 列固定
+  `time,unit,power_kw,wind_ms,yaw_deg,quality`；缺测必须 `quality=missing` + 空值，界面留空。
+- 回放与仿真并排展示，**只读**，不反推控制、不校准模型。
+
+## 复现（2026-12-20 审查口径）
+```bash
+node -v                      # v22.22.3
+npm run selftest             # 3×3：277 通过 / 0 失败
+TWIN_LAYOUT=1x3 npm run selftest   # 1×3：274 通过 / 0 失败
+npx tsc -b && npx vite build # 0 错误
+node scripts/shot.mjs 'http://127.0.0.1:5173/?demo=1&panel=steps&layout=1x3&debug=1&freeze=1&t=6&step=3&intro=0' /tmp/step3_1920.png 6000 1920 1080
+```
+> 截图与 perf 数字只在本机复核；沙箱 SwiftShader 的帧率不作结论。
+
+### 验收证据（`docs/evidence_v2/`）
+| 文件 | 地址（`?` 之后） | 看什么 |
+|---|---|---|
+| `step3_1920.png` | `demo=1&panel=steps&layout=1x3&debug=1&freeze=1&t=6&step=3&intro=0` | 七步第 3 步 1920：三列参数表、目标/实际/误差、四类角标、DEBUG 面板 |
+| `step3_1366.png` | 同上，1366×768 | 三列不换行、面板不压场景 |
+| `step3_390.png` | 同上，390×844 | 上方场景 + 下方抽屉，表格不截断 |
+| `topdown_3x3.png` | `freeze=1&t=6&intro=0&cam=0,86,2850,0,40,-640` | 3×3 俯视：九台 + 尾流缆线全入画 |
+| `close_1x3.png` | `layout=1x3&freeze=1&t=6&intro=0&cam=140,16,1350,-100,60,-640` | 1×3 近景：三台串列 + 海岸/升压站 |
+| `fault_stop.png` | `layout=1x3&freeze=1&t=6&intro=0&fault=storm` | 26 m/s 切出：0.0 MW、0/3 台、矩阵全红、告警可读 |
+| `ood.png` | `layout=1x3&freeze=1&t=6&intro=0&ti=0.18` | TI 越界：OOD 带与说明不溢出 |
+| `director_23.png` | `demo=1&layout=1x3&freeze=1&t=23&intro=0` | 高潮帧：章节卡、结论卡（6.32→7.14 MW）、数据源、"再看一遍" |
+
+> 证据对应提交 id 见根 `README.md`「审查提交」；改 UI 后必须重拍。
 
 ## 结构
 ```

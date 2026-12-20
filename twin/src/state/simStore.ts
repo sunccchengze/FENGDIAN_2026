@@ -5,6 +5,9 @@ import { FREEZE } from '../scene/freeze.ts'
 import { optimizeYaw, farmFrame, FARM_RATED_MW, N_UNITS, type FarmFrame } from '../data/farmSim'
 import { generateAnomalyPlan, applyAnomalyToFrame, type AnomalyPlan } from '../data/anomaly'
 import { createYawBank, stepYawBank, bankActual, YAW_CMD_LIMIT_DEG, type YawBank } from '../core/control/yawDrive'
+import { faultsFromQuery, toggleFault, type FaultKind, type FaultState } from '../data/faults.ts'
+import { clampTi, TI_DEFAULT } from '../data/ti.ts'
+import { hasFlag, queryVal } from '../data/debug.ts'
 
 // ================================================================
 // 全局仿真控制状态（zustand）
@@ -35,6 +38,23 @@ export interface SimState {
   // 需求功率闭环（研究内容③：输入功率 → 输出各机偏航角/限功率）
   targetMW: number // = FARM_RATED_MW 即不限（R41-A 派生）
   setTargetMW: (v: number) => void
+
+  // 环境湍流强度（v2：从写死 0.06 变成科学输入；带 OOD 门，见 data/ti.ts）
+  ti: number
+  setTi: (v: number) => void
+
+  /** 外部遥测整帧提交（审查 10）：一次 set 写入全部字段，坏帧不可能半更新。
+   *  unitYaw 已在协议层校验/钳制；这里不再逐字段 setUnitYaw。 */
+  applyTelemetry: (f: { tHours?: number; unitYaw?: number[]; targetMW?: number; playing?: boolean }) => void
+
+  // 故障注入（灾难演示 / 压力测试）。纯数据态；农场、3D 烟羽、HUD、告警同源。
+  faults: FaultState
+  setFault: (kind: FaultKind) => void
+  clearFaults: () => void
+
+  // 30s 导演演示（?demo=1）。时间轴在 demo/directorClock.ts（确定性）；
+  // 这里只放"是否演示"这个渲染开关，供 CameraRig / HUD 读。
+  demoOn: boolean
 
   // 寻优结果回显（HUD 状态行）
   optimizeNote: string | null
@@ -87,6 +107,12 @@ export interface SimState {
 }
 
 const ZERO_YAW = new Array<number>(N_UNITS).fill(0)
+/** 初始 TI：URL `?ti=0.18` 可复现 OOD 取证帧（夹到物理量程；非法值回落 0.06） */
+const BOOT_TI = clampTi(Number(queryVal('ti') ?? TI_DEFAULT))
+/** 初始故障态：URL `?fault=storm` / `?fault=windshift,t02down`（复现灾难截图） */
+const BOOT_FAULTS = faultsFromQuery(queryVal('fault'))
+/** 30s 导演演示：`?demo=1` 且未显式要求七步面板（panel=steps 时由面板接管） */
+const BOOT_DEMO = hasFlag('demo') && queryVal('panel') !== 'steps'
 /** 偏航执行器组：全场 N_UNITS 机，指令 0°、实际 0°（P2；R41-A 派生） */
 const YAW_BANK = createYawBank(N_UNITS, ZERO_YAW)
 const randomAnomalyGap = () => 2 + Math.floor(Math.random() * 4) // 2~5 天
@@ -99,6 +125,8 @@ export const useSim = create<SimState>((set, get) => ({
   tHours: 6,
   playing: true,
   togglePlay: () => set((s) => ({ playing: !s.playing })),
+  // 情景浏览（不是历史回放）：只改日内时刻；偏航指令/目标功率/故障态保持当前值。
+  // 若要做历史回放，必须另有带时间戳的事件流（当前版本没有）。
   seek: (h) => set({ tHours: ((h % 24) + 24) % 24 }),
 
   unitYaw: [...ZERO_YAW],
@@ -114,11 +142,29 @@ export const useSim = create<SimState>((set, get) => ({
   targetMW: FARM_RATED_MW,
   setTargetMW: (v) => set({ targetMW: Math.max(4, Math.min(FARM_RATED_MW, v)) }), // R41-A：量程由布局额定派生（3×3=45 MW，1×3=15 MW）
 
+  ti: BOOT_TI,
+  setTi: (v) => set({ ti: clampTi(v) }),
+
+  applyTelemetry: (f) =>
+    set(() => ({
+      ...(f.tHours === undefined ? {} : { tHours: ((f.tHours % 24) + 24) % 24 }),
+      ...(f.unitYaw === undefined ? {} : { unitYaw: f.unitYaw.map((v) => Math.max(-YAW_CMD_LIMIT_DEG, Math.min(YAW_CMD_LIMIT_DEG, v))) }),
+      ...(f.targetMW === undefined ? {} : { targetMW: Math.max(4, Math.min(FARM_RATED_MW, f.targetMW)) }),
+      ...(f.playing === undefined ? {} : { playing: f.playing }),
+    })),
+
+  faults: BOOT_FAULTS,
+  setFault: (kind) => set((s) => ({ faults: toggleFault(s.faults, kind) })),
+  clearFaults: () => set({ faults: { windShift: false, unitDown: false, stormCutout: false } }),
+
+  demoOn: BOOT_DEMO,
+
   optimizeNote: null,
   optimizeStamp: 0,
   runOptimize: () => {
     const s = get()
-    const r = optimizeYaw(s.tHours, s.unitYaw)
+    // 寻优与实际求值同一 TI / 故障态（v2：否则读数与指令来自两套输入口径）
+    const r = optimizeYaw(s.tHours, s.unitYaw, null, { ti: s.ti, faults: s.faults })
     // 口径诚实化：optimizeYaw 的 baseMW/totalMW 都是「满发、不限功率」口径，
     // 且 baseMW 是「当前偏航」而非「零偏航基准」——因此增益表示的是
     // 由用户当前偏航 → 代理最优偏航的满发收益，不是「较指令前目标功率收益」，
@@ -295,10 +341,14 @@ export function useFarmFrame(): FarmFrame {
   const actYaw = useSim((s) => s.actYaw)
   const targetMW = useSim((s) => s.targetMW)
   const anomaly = useSim((s) => s.anomalyActive)
-  const key = `${tHours}|${actYaw.join(',')}|${targetMW}|${anomaly?.id ?? ''}`
+  const ti = useSim((s) => s.ti)
+  const faults = useSim((s) => s.faults)
+  // 键里必须含 TI 与故障签名：否则调 TI / 注入故障后 HUD 会继续吃旧帧
+  const faultKey = `${faults.windShift ? 'w' : ''}${faults.unitDown ? 'u' : ''}${faults.stormCutout ? 's' : ''}`
+  const key = `${tHours}|${actYaw.join(',')}|${targetMW}|${ti}|${faultKey}|${anomaly?.id ?? ''}`
   if (key !== hudKey || !hudFrame) {
     hudKey = key
-    hudFrame = applyAnomalyToFrame(farmFrame(tHours, actYaw, targetMW), anomaly)
+    hudFrame = applyAnomalyToFrame(farmFrame(tHours, actYaw, targetMW, null, { ti, faults }), anomaly)
   }
   return hudFrame
 }
@@ -306,7 +356,10 @@ export function useFarmFrame(): FarmFrame {
 /** 3D 用：每帧即时读数（useFrame 内直读，绕开 React setState） */
 export function farmFrameNow(): FarmFrame {
   const s = useSim.getState()
-  return applyAnomalyToFrame(farmFrame(s.tHours, s.actYaw, s.targetMW), s.anomalyActive)
+  return applyAnomalyToFrame(
+    farmFrame(s.tHours, s.actYaw, s.targetMW, null, { ti: s.ti, faults: s.faults }),
+    s.anomalyActive,
+  )
 }
 
 /** 机组 id ↔ 下标 */
