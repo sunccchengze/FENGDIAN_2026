@@ -1,0 +1,98 @@
+{
+ "timestamp_utc": "2026-12-19T14:52:59+00:00",
+ "g_meas_pp": NaN,
+ "g_hat_pp": -0.948251,
+ "P_kW": {
+  "test37_total": NaN,
+  "test42_total": 0.053,
+  "per_turbine": {
+   "p1_37": 39.44393914890746,
+   "p2_37": NaN,
+   "p1_42": 28.651016533094584,
+   "p2_42": 24.684046055177124
+  }
+ },
+ "windows": {
+  "test37": {
+   "window": [
+    12500,
+    2875000
+   ],
+   "dt_s": 0.0004000000000132786,
+   "duration_s": 1145.00000003801,
+   "n": 2862500
+  },
+  "test42": {
+   "window": [
+    12500,
+    8562500
+   ],
+   "dt_s": 0.0003999999999564352,
+   "duration_s": 3419.999999627521,
+   "n": 8550000
+  }
+ },
+ "block_bootstrap": {
+  "L": NaN,
+  "H": NaN,
+  "L_double": NaN,
+  "H_double": NaN,
+  "block_s": 30.0,
+  "n_blocks": [
+   3,
+   11
+  ],
+  "B": 2000,
+  "seed": 20261219
+ },
+ "systematics_pp": {
+  "schema": "G1 pre-unblind sensitivity scenarios",
+  "unit": "percentage points of farm-power relative gain (pp)",
+  "instrument_pp": 0.5,
+  "drift_pp": 0.5,
+  "correlated_pp": 1.0,
+  "combination_rule": "conservative_arithmetic_sum",
+  "provenance": {
+   "type": "pre-registered conservative sensitivity tier; NOT measured systematics and NOT a Table 1 total",
+   "paper_reference": "wes-11-4005-2026 Table 1 and Section 3.6 provide individual measurement-uncertainty rules/limits; they do not directly provide these three aggregate farm-power percentage-point values",
+   "values_method": "Analyst-selected stress-test allocation instrument=0.5 pp, drift=0.5 pp, correlated=1.0 pp; locked before unblinding as an explicit sensitivity scenario only",
+   "no_fabrication_notice": "Do not cite these values as measured or as values transcribed from Table 1. Also report sensitivity results at each component individually and under their conservative sum."
+  },
+  "scenario_set_pp": [
+   {
+    "name": "low",
+    "instrument_pp": 0.25,
+    "drift_pp": 0.25,
+    "correlated_pp": 0.5
+   },
+   {
+    "name": "nominal_preregistered",
+    "instrument_pp": 0.5,
+    "drift_pp": 0.5,
+    "correlated_pp": 1.0
+   },
+   {
+    "name": "high",
+    "instrument_pp": 1.0,
+    "drift_pp": 1.0,
+    "correlated_pp": 2.0
+   }
+  ],
+  "locked_for": "sensitivity analysis only; does not resolve missing calibration/units evidence or authorize unblinding"
+ },
+ "envelope_pp": {
+  "L": NaN,
+  "H": NaN
+ },
+ "thresholds_pp": {
+  "delta": 1.0,
+  "eps": 2.0
+ },
+ "rule_choice": "0",
+ "verdict": "NO-GO（方向错误或误差超限→立刻停止推广）",
+ "sealed_sha256": "8f6ed4942975a6ad7dd1b5bb242368f9f1722b86b012f369ce4e359af6378352",
+ "caveats": [
+  "积分时间尺度未测 → 块长取 30 s 下限（块长加倍敏感性已列）",
+  "暗坑①各自稳态窗 ②仅 Power/Meas 250Hz ③attrs 空→常量注入"
+ ]
+}

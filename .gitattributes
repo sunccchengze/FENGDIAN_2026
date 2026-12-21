@@ -21,3 +21,8 @@
 *.ttf binary
 *.woff binary
 *.woff2 binary
+
+# 例外（仅限 Round 2 封存件）：封存 JSON 与校验清单强制 LF，使字节哈希跨平台稳定。
+# 范围严格限定在 sealed_r2/，不改变上方对存量文本文件的约定。
+**/sealed_r2/*.json text eol=lf
+**/sealed_r2/*.sha256 text eol=lf
