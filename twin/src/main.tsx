@@ -9,7 +9,7 @@ import { pickSourceFromQuery } from './data/telemetry'
 import { debugEnabled } from './data/debug'
 import { bindFloris3D } from './data/florisData'
 import { applyCleanHud } from './data/urlParams'
-import { renderSample } from './debug/perfProbe.ts'
+import { renderInfo, renderSample } from './debug/perfProbe.ts'
 
 // FLORIS 三维速度场（真实数据件 135KB）：异步绑定，不阻塞首帧；
 // 绑定成功后风纱/流线在覆盖区自动切换为真场采样（florisData.sampleWorldU）
@@ -34,6 +34,7 @@ if (debugEnabled()) {
   ;(window as unknown as Record<string, unknown>).__aeolus_stats = () => ({
     calls: renderSample.calls, triangles: renderSample.triangles,
     fps: Number(renderSample.fps.toFixed(1)), quality: useSim.getState().quality, layout: useSim.getState().actYaw.length,
+    gpu: renderInfo.name,
   })
   const tq = new URLSearchParams(location.search).get('t')
   if (tq && Number.isFinite(Number(tq))) useSim.setState({ tHours: Number(tq), playing: false })

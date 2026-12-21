@@ -664,7 +664,7 @@ function TiControl() {
       </div>
       <div className="tinote">
         {ood
-          ? <><b className="ood-word">OOD 外推</b>：{ti < TI_VALID_MIN ? '低于' : '高于'}验证带 [{TI_VALID_MIN.toFixed(2)}, {TI_VALID_MAX.toFixed(2)}]，尾流恢复趋势不可作结论</>
+          ? <><b className="ood-word">FAULT-OOD</b>：{ti < TI_VALID_MIN ? '低于' : '高于'}验证带 [{TI_VALID_MIN.toFixed(2)}, {TI_VALID_MAX.toFixed(2)}]，仅为外推、不作为控制依据</>
           : <>验证带 [{TI_VALID_MIN.toFixed(2)}, {TI_VALID_MAX.toFixed(2)}] · 对标工况仅 0.06 · 带内仍为代理，非实测</>}
         <Badge k="代理" />
       </div>

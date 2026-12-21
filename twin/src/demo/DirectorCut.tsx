@@ -139,6 +139,8 @@ export default function DirectorCut() {
         </div>
       </div>
 
+      <div className="dir-rate">{DIRECTOR_YAW_TIME_SCALE}× 偏航演示倍速 · 真实执行器 0.3°/s</div>
+
       <div className="dir-rail">
         <button className="dir-btn" onClick={toggle} aria-label={paused ? '继续演示' : '暂停演示'}>
           {paused ? '▶' : '❚❚'}

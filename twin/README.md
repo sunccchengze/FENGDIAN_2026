@@ -3,6 +3,10 @@
 > 用户原图「未来能源数字孪生系统」的高保真演示平台（1920×1080 等比舞台，深空蓝 · 纯白全息线稿）。
 > 定位（docs/03 裁决）：大创结题法定交付物"多机协同智能功率控制与数字孪生演示平台"的**浏览器端演示形态**；零后端、完全离线。
 
+## 冻结状态（先看这个）
+`FROZEN.md` 的冻结仍有效。v2 只做「2026-12-20 审查 16 条收口」，按 **ADR-2026-008** 一次性豁免；
+GCH 默认常数、`physical_validation: false`、零后端红线均未动。改动量与回退点见 `FROZEN.md` 文末。
+
 ## 技术栈
 Vite 8 + React 19 + TS 6 + three 0.185 + R3F 9 + drei + @react-three/postprocessing + zustand。
 字体全部 @fontsource 自托管（Noto Sans SC / Orbitron / Rajdhani / Share Tech Mono），无外部网络请求；历史 Barlow Condensed 两件已删除（AUD-23 收口）。
@@ -60,7 +64,8 @@ node scripts/qa2.mjs <baseUrl含debug> <curtail.png> <optimize.png>  # 联动/�
 
 ## 调试/QA 键（生产构建需先 `?debug=1` 解锁；dev 常开）
 `?cam=方位角,仰角,距离[,tx,ty,tz]` 机位锁定（自动跳过开场）· `?t=10.2` 锁定时刻并暂停（A/B 截图可复现）
-· `?noveil=1` 关闭风纱层 · `?q=low|medium|high` 画质锁定 · `?intro0=1` 跳过开场 ·
+· `?debug=1` 调试面板（p50/p95/p99 + draw calls + **WebGL 渲染器名**；SwiftShader 只作链路验证）·
+`?noveil=1` 关闭风纱层 · `?q=low|medium|high` 画质锁定 · `?intro0=1` 跳过开场 ·
 `?layout=1x3|3x3` 布局切换（R42，默认 3×3；1×3=3×3 中列串列，T01–T03 北→南）·
 `?freeze=1` 渲染相位冻结（R42，取证用：同参数两次渲染逐像素可比；演示默认关）·
 `?demo=1` **30 s 导演演示**（确定性时间轴，`?t=23` 钉帧；编舞 ×6 压缩偏航执行，界面明示）·

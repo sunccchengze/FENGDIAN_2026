@@ -971,3 +971,22 @@ body:has(.director) .col.right { display: none; }
 /* 三台机组的滑杆必须完整可见：伺服区按内容定高，不再被上下挤压 */
 .panel.pservo { flex: 0 0 auto; }
 .panel.pservo .servos { flex: 0 0 auto; height: auto; min-height: 0; overflow: visible; }
+
+/* OOD 是"红牌"，不是提示色：FAULT-OOD 与停机/断连同色系 */
+.ticontrol .ti-val.ood { color: #ff6b6b; }
+.tinote .ood-word { color: #ff6b6b; font-weight: 700; }
+
+/* 调试面板：渲染器名一眼可见（SwiftShader 时直接判"勿引用"） */
+.dbggpu { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 导演模式常驻倍速牌：不依赖结论卡，全程可见 */
+.dir-rate {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 150px;
+  padding: 3px 8px;
+  font-size: 9.5px; letter-spacing: 0.06em; color: #fbbf24;
+  background: rgba(3, 12, 21, 0.72);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+@media (max-width: 900px) {
+  .dir-rate { left: 50%; bottom: 128px; font-size: 9px; }
+}
