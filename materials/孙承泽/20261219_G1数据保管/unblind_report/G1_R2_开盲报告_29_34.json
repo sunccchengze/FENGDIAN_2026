@@ -1,0 +1,138 @@
+{
+ "script_version": "g1_unblind_r2 v1 (2026-12-20; reuses g1_unblind pure functions)",
+ "timestamp_utc": "2026-12-20T15:12:05+00:00",
+ "pair": "29_34",
+ "base_test": 29,
+ "yaw_test": 34,
+ "g_meas_pp": 4.6404,
+ "g_hat_pp": 13.423300159755902,
+ "rule_choice": "30",
+ "P_W": {
+  "base_total": 53.67941226880589,
+  "yaw_total": 56.170344974029845,
+  "per_turbine": {
+   "WT1_base": 42.631992148234886,
+   "WT2_base": 11.047420120571001,
+   "WT1_yaw": 30.91083379499824,
+   "WT2_yaw": 25.259511179031602
+  }
+ },
+ "windows": {
+  "base": {
+   "P1": 42.631992148234886,
+   "P2": 11.047420120571001,
+   "total": 53.67941226880589,
+   "window": [
+    1250,
+    285000
+   ],
+   "n_window": 283750,
+   "n_valid": 281386,
+   "valid_fraction": 0.9916687224669604,
+   "nan_wt1": 0,
+   "nan_wt2": 2364,
+   "fs_hz": 250.0,
+   "dt_s": 0.004
+  },
+  "yaw": {
+   "P1": 30.91083379499824,
+   "P2": 25.259511179031602,
+   "total": 56.170344974029845,
+   "window": [
+    1250,
+    987500
+   ],
+   "n_window": 986250,
+   "n_valid": 979090,
+   "valid_fraction": 0.9927401774397973,
+   "nan_wt1": 0,
+   "nan_wt2": 7160,
+   "fs_hz": 250.0,
+   "dt_s": 0.004
+  }
+ },
+ "block_bootstrap": {
+  "L": 4.156546666488861,
+  "H": 5.084577212502158,
+  "L_double": 4.190105635319665,
+  "H_double": 5.070906223849169,
+  "block_s": 30.0,
+  "n_blocks": [
+   37,
+   130
+  ],
+  "n_blocks_double": [
+   18,
+   65
+  ],
+  "B": 2000,
+  "seed": 20261219,
+  "block_rule": "floor(n/L), tail block dropped (post-unblind D2 audit item)"
+ },
+ "systematics_pp": {
+  "schema": "G1 pre-unblind sensitivity scenarios",
+  "unit": "percentage points of farm-power relative gain (pp)",
+  "instrument_pp": 0.5,
+  "drift_pp": 0.5,
+  "correlated_pp": 1.0,
+  "combination_rule": "conservative_arithmetic_sum",
+  "provenance": {
+   "type": "pre-registered conservative sensitivity tier; NOT measured systematics and NOT a Table 1 total",
+   "paper_reference": "wes-11-4005-2026 Table 1 and Section 3.6 provide individual measurement-uncertainty rules/limits; they do not directly provide these three aggregate farm-power percentage-point values",
+   "values_method": "Analyst-selected stress-test allocation instrument=0.5 pp, drift=0.5 pp, correlated=1.0 pp; locked before unblinding as an explicit sensitivity scenario only",
+   "no_fabrication_notice": "Do not cite these values as measured or as values transcribed from Table 1. Also report sensitivity results at each component individually and under their conservative sum."
+  },
+  "scenario_set_pp": [
+   {
+    "name": "low",
+    "instrument_pp": 0.25,
+    "drift_pp": 0.25,
+    "correlated_pp": 0.5
+   },
+   {
+    "name": "nominal_preregistered",
+    "instrument_pp": 0.5,
+    "drift_pp": 0.5,
+    "correlated_pp": 1.0
+   },
+   {
+    "name": "high",
+    "instrument_pp": 1.0,
+    "drift_pp": 1.0,
+    "correlated_pp": 2.0
+   }
+  ],
+  "locked_for": "sensitivity analysis only; does not resolve missing calibration/units evidence or authorize unblinding"
+ },
+ "envelope_pp": {
+  "L": 2.1565,
+  "H": 7.0846
+ },
+ "thresholds_pp": {
+  "delta": 1.0,
+  "eps": 2.0
+ },
+ "verdict": "NO-GO（方向错误或误差超限→立刻停止推广）",
+ "primary_track": "floris_r2",
+ "auxiliary_tracks_info": {
+  "pywake_fixed_ti01": {
+   "g_hat_pp": 3.755318233581484,
+   "g_hat_minus_g_meas_pp": -0.885069,
+   "note": "辅助对照，信息列示，不参与判定"
+  },
+  "pywake_explicit_ti": {
+   "g_hat_pp": 2.8259489312491004,
+   "g_hat_minus_g_meas_pp": -1.814439,
+   "note": "辅助对照，信息列示，不参与判定"
+  }
+ },
+ "sealed_sha256": "1adf23f33b0b6a4f3fbc89ffaf90caf2a0810ef01e577e1dfe118688c9cd7abd",
+ "caveats": [
+  "L1 [29/34] 文献暴露风险：TestMatrix 关联 WES 2020 (5/647)；判读须带此标记",
+  "L2 [52/57] 同 5.0D 间距，尾流测线 7.5D；非间距外推",
+  "L3 起始时间为占位符 01-Jan-2016，无法辨识日际漂移",
+  "Pitot 风速未做归一化：29→34 为 5.77→5.76，52→57 为 5.74→5.76；其模型效应见封存件的等风速反事实",
+  "积分时间尺度未测 → 块长取 30 s 下限（块长加倍敏感性见 block_bootstrap）",
+  "配对剔除：任一台 NaN 的样本两台同时剔除（nan_wt1/nan_wt2 已分列）"
+ ]
+}
