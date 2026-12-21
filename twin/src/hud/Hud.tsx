@@ -9,6 +9,13 @@ import { demoHref, isDemoOpen, applyCleanHud } from '../data/urlParams.ts' // 20
 import { FREEZE } from '../scene/freeze.ts' // R42：freeze 取证模式挂钟定格
 import { ROTOR_D, WAKE_K, wakeDeflection, yawFactor } from '../data/turbinePhysics'
 import { anomalyLabel } from '../data/anomaly'
+import { PROVENANCE, SOURCE_TAGS, type SourceTag } from '../data/provenance.ts'
+import SourceBadge from './SourceBadge.tsx'
+import LinkChip from './LinkChip.tsx'
+import {
+  TI_MAX, TI_MIN, TI_STEP, TI_VALID_MAX, TI_VALID_MIN, isTiOod, tiToFrac, tiValidBandPct,
+} from '../data/ti.ts'
+import { FAULT_UNIT_ID, STORM_WIND_MS, WIND_SHIFT_DEG, hasAnyFault } from '../data/faults.ts'
 import {
   YAW_RATE_DPS, YAW_DEADBAND_DEG, YAW_STOP_BAND_DEG, yawEtaFrom,
 } from '../core/control/yawDrive'
@@ -45,12 +52,20 @@ function useStageScale() {
 const f1 = (v: number) => v.toFixed(1)
 const f2 = (v: number) => v.toFixed(2)
 const intFmt = (v: number) => Math.round(v).toLocaleString('en-US')
+/** 机组状态 → 中文（全 HUD 唯一映射，矩阵/信息卡/3D 提示共用） */
+const statusZh = (s: string): string =>
+  s === 'alarm' ? '告警'
+    : s === 'curtail' ? '限功率'
+      : s === 'idle' ? '待机'
+        : s === 'offline' ? '断连'
+          : s === 'stop' ? '切出停机'
+            : '运行'
 
-/* ---------- 证据角标 ---------- */
-const Badge = ({ k }: { k: '演示' | '代理' | '示意' }) => <span className={`evb evb-${k === '演示' ? 'd' : k === '代理' ? 'p' : 's'}`}>{k}</span>
+/* 数据溯源角标：单一实现见 SourceBadge.tsx（HUD / 导演层共用） */
+const Badge = SourceBadge
 
 /* ---------- 通用面板 ---------- */
-function Panel({ title, en, badge, children, tall, cls }: { title: string; en?: string; badge?: '演示' | '代理' | '示意'; children: ReactNode; tall?: boolean; cls?: string }) {
+function Panel({ title, en, badge, children, tall, cls }: { title: string; en?: string; badge?: SourceTag; children: ReactNode; tall?: boolean; cls?: string }) {
   return (
     <section className={`panel${tall ? ' tall' : ''}${cls ? ` ${cls}` : ''}`}>
       <i className="c tl" /><i className="c tr" /><i className="c bl" /><i className="c br" />
@@ -111,7 +126,8 @@ function Matrix() {
         <button
           key={u.id}
           role="gridcell"
-          aria-label={`${u.id} ${u.status === 'alarm' ? '告警' : u.status === 'curtail' ? '限功率' : u.status === 'idle' ? '待机' : '运行'}`}
+          aria-label={`${u.id} ${statusZh(u.status)} ${(u.powerKw / 1000).toFixed(1)} 兆瓦`}
+          title={`${u.id} · ${statusZh(u.status)} · 有效风速 ${u.uEff.toFixed(2)} m/s`}
           className={`m s-${u.status}${selected === i ? ' sel' : ''}`}
           onClick={() => setSelected(selected === i ? null : i)}
         >
@@ -208,6 +224,11 @@ function Radar() {
       <div className="radar-readout">
         <b>{f1(frame.windSpeed)} m/s</b>
         <span>来流方位 {intFmt(fromDeg)}° · {DIRS16[domI]} · 尾流损失 {intFmt(frame.wakeLossPct)}%</span>
+        <span className="radar-ti">
+          TI {frame.ti.toFixed(3)}
+          {isTiOod(frame.ti) ? <em className="ood-chip">OOD 外推</em> : <em className="inband-chip">验证带内</em>}
+          {hasAnyFault(frame.faults) && <em className="fault-chip">故障注入中</em>}
+        </span>
         <em>亮环=机组功率 · 走廊=尾流（随偏航扭曲）· 扫描束为示意</em>
       </div>
       <button type="button" className={`btn ghost sm airflow-btn${airflow ? ' on' : ''}`} onClick={() => setAirflow(!airflow)} aria-pressed={airflow}>
@@ -439,8 +460,15 @@ function Alarms() {
   const acked = useSim((s) => s.ackedAlarms)
   const ackAlarm = useSim((s) => s.ackAlarm)
   const setSelected = useSim((s) => s.setSelected)
+  const faults = useSim((s) => s.faults)
   const list = frame.alarms.filter((a) => !acked.includes(a.key))
-  if (list.length === 0) {
+  // 注入故障是"外部世界事件"，阈值引擎不生成告警；这里直接挂事件行，
+  // 保证"0 MW / 断连"不会静默（不可确认：故障仍在就是仍在）。
+  const injected: Array<{ key: string; level: 'warn' | 'crit'; zh: string; en: string; part: string; tid: string | null }> = []
+  if (faults.stormCutout) injected.push({ key: 'fault-storm', level: 'crit', zh: '全场超切出停机', en: 'Storm Cut-out', part: `${STORM_WIND_MS} m/s > 25 m/s 切出阈值`, tid: null })
+  if (faults.unitDown) injected.push({ key: 'fault-unitdown', level: 'crit', zh: `${FAULT_UNIT_ID} 遥测断连`, en: 'Telemetry Link Lost', part: '链路重连中 · 功率按 0 计', tid: FAULT_UNIT_ID })
+  if (faults.windShift) injected.push({ key: 'fault-wind', level: 'warn', zh: `来流方位突变 +${WIND_SHIFT_DEG}°`, en: 'Wind Direction Step', part: '对风偏差 → 余弦损失 + 尾流错位', tid: null })
+  if (list.length === 0 && injected.length === 0) {
     return (
       <div className="alist">
         <div className="aempty"><i className="adot ok" />全场无活动告警（阈值引擎每 10 模拟分钟扫描一次）</div>
@@ -449,6 +477,22 @@ function Alarms() {
   }
   return (
     <div className="alist">
+      {injected.map((a) => (
+        <div key={a.key} className={`ait lv-${a.level}`}>
+          <i className={`adot ${a.level === 'crit' ? 'red' : 'cyan'}`} />
+          <div className="atext">
+            <b>{a.zh}</b>
+            <em>{a.en}{a.tid ? ` · ${a.tid}` : ''} · {a.part}</em>
+          </div>
+          <span className="atime">注入中</span>
+          {a.tid && (
+            <button className="afind" onClick={() => {
+              const idx = FARM.findIndex((f) => f.id === a.tid)
+              if (idx >= 0) setSelected(idx)
+            }}>定位</button>
+          )}
+        </div>
+      ))}
       {list.map((a) => (
         <div key={a.key} className={`ait lv-${a.level}`}>
           <i className={`adot ${a.level === 'crit' ? 'red' : 'cyan'}`} />
@@ -507,10 +551,17 @@ function TurbineCardBody({ i }: { i: number }) {
       <header>
         <b>{u.id}</b>
         <span>{UNIT_NAMEPLATE.model}</span>
+        <Badge k="真实" title="NREL/TP-500-38060 与 FLORIS turbine_library/nrel_5MW.yaml：铭牌几何与功率/推力表为离线引用件" />
         <button onClick={() => setSelected(null)} aria-label="关闭">✕</button>
       </header>
       <div className="tgrid">
-        <label>状态</label><i className={`st s-${u.status}`}>{u.status === 'alarm' ? '告警' : u.status === 'curtail' ? '限功率' : u.status === 'idle' ? '待机' : '运行'}</i>
+        <label>状态</label><i className={`st s-${u.status}`}>{statusZh(u.status)}</i>
+        {u.status === 'offline' && (
+          <><label>遥测链路</label><span className="link-down">RECONNECTING（指数退避重连）<Badge k="演示" /></span></>
+        )}
+        {u.status === 'stop' && (
+          <><label>安全链</label><span className="link-down">超切出停机 · 25 m/s 阈值<Badge k="演示" /></span></>
+        )}
         <label>有功功率</label><span>{intFmt(u.powerKw)} kW / {intFmt(UNIT_NAMEPLATE.ratedKw)} kW<Badge k="代理" /></span>
         <label>偏航角</label><span>{f1(u.yawDeg)}°（实际对风偏差 {f1(u.yawErrDeg)}°，来自执行器）<Badge k="代理" /></span>
         <ActuatorRows i={i} cmd={cmd} />
@@ -578,7 +629,85 @@ function CornerWings({ flip }: { flip?: boolean }) {
   )
 }
 
-/* ---------- 控制控制台（目标功率闭环 + 寻优） ---------- */
+/* ---------- 环境湍流强度 TI（科学输入 + OOD 外推警示帯） ----------
+   ti 曾是写死 0.06（GCH 对标工况）。暴露成滑块后，必须同时暴露它的验证边界：
+   带内 = 代理可信域；带外 = OOD 外推，界面与告警引擎同时降级提示。 */
+function TiControl() {
+  const ti = useSim((s) => s.ti)
+  const setTi = useSim((s) => s.setTi)
+  const ood = isTiOod(ti)
+  const band = tiValidBandPct()
+  const pct = tiToFrac(ti) * 100
+  return (
+    <div className={`ticontrol${ood ? ' ood' : ''}`}>
+      <div className="srow">
+        <span className="slab">湍流强度<em>TI</em></span>
+        <div className="track ti">
+          {/* 验证带（绿）：带外地区以暗红底 + 斜纹提示 OOD */}
+          <i className="ti-ood-zone" aria-hidden="true" />
+          <i className="ti-band" aria-hidden="true" style={{ left: `${band.left}%`, width: `${band.width}%` }} />
+          <input
+            type="range" min={TI_MIN} max={TI_MAX} step={TI_STEP} value={ti}
+            aria-label="环境湍流强度 TI"
+            aria-valuetext={`湍流强度 ${ti.toFixed(3)}，${ood ? '超出验证带，OOD 外推' : '位于验证带内'}`}
+            onChange={(e) => setTi(Number(e.target.value))}
+            style={{ ['--p' as string]: `${pct}%` }}
+          />
+          <div className="trk">
+            <i className="fill" style={{ width: `${pct}%` }} />
+            <i className="head" style={{ left: `${pct}%` }} />
+          </div>
+        </div>
+        <span className={`sval ti-val${ood ? ' ood' : ''}`} title={ood ? '超出 GCH 对标验证带：结果为外推，不得当作结论' : '位于验证带内（仍为代理模型，非实测）'}>
+          {ti.toFixed(3)}
+        </span>
+      </div>
+      <div className="tinote">
+        {ood
+          ? <><b className="ood-word">FAULT-OOD</b>：{ti < TI_VALID_MIN ? '低于' : '高于'}验证带 [{TI_VALID_MIN.toFixed(2)}, {TI_VALID_MAX.toFixed(2)}]，仅为外推、不作为控制依据</>
+          : <>验证带 [{TI_VALID_MIN.toFixed(2)}, {TI_VALID_MAX.toFixed(2)}] · 对标工况仅 0.06 · 带内仍为代理，非实测</>}
+        <Badge k="代理" />
+      </div>
+    </div>
+  )
+}
+
+/* ---------- 故障注入（灾难演示 / 压力测试） ---------- */
+function FaultControl() {
+  const faults = useSim((s) => s.faults)
+  const setFault = useSim((s) => s.setFault)
+  const clearFaults = useSim((s) => s.clearFaults)
+  const any = hasAnyFault(faults)
+  const btn = (kind: 'windShift' | 'unitDown' | 'stormCutout', label: string, title: string) => (
+    <button
+      type="button"
+      className={faults[kind] ? 'on' : ''}
+      aria-pressed={faults[kind]}
+      onClick={() => setFault(kind)}
+      title={title}
+    >
+      {label}
+    </button>
+  )
+  return (
+    <div className={`fault${any ? ' live' : ''}`}>
+      <div className="fhead"><i className="fdot" aria-hidden="true" />FAULT INJECTION · 灾难注入 <Badge k="演示" /></div>
+      <div className="fbtns">
+        {btn('windShift', `风向 +${WIND_SHIFT_DEG}°`, `来流方位瞬时 +${WIND_SHIFT_DEG}°：对风偏差 → 余弦损失 + 尾流错位`)}
+        {btn('unitDown', `${FAULT_UNIT_ID} 断连`, `${FAULT_UNIT_ID} 遥测链路中断：功率归零、状态断连、告警 RECONNECTING`)}
+        {btn('stormCutout', `${STORM_WIND_MS} m/s`, `${STORM_WIND_MS} m/s 高于 25 m/s 切除风速：全场功率归零、安全链停机`)}
+        <button type="button" className="fclear" onClick={clearFaults} disabled={!any} title="清除全部注入，回到正常工况">复归</button>
+      </div>
+      <div className="fnote">
+        {any
+          ? '注入中：HUD / 3D 烟羽 / 告警 / 矩阵读同一帧（演示口径，非真实 SCADA 事件）'
+          : '只改变外部世界（风 / 链路），不改 GCH 物理内核常数'}
+      </div>
+    </div>
+  )
+}
+
+/* ---------- 控制控制台（目标功率闭环 + 寻优 + TI + 故障注入） ---------- */
 function ControlConsole() {
   const targetMW = useSim((s) => s.targetMW)
   const setTargetMW = useSim((s) => s.setTargetMW)
@@ -587,6 +716,7 @@ function ControlConsole() {
   const note = useSim((s) => s.optimizeNote)
   return (
     <div className="console">
+      <LinkChip />
       <div className="srow">
         <span className="slab">需求功率<em>{targetMW >= FARM_RATED_MW ? '不限' : `${f1(targetMW)} MW`}</em></span>
         <div className="track">
@@ -601,8 +731,9 @@ function ControlConsole() {
         </div>
         <span className="sval" title="需求功率/装机容量的指令比">{f1((targetMW / FARM_RATED_MW) * 100)}%</span>
       </div>
+      <TiControl />
       <div className="cbtns">
-        <button className="cbtn primary" onClick={runOptimize} title="按 Jensen 代理模型逐排寻优各机偏航角（研究内容③：功率输入→偏航输出）">
+        <button className="cbtn primary" onClick={runOptimize} title="按 GCH 代理内核逐排寻优各机偏航角（研究内容③：功率输入→偏航输出）">
           下发偏航寻优 <Badge k="代理" />
         </button>
         <button className="cbtn" onClick={resetYaw}>复位对风 0°</button>
@@ -729,6 +860,21 @@ function AnomalyModal() {
   )
 }
 
+/* ---------- 四类溯源图例（真实 / 代理 / 演示 / 示意） ---------- */
+function ProvenanceLegend() {
+  return (
+    <div className="provlegend" role="note" aria-label={`数据溯源图例：${SOURCE_TAGS.join(' / ')}`}>
+      <span className="pl-title">溯源</span>
+      {PROVENANCE.map((p) => (
+        <span className="pl-item" key={p.tag} title={p.note}>
+          <Badge k={p.tag} title={p.note} />
+          <span className="pl-scope">{p.scope}</span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 /* ---------- 主组件 ---------- */
 export default function Hud() {
   useCleanHud() // ?hud=clean：出片时只隐内部控件（声场/布局/七步/画质）
@@ -802,8 +948,8 @@ export default function Hud() {
             <div className="kpi-xl">{f1(frame.totalMW)}<span className="unit">MW</span></div>
             <KpiDelta frame={frame} />
             <div className="kpi-sub">
-              <span>今日电量 {intFmt(frame.energyTodayMWh)} MWh · 年估 {intFmt(frame.energyYearEstMWh)} MWh</span>
-              <span>容量系数 {f1(frame.cfPct)}%（按演示日剖面外推）</span>
+              <span>模拟全天电量 {intFmt(frame.energyTodayMWh)} MWh（固定设置 · 代表日）</span>
+              <span>代表日等效年化 {intFmt(frame.energyYearEstMWh)} MWh（×8760 假设）· 容量系数 {f1(frame.cfPct)}%</span>
             </div>
           </Panel>
 
@@ -812,9 +958,9 @@ export default function Hud() {
               <div className={`kpi-md${maxTempC > 93 ? ' warn' : ''}`}>{f1(maxTempC)}</div>
               <div className="kpi-sub"><span>报警阈值 96℃ · 与告警引擎同源</span></div>
             </Panel>
-            <Panel title="等效满发小时" en="h · 今日" badge="代理">
+            <Panel title="代表日等效满发小时" en="h · 模拟" badge="代理">
               <div className="kpi-md">{f1(frame.energyTodayMWh / FARM_RATED_MW)}</div>
-              <div className="kpi-sub"><span>今日电量 ÷ 装机 {intFmt(FARM_RATED_MW)} MW</span></div>
+              <div className="kpi-sub"><span>模拟全天电量 ÷ 装机 {intFmt(FARM_RATED_MW)} MW · 假设全天固定当前设置</span></div>
             </Panel>
           </div>
 
@@ -856,6 +1002,7 @@ export default function Hud() {
           </Panel>
 
           <Panel title="报警通知" en="Alarms" badge="演示" cls="palarms">
+            <FaultControl />
             <Alarms />
           </Panel>
         </div>
@@ -871,13 +1018,13 @@ export default function Hud() {
             className="tlbar"
             ref={barRef}
             onPointerDown={(e) => { seekFromEvent(e) }}
-            role="slider" aria-label="仿真时间轴" aria-valuemin={0} aria-valuemax={24} aria-valuenow={Math.round(tHours * 10) / 10}
+            role="slider" aria-label="仿真时间轴（情景浏览：只改变日内风况，不重放历史指令）" aria-valuemin={0} aria-valuemax={24} aria-valuenow={Math.round(tHours * 10) / 10}
           >
             <i className="tlfill" style={{ width: `${(tHours / 24) * 100}%` }} />
             <i className="tlhead" style={{ left: `${(tHours / 24) * 100}%` }} />
             {[...Array(24)].map((_, i) => <i key={i} className="tick" style={{ left: `${(i / 24) * 100}%` }} />)}
           </div>
-          <span className="tail" title="24 小时仿真 = 真实 50 秒循环">24h/50s</span>
+          <span className="tail" title="情景浏览：只改变日内风况；偏航指令与目标功率保持当前值（这不是历史回放）">情景浏览 24h/50s</span>
           <button className="fbtn" aria-label="全屏切换" onClick={() => {
             if (document.fullscreenElement) void document.exitFullscreen()
             else void document.documentElement.requestFullscreen?.().catch(() => undefined)
@@ -894,7 +1041,9 @@ export default function Hud() {
           </button>
         )}
 
-        <div className="demo-note">浏览器端演示数据 · 非 SCADA/FLORIS 实时值 <Badge k="演示" /></div>
+        {/* 四类溯源图例常驻：观众不必读文档就知道每个数字的出身 */}
+        <ProvenanceLegend />
+        <div className="foot-note">浏览器端演示数据 · 非 SCADA/FLORIS 实时值 <Badge k="演示" /></div>
       </div>
 
       {/* 随机异常：触发/自动修复/手动修复 */}

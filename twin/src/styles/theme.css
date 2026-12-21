@@ -21,8 +21,8 @@
   --alarm: #ff5566;
   --txt: #dff4ff;
   --font-cn: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
-  --font-num: 'Rajdhani', 'Orbitron', 'DIN Alternate', 'Bahnschrift', system-ui, sans-serif;
-  --font-mono: 'Share Tech Mono', 'Rajdhani', monospace;
+  --font-num: 'Rajdhani', 'Orbitron', 'Noto Sans SC', 'DIN Alternate', 'Bahnschrift', system-ui, sans-serif;
+  --font-mono: 'Share Tech Mono', 'Rajdhani', 'Noto Sans SC', ui-monospace, monospace;
 }
 
 * { box-sizing: border-box; }
@@ -344,8 +344,8 @@ button { font-family: inherit; }
 .wcall.r .wline { background: linear-gradient(270deg, rgba(140, 230, 255, 0.95), rgba(140, 230, 255, 0.25)); }
 .wcall.r .wtext { margin: 0 7px 0 0; text-align: right; }
 
-/* ===== 原图右下角演示标识：不再提供全息/写实模式切换 ===== */
-.demo-note {
+/* ===== 原图右下角演示标识（改名 foot-note，避免与七步面板正文 .demo-note 冲突） ===== */
+.foot-note {
   position: absolute; left: 50%; transform: translateX(-50%); bottom: 46px;
   font-size: 9px; letter-spacing: 0.18em;
   color: rgba(110, 160, 195, 0.75);
@@ -514,8 +514,8 @@ body[data-hud-clean] .topbar .quality { display: none; }
    必须同时撑起 .chart 高度，否则 svg height=100% 塌陷为 0，曲线不可见 */
 .pchart .pbody .chart { flex: 1; min-height: 100px; display: flex; flex-direction: column; }
 .pchart .pbody .chart svg { flex: 1; height: 100%; min-height: 100px; }
-.palarms { flex: 1 1 auto; min-height: 96px; display: flex; flex-direction: column; }
-.panel.pservo { flex: 1 1 auto; min-height: 420px; display: flex; flex-direction: column; }
+.palarms { flex: 1 1 auto; min-height: 120px; display: flex; flex-direction: column; }
+.panel.pservo { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .panel.pservo .pbody { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .panel.pservo .servos { flex: 1 1 auto; height: auto; min-height: 132px; }
 .palarms .pbody { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(120,210,250,.3) transparent; }
@@ -738,7 +738,7 @@ body[data-hud-clean] .topbar .quality { display: none; }
   .kpi-md { font-size: 32px; }
   .pchart { min-height: 104px; }
   .pchart .pbody .chart { min-height: 72px; }
-  .panel.pservo { min-height: 300px; }
+  .panel.pservo { min-height: 0; }
   .panel.pservo .servos { min-height: 96px; }
   .servos { height: 112px; gap: 7px; padding: 4px 6px 2px 2px; }
   .palarms { min-height: 72px; }
@@ -766,4 +766,227 @@ body[data-freeze] *::before,
 body[data-freeze] *::after {
   animation: none !important;
   transition: none !important;
+}
+/* ================================================================
+   v2（2026-12-20）· 四类溯源 / TI 验证带 / 故障注入 / 链路状态
+   纪律：一个饱和警示色（琥珀 OOD、红=故障），其余保持高对比冷色，
+   不加大面积发光、不堆叠圆角卡片。
+   ================================================================ */
+
+/* 四类角标：真实=实心青绿；代理=青；演示=蓝；示意=暗灰 */
+.evb-r { border-color: rgba(110, 231, 183, 0.55); color: #a7f3d0; background: rgba(6, 42, 34, 0.55); }
+.evb-p { border-color: rgba(150, 235, 255, 0.55); color: #c4f1ff; }
+.evb-d { border-color: rgba(110, 200, 245, 0.45); color: #9fd8f2; }
+.evb-s { border-color: rgba(90, 150, 190, 0.4); color: #7fa9c4; }
+
+/* 溯源图例：常驻底部、时间轴上方，一行读完四种出身 */
+.provlegend {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 62px; z-index: 22;
+  display: flex; align-items: center; gap: 12px;
+  padding: 4px 12px;
+  font-size: 9px; letter-spacing: 0.06em;
+  color: #8fb8cf;
+  background: rgba(3, 12, 21, 0.62);
+  border: 1px solid rgba(110, 215, 255, 0.18);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.provlegend .pl-title { color: #6f9cbb; letter-spacing: 0.24em; }
+.provlegend .pl-item { display: inline-flex; align-items: center; gap: 5px; }
+.provlegend .pl-item .evb { margin-left: 0; vertical-align: 0; }
+.provlegend .pl-scope { font-size: 9px; color: #9fc4d8; }
+
+/* TI 滑杆：验证带（绿）与 OOD 区（暗红斜纹）同轨 */
+.ticontrol { margin-top: 8px; }
+.track.ti { position: relative; }
+.track.ti .ti-ood-zone {
+  position: absolute; inset: 6px 0; border-radius: 2px;
+  background: repeating-linear-gradient(135deg, rgba(248, 113, 113, 0.16) 0 3px, rgba(248, 113, 113, 0.04) 3px 7px);
+  border: 1px solid rgba(248, 113, 113, 0.22);
+}
+.track.ti .ti-band {
+  position: absolute; top: 4px; bottom: 4px; border-radius: 2px;
+  background: rgba(110, 231, 183, 0.16);
+  border-left: 1px solid rgba(110, 231, 183, 0.55);
+  border-right: 1px solid rgba(110, 231, 183, 0.55);
+  pointer-events: none;
+}
+.ticontrol .ti-val { color: #a7f3d0; }
+.ticontrol .ti-val.ood { color: #fbbf24; }
+.tinote { margin-top: 4px; font-size: 9.5px; line-height: 1.5; color: #7fa9c4; }
+.tinote .ood-word { color: #fbbf24; letter-spacing: 0.08em; }
+.tinote .evb { margin-left: 4px; }
+
+/* 故障注入：一排开关 + 复归；激活时只加一条琥珀边 */
+.fault { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(110, 215, 255, 0.18); }
+.fault.live { border-top-color: rgba(251, 191, 36, 0.5); }
+.fhead { display: flex; align-items: center; gap: 6px; font-size: 9.5px; letter-spacing: 0.14em; color: #8fb8cf; }
+.fhead .evb { margin-left: 2px; }
+.fdot { width: 5px; height: 5px; border-radius: 50%; background: #3d5a74; }
+.fault.live .fdot { background: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.8); }
+.fbtns { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+/* 三个故障键 + 复归：两行内排完，长标签不再撑破面板 */
+.fbtns button {
+  flex: 1 1 28%; min-width: 0;
+  padding: 4px 6px; font-size: 9.5px; line-height: 1.3;
+  color: #9fd8f2; background: rgba(10, 34, 52, 0.55);
+  border: 1px solid rgba(110, 215, 255, 0.25); border-radius: 3px;
+  cursor: pointer; white-space: nowrap;
+}
+.fbtns button:hover { border-color: rgba(150, 235, 255, 0.6); }
+.fbtns button.on { color: #1a1206; background: #fbbf24; border-color: #fbbf24; }
+.fbtns .fclear { flex: 0 0 auto; color: #8fb8cf; }
+.fbtns .fclear:disabled { opacity: 0.35; cursor: default; }
+.fnote { margin-top: 5px; font-size: 9px; line-height: 1.5; color: #6f9cbb; }
+
+/* 雷达 / 机组卡上的状态小签 */
+.ood-chip, .inband-chip, .fault-chip {
+  display: inline-block; margin-left: 6px; padding: 0 5px;
+  font-style: normal; font-size: 8.5px; letter-spacing: 0.08em;
+  border: 1px solid currentColor; border-radius: 2px;
+}
+.ood-chip { color: #fbbf24; }
+.inband-chip { color: #6ee7b7; }
+.fault-chip { color: #f87171; }
+.link-down { color: #fca5a5; }
+
+/* 右侧单元卡里 offline/stop 行 */
+@media (max-height: 820px) {
+  .provlegend { bottom: 58px; gap: 8px; }
+  .provlegend .pl-scope { display: none; }
+}
+
+/* ?debug=1 性能面板：左下角固定，等宽数字，不遮挡主画面中心 */
+.dbgpanel {
+  position: fixed; right: 18px; bottom: 92px; z-index: 80;
+  width: 286px; padding: 9px 11px;
+  background: rgba(2, 10, 18, 0.92);
+  border: 1px solid rgba(110, 215, 255, 0.32);
+  font-family: var(--font-mono, monospace);
+  color: #bfe7fa;
+  pointer-events: auto;
+}
+.dbghead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.dbghead b { font-size: 10px; letter-spacing: 0.18em; color: #6ee7b7; }
+.dbghead button { background: none; border: 1px solid rgba(110, 215, 255, 0.3); color: #9fd8f2; width: 20px; height: 20px; cursor: pointer; }
+.dbggrid { display: grid; grid-template-columns: 96px 1fr; gap: 2px 8px; margin: 6px 0; font-size: 10px; }
+.dbggrid dt { color: #6f9cbb; }
+.dbggrid dd { margin: 0; color: #d7f6ff; text-align: right; }
+.dbgnote { margin-top: 6px; font-size: 9px; line-height: 1.5; color: #6f9cbb; }
+.dbgerr { font-size: 10px; color: #fca5a5; }
+/* 七步面板占右侧 680px → 调试面板让位到面板左侧 */
+body:has(.demo-panel) .dbgpanel { right: 702px; }
+@media (max-width: 1180px) { .dbgpanel { display: none; } }
+
+/* 链路状态签（演示 / 在线 / 过期 / 断开） */
+.linkchip { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 9px; letter-spacing: 0.04em; color: #8fb8cf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.linkchip i { width: 5px; height: 5px; border-radius: 50%; background: #3d5a74; }
+.linkchip.link-live { color: #a7f3d0; }
+.linkchip.link-live i { background: #6ee7b7; box-shadow: 0 0 7px rgba(110, 231, 183, 0.8); }
+.linkchip.link-stale { color: #fbbf24; }
+.linkchip.link-stale i { background: #fbbf24; }
+.linkchip.link-down { color: #fca5a5; }
+.linkchip.link-down i { background: #f87171; }
+
+/* ?replay=1 离线回放面板 */
+.replaypanel {
+  position: fixed; left: 18px; top: 108px; z-index: 85;
+  width: min(620px, 52vw); max-height: 76vh; overflow: auto;
+  padding: 12px 14px;
+  background: rgba(3, 12, 21, 0.95);
+  border: 1px solid rgba(110, 215, 255, 0.35);
+  color: #cfeaf8; font-size: 11px;
+  pointer-events: auto;
+}
+.replaypanel .rhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.replaypanel .rhead b { font-size: 12px; letter-spacing: 0.16em; color: #d7f6ff; }
+.replaypanel .rhead button { background: none; border: 1px solid rgba(110, 215, 255, 0.3); color: #9fd8f2; width: 22px; height: 22px; cursor: pointer; }
+.replaypanel .rnote { margin: 6px 0; font-size: 10px; line-height: 1.6; color: #8fb8cf; }
+.replaypanel .rrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.replaypanel input[type=file] { font-size: 10px; color: #9fd8f2; max-width: 100%; }
+.rbtn { padding: 4px 8px; font-size: 10px; color: #9fd8f2; background: rgba(110, 215, 255, 0.08); border: 1px solid rgba(110, 215, 255, 0.3); cursor: pointer; }
+.rfile { font-family: var(--font-mono, monospace); font-size: 9.5px; color: #6f9cbb; margin-bottom: 4px; }
+.rerror { margin: 6px 0; padding: 6px 8px; font-size: 10.5px; color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.5); }
+.rstats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0; font-family: var(--font-mono, monospace); font-size: 9.5px; color: #8fb8cf; }
+.rtablewrap { max-height: 300px; overflow: auto; border-top: 1px solid rgba(110, 215, 255, 0.18); }
+.rtable { width: 100%; border-collapse: collapse; font-family: var(--font-mono, monospace); font-size: 10px; }
+.rtable th, .rtable td { padding: 3px 6px; text-align: right; border-bottom: 1px solid rgba(110, 215, 255, 0.1); }
+.rtable th { position: sticky; top: 0; background: #04131f; color: #6f9cbb; font-weight: 500; }
+.rtable th:nth-child(-n+2), .rtable td:nth-child(-n+2) { text-align: left; }
+.rtable tr.miss td { color: #6f8698; }
+.rtable tr.susp td { color: #fbbf24; }
+.rdict { margin-top: 10px; }
+.rdict summary { cursor: pointer; font-size: 10px; letter-spacing: 0.1em; color: #9fd8f2; }
+@media (max-width: 900px) { .replaypanel { left: 8px; right: 8px; width: auto; top: 92px; max-height: 62vh; } }
+
+/* 故障态：停机/断连在矩阵与雷达里必须一眼可辨（不能只改数字） */
+.matrix .m.s-stop { border-color: rgba(248, 113, 113, 0.72); background: rgba(70, 16, 22, 0.55); }
+.matrix .m.s-stop .dot, .matrix .m .dot.d-stop {
+  background: radial-gradient(circle at 35% 30%, #ffd9de, #f87171 55%, #b91c1c);
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.85);
+}
+.matrix .m.s-offline { opacity: 0.6; border-style: dashed; border-color: rgba(248, 113, 113, 0.5); }
+.matrix .m.s-offline .dot, .matrix .m .dot.d-offline { background: #6b7280; box-shadow: none; }
+
+/* 雷达 TI 行：长说明换行，不再溢出面板 */
+.radar-ti { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px 5px; font-size: 9px; line-height: 1.5; color: #8fb8cf; }
+.radar-ti em { margin-left: 0; }
+.tinote { white-space: normal; overflow-wrap: anywhere; }
+
+/* 右列高度预算：雷达缩到 200px、伺服区 110px → 故障注入与告警同屏 */
+.col.right .radar-svg { width: 200px; height: 200px; }
+.panel.pservo .servos { min-height: 110px; gap: 7px; }
+.panel.pservo .console { margin-top: 8px; padding-top: 7px; }
+
+/* 故障注入并入「报警通知」：事件源与事件列表同框，右列不再挤爆 */
+.palarms { min-height: 172px; }
+.palarms .fault { margin: 0 0 6px; padding: 0 0 6px; border-top: 0; border-bottom: 1px dashed rgba(110, 215, 255, 0.18); }
+.palarms .fnote { display: none; }
+.palarms .fhead { font-size: 9px; }
+.palarms .fbtns { margin-top: 4px; }
+.palarms .fbtns button { padding: 3px 4px; font-size: 9px; }
+
+/* 导演覆盖层：章节卡居中（不压左侧 KPI），进度条让开溯源图例 */
+.dir-chapter {
+  left: 50%; top: 86px; transform: translateX(-50%);
+  max-width: min(520px, 46vw);
+  padding-left: 0; border-left: 0; text-align: center;
+  align-items: center;
+}
+.dir-chapter .dir-text { text-align: left; }
+.dir-rail { bottom: 112px; }
+.dir-end { right: 26px; bottom: 166px; }
+@media (max-width: 900px) {
+  .dir-chapter { left: 14px; top: 74px; transform: none; max-width: 72vw; text-align: left; }
+  .dir-rail { bottom: 96px; }
+  .dir-end { bottom: 150px; }
+}
+.fbtns button { overflow: hidden; text-overflow: ellipsis; }
+
+/* 导演模式是"成片"：右列控件让位给结论卡（左列数值保留作对照） */
+body:has(.director) .col.right { display: none; }
+.dir-end { background: #04131f; box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 18px 40px rgba(0,0,0,0.5); }
+
+/* 三台机组的滑杆必须完整可见：伺服区按内容定高，不再被上下挤压 */
+.panel.pservo { flex: 0 0 auto; }
+.panel.pservo .servos { flex: 0 0 auto; height: auto; min-height: 0; overflow: visible; }
+
+/* OOD 是"红牌"，不是提示色：FAULT-OOD 与停机/断连同色系 */
+.ticontrol .ti-val.ood { color: #ff6b6b; }
+.tinote .ood-word { color: #ff6b6b; font-weight: 700; }
+
+/* 调试面板：渲染器名一眼可见（SwiftShader 时直接判"勿引用"） */
+.dbggpu { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 导演模式常驻倍速牌：不依赖结论卡，全程可见 */
+.dir-rate {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 150px;
+  padding: 3px 8px;
+  font-size: 9.5px; letter-spacing: 0.06em; color: #fbbf24;
+  background: rgba(3, 12, 21, 0.72);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+@media (max-width: 900px) {
+  .dir-rate { left: 50%; bottom: 128px; font-size: 9px; }
 }

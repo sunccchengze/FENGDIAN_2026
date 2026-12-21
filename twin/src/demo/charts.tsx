@@ -152,7 +152,7 @@ export function PowerBars({ svgId, svgRefCb, title, groups, note }: SvgProps & {
           </g>
         )
       })}
-      <text x={12} y={H - 8} fontSize={9} fill={CC.text}>{note ?? `固定刻度 0–3600 kW · 参考=FLORIS 4.6.6，预测=GCH 内核（重合即偏差 < 0.01 kW）`}</text>
+      <text x={12} y={H - 8} fontSize={9} fill={CC.text}>{note ?? `固定刻度 0–3600 kW · 参考仿真=FLORIS 4.6.6，快速计算=TS GCH（重合即偏差 < 0.01 kW）`}</text>
     </svg>
   )
 }
@@ -203,9 +203,9 @@ export function RefPredCase({ svgId, svgRefCb, title, c }: SvgProps & { c: DemoC
       })}
       <g fontSize={8.5} fill={CC.text}>
         <rect x={PX0} y={H - 22} width={10} height={10} fill={CC.ref} />
-        <text x={PX0 + 14} y={H - 13}>参考值 {c.refTotalKw.toFixed(1)} kW（总）</text>
+        <text x={PX0 + 14} y={H - 13}>参考仿真 {c.refTotalKw.toFixed(1)} kW（总）</text>
         <rect x={PX0 + 120} y={H - 22} width={10} height={10} fill={CC.fast} />
-        <text x={PX0 + 134} y={H - 13}>预测值 {c.predTotalKw.toFixed(1)} kW</text>
+        <text x={PX0 + 134} y={H - 13}>快速计算 {c.predTotalKw.toFixed(1)} kW</text>
       </g>
       <text x={12} y={H - 2} fontSize={8.5} fill={CC.err}>
         偏差：总功率 {(Math.abs(c.errKw) * 1000).toFixed(3)} mW / 单机最大 {c.maxUnitErrKw.toExponential(1)} kW（浮点噪声级）
@@ -222,13 +222,14 @@ export function RefPredAll({ svgId, svgRefCb, title, cases }: SvgProps & { cases
   const lo = 2650, hi = 3350
   const xA = (v: number) => A.x0 + ((v - lo) / (hi - lo)) * A.w
   const yA = (v: number) => A.y0 + A.h - ((v - lo) / (hi - lo)) * A.h
+  const uniqueYaw = new Set(cases.map((c) => c.yaw.join(','))).size
   const [elo, ehi] = SCALES.errKwLog
   const yB = (v: number) => B.y0 + B.h - ((Math.log10(Math.max(elo, v)) - Math.log10(elo)) / (Math.log10(ehi) - Math.log10(elo))) * B.h
   return (
     <svg id={svgId} viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: 'block', background: 'rgba(2,10,18,0.92)' }}
       xmlns="http://www.w3.org/2000/svg" fontFamily={FONT} ref={svgRefCb}>
       <text x={12} y={14} fontSize={12} fill={CC.textHi}>{title}</text>
-      <text x={A.x0} y={24} fontSize={8.5} fill={CC.text}>总功率 参考 vs 预测（固定 2650–3350）</text>
+      <text x={A.x0} y={24} fontSize={8.5} fill={CC.text}>总功率 参考仿真 vs 快速计算（固定 2650–3350）</text>
       <rect x={A.x0} y={A.y0} width={A.w} height={A.h} fill="none" stroke={CC.axis} strokeWidth={0.9} />
       <line x1={xA(lo)} y1={yA(lo)} x2={xA(hi)} y2={yA(hi)} stroke={CC.err} strokeWidth={1} strokeDasharray="4 3" opacity={0.8} />
       {cases.map((c) => (
@@ -248,12 +249,12 @@ export function RefPredAll({ svgId, svgRefCb, title, cases }: SvgProps & { cases
       {cases.map((c, i) => (
         <circle key={c.id} cx={B.x0 + 8 + (i / (cases.length - 1)) * (B.w - 16)} cy={yB(c.maxUnitErrKw)} r={1.8} fill={CC.fast} opacity={0.9} />
       ))}
-      <text x={B.x0} y={B.y0 + B.h + 12} fontSize={8.5} fill={CC.text}>横轴=41 工况顺序（none→统一→上游→中游→greedy）</text>
+      <text x={B.x0} y={B.y0 + B.h + 12} fontSize={8.5} fill={CC.text}>横轴=41 条记录顺序（none→统一→上游→中游→greedy）</text>
       <text x={12} y={H - 14} fontSize={8.5} fill={CC.text}>
-        41 工况（≥20 独立工况验收）· 快速模型为闭式内核（无训练）→ 全部为未参与训练的独立测试工况
+        {cases.length} 条记录 / {uniqueYaw} 组不同偏航输入（零偏航重复记录计入左图，统计口径另报）· TS GCH 为无训练闭式内核
       </text>
       <text x={12} y={H - 2} fontSize={8.5} fill={CC.err}>
-        最大单机偏差 {Math.max(...cases.map((c) => c.maxUnitErrKw)).toExponential(2)} kW = 浮点实现噪声（同方程移植），非模型误差
+        最大单机偏差 {Math.max(...cases.map((c) => c.maxUnitErrKw)).toExponential(2)} kW = 同方程移植的浮点实现噪声，不是 PINN/模型精度
       </text>
     </svg>
   )
@@ -275,7 +276,7 @@ export function AccTimeChart({ svgId, svgRefCb, title, cases }: SvgProps & { cas
     <svg id={svgId} viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: 'block', background: 'rgba(2,10,18,0.92)' }}
       xmlns="http://www.w3.org/2000/svg" fontFamily={FONT} ref={svgRefCb}>
       <text x={12} y={14} fontSize={12} fill={CC.textHi}>{title}</text>
-      <text x={12} y={26} fontSize={9} fill={CC.text}>单工况求解耗时 (ms) · 对数 0.05–20 · 横轴=41 工况</text>
+      <text x={12} y={26} fontSize={9} fill={CC.text}>单工况求解耗时 (ms) · 对数 0.05–20 · 横轴=41 条记录</text>
       <rect x={PX0} y={PY0} width={PW} height={PH} fill="none" stroke={CC.axis} strokeWidth={0.9} />
       {[0.1, 1, 10].map((v) => (
         <g key={v}>
@@ -292,11 +293,11 @@ export function AccTimeChart({ svgId, svgRefCb, title, cases }: SvgProps & { cas
       <text x={PX0} y={PY0 + PH + 13} fontSize={8.5} fill={CC.text}>横轴：none → 统一×13 → 上游×13 → 中游×13 → greedy</text>
       <g fontSize={9} fill={CC.text}>
         <circle cx={20} cy={H - 58} r={3} fill={CC.ref} />
-        <text x={28} y={H - 55}>FLORIS 4.6.6 实算（oracle 生成机墙钟，存档值）均值 {refMean.toFixed(1)} ms</text>
+        <text x={28} y={H - 55}>FLORIS 4.6.6 仿真（oracle 生成机墙钟，存档值）均值 {refMean.toFixed(1)} ms</text>
         <circle cx={20} cy={H - 42} r={3} fill={CC.fast} />
-        <text x={28} y={H - 39}>GCH 内核（浏览器端）均值 {predMean.toFixed(2)} ms · P95 {p95.toFixed(2)} ms（&lt;1 s 交互预算 ✓）</text>
+        <text x={28} y={H - 39}>TS GCH（浏览器端）均值 {predMean.toFixed(2)} ms · P95 {p95.toFixed(2)} ms（&lt;1 s 交互预算 ✓）</text>
       </g>
-      <text x={12} y={H - 22} fontSize={9} fill={CC.text}>精度：NMAE(总功率) = {nmae.toExponential(2)}% · 单机最大偏差 {maxErr.toExponential(1)} kW</text>
+      <text x={12} y={H - 22} fontSize={9} fill={CC.text}>精度：NMAE(41 条记录) = {nmae.toExponential(2)}% · 单机最大偏差 {maxErr.toExponential(1)} kW</text>
       <text x={12} y={H - 8} fontSize={8.5} fill={CC.err}>两组耗时不在同一机器测得（FLORIS 为生成环境存档、内核为当前浏览器实测）；量级差 ~{Math.round(refMean / Math.max(predMean, 1e-9))}× 仅作量级参考，不作同机加速比结论</text>
     </svg>
   )

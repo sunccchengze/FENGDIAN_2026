@@ -6,7 +6,9 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import {
   farmFrame, optimizeYaw, windAt, FARM_RATED_MW, N_UNITS, dayNight, sunWarmth,
+  __freezeCachesForTest, __zeroYaw,
 } from '../src/data/farmSim.ts'
+import { gridFrequency } from '../src/data/turbinePhysics.ts'
 import { powerCurveKw, yawFactor, wakeDeficit, TILT_F, wakeDeflection } from '../src/data/turbinePhysics.ts'
 import {
   FARM, SERVOS, ROW_COUNT, SUBSTATION, FARM_CENTER, terrainHeight, terrainSurfaceY,
@@ -42,6 +44,24 @@ import {
   createYawActuator, stepYaw, yawEtaFrom, createYawBank, stepYawBank, snapYawBank,
   bankActual, YAW_RATE_DPS, YAW_DEADBAND_DEG, YAW_STOP_BAND_DEG,
 } from '../src/core/control/yawDrive.ts'
+// 2026-12-20 审查 01/03/05/06/08/13/14：七步演示的数据契约
+import {
+  buildCases, buildCaseAudit, buildSummary, solveRun, reviewCase, matchCase,
+  inferCase, gainDirection, relPct, runGreedy,
+  TAG_REF, TAG_FAST, MODEL_EXECUTED,
+  type DemoRun,
+} from '../src/demo/demoData.ts'
+// 2026-12-20 审查 09/10/11：遥测整帧原子提交、脱敏回放、链路状态
+import {
+  sanitizeControlFrame, sanitizeObservationFrame, linkPhaseNow, LINK_STALE_MS,
+  TELEMETRY_PROTOCOL_VERSION, backoffMs,
+} from '../src/data/telemetryContract.ts'
+import { parseReplayCsv, parseReplayFile } from '../src/data/replay.ts'
+import {
+  CHAPTERS, DIRECTOR_DURATION, DIRECTOR_HOLD_START, DIRECTOR_CLIMAX_T,
+  chapterAt, isHold, cameraAt, yawAt, progressAt, directorChain, DIRECTOR_HOUR,
+} from '../src/demo/directorTimeline.ts'
+import { TELEMETRY_DICTIONARY, CHANNEL_ZH, NO_REAL_CONTROL } from '../src/data/telemetryDictionary.ts'
 
 const TWIN_ROOT = new URL('../', import.meta.url).pathname // 脚本相对 twin 根，免 cwd 依赖（AUD-21）
 
@@ -1163,8 +1183,9 @@ if (ACTIVE_LAYOUT === '3x3')
     !uc.searchParams.has('demo') && uc.searchParams.get('layout') === '1x3', closeFrom)
   ok('七步入口：关闭后 step 仍在（下次进来回到同一步）', uc.searchParams.get('step') === '5')
 
-  ok('七步入口：isDemoOpen 与 App.tsx 的 has(\'demo\') 同口径',
-    isDemoOpen('?demo=1') && isDemoOpen('?layout=1x3&demo=1&step=3') && !isDemoOpen('?layout=1x3') && !isDemoOpen(''))
+  ok('七步入口：isDemoOpen 只认 panel=steps（?demo=1 是导演演示）',
+    !isDemoOpen('?demo=1') && isDemoOpen('?layout=1x3&demo=1&panel=steps&step=3')
+    && !isDemoOpen('?layout=1x3') && !isDemoOpen(''))
 
   ok('七步入口：反复开关不产生重复参数',
     (demoHref(demoHref('http://h/?layout=3x3', true), true).match(/demo=/g) ?? []).length === 1)
@@ -1216,5 +1237,267 @@ if (ACTIVE_LAYOUT === '3x3')
   ok('出片模式：不过度隐藏 —— 没有 body[data-hud-clean] 直接针对 .panel/.badge 的规则',
     !/body\[data-hud-clean\][^}]*\.(panel|badge)\b/.test(css))
 }
+// ---------------------------------------------------------------------------
+// 2026-12-20 审查报告（16 条）· 七步演示数据契约
+//   01 负偏航 ≠ 降功率：方向只由有符号差值判定
+//   03 41 条记录 / 38 组不同输入（零偏航重复）
+//   05 一份运行绑定卡片/流场/导出；不借用未匹配的参考值
+//   06 进步骤不自动求解、不下发（源码级回归锁）
+//   08 5° 死区边界：0→5 起动、0→4 不动
+//   13 计时快照不可变，连续导出完全一致
+//   14 调用数 = 39 候选 + 3 确认 = 42
+// ---------------------------------------------------------------------------
+{
+  console.log('-- 七步演示 · 审查回归 --')
+  const cases = buildCases()
+  const audit = buildCaseAudit(cases)
+  const none = cases.find((c) => c.id === 'none')!
+  const uni30 = cases.find((c) => c.id === 'unified-30')!
+  const uni15 = cases.find((c) => c.id === 'unified-15')!
+  const greedy = cases.find((c) => c.id === 'greedy')!
+
+  // 01 方向判定：90/100/110 三档 + 三行真实参考值
+  ok('01 差值判定：90/100/110 kW（基准 100）→ down/flat/up',
+    gainDirection(90, 100) === 'down' && gainDirection(100, 100) === 'flat' && gainDirection(110, 100) === 'up')
+  ok('01 容差内不编故事：100.03 kW 视为持平（容差 0.05%）', gainDirection(100.03, 100) === 'flat')
+  ok('01 真实行：统一 −30° 高于基准（不是"降功率"）',
+    gainDirection(uni30.refTotalKw, none.refTotalKw) === 'up' && relPct(uni30.refTotalKw, none.refTotalKw) > 9.9)
+  ok('01 真实行：统一 −15° 高于基准', gainDirection(uni15.refTotalKw, none.refTotalKw) === 'up')
+  ok('01 真实行：逐机贪心仍是三者最高',
+    greedy.refTotalKw > uni15.refTotalKw && greedy.refTotalKw > uni30.refTotalKw)
+  ok('01 结论与角度符号解耦：负角可以增功', uni30.yaw.every((v) => v === -30) && relPct(uni30.refTotalKw, none.refTotalKw) > 0)
+
+  // 03 记录数 vs 独立输入
+  ok('03 原始记录 = 41 条', audit.records === 41 && cases.length === 41)
+  ok('03 去重后 = 38 组不同偏航输入', audit.uniqueInputs === 38)
+  ok('03 零偏航重复记录恰为 4 条（none/unified0/up0/mid0）',
+    audit.zeroIds.length === 4 && audit.zeroIds.includes('none') && audit.zeroIds.includes('unified0'))
+  ok('03 两套 NMAE 口径都给出有限值',
+    Number.isFinite(audit.nmae41Pct) && Number.isFinite(audit.nmaeUniquePct) && audit.nmae41Pct >= 0)
+
+  // 05 单次求解绑定
+  const run: DemoRun = solveRun(cases)
+  const sumP = run.predP.reduce((a, b) => a + b, 0)
+  ok('05 逐机功率之和 = 总功率（< 0.01 kW）', Math.abs(sumP - run.predTotalKw) < 0.01,
+    `${sumP} vs ${run.predTotalKw}`)
+  ok('05 优化结果 = 三个阶段的最终偏航（不是写死的 [30,25,0]）',
+    run.yaw.join(',') === run.optimize.stages[2].yaw3.join(','))
+  ok('05 参考值只在偏航组合完全匹配时附上', run.matchedCaseId === 'greedy' && run.matchedRef?.totalKw === greedy.refTotalKw)
+  ok('05 非存档组合不借用参考值：matchCase([20,10,0]) = null', matchCase(cases, [20, 10, 0]) === null)
+  const alt = inferCase([20, 10, 0])
+  ok('05 替换工况 [20,10,0]：Σ逐机 = 总功率', Math.abs(alt.p.reduce((a, b) => a + b, 0) - alt.totalKw) < 1e-6)
+  ok('05 基线与优化读同一份运行：优化流场来自 run.field',
+    run.field.u.length === 33 * 33 && run.field.u.every((v) => Number.isFinite(v)) && run.field.ms >= 0)
+
+  // 14 调用数
+  const g2 = runGreedy()
+  ok('14 候选评估 = 3 × 13 = 39', g2.candidateEvals === 39)
+  ok('14 阶段确认 = 3，总调用 = 42（读取实测计数）', g2.stageConfirmations === 3 && g2.calls === 42)
+  ok('14 阶段调用合计 = 总调用', g2.stages.reduce((a, s) => a + s.calls, 0) === g2.calls)
+
+  // 13 复核 = 重算 + 比对；导出计时快照幂等
+  const rv = reviewCase(greedy)
+  ok('13 复核是真实重算（与参考值差 < 1e-9 kW）', Math.abs(rv.predKw - greedy.refTotalKw) < 1e-9)
+  ok('13 复核耗时非负且有限', Number.isFinite(rv.ms) && rv.ms >= 0)
+  const timings = { inferMs: 12.34, optimizeMs: run.optimizeMs, reviewMs: rv.ms, fieldMs: run.field.ms }
+  const s1 = buildSummary(cases, run, timings, rv)
+  const s2 = buildSummary(cases, run, timings, rv)
+  ok('13 连续两次导出：计时字段完全相同（不清零）',
+    JSON.stringify(s1.timings) === JSON.stringify(s2.timings) &&
+    s1.timings.fieldMs === run.field.ms && s1.timings.reviewMs === rv.ms)
+  ok('13 连续两次导出：整份 JSON 相同（runId/时间戳来自运行，不重新取时钟）',
+    JSON.stringify(s1) === JSON.stringify(s2))
+  ok('13 未测得的耗时是 null，不伪装成 0',
+    buildSummary(cases, run, { inferMs: 1, optimizeMs: null, reviewMs: null, fieldMs: null }, null)
+      .timings.optimizeMs === null)
+  ok('05 导出绑定本次运行（predKw = run.predTotalKw，参考 = 匹配工况）',
+    s1.runId === run.runId && s1.results.optimized.predKw === run.predTotalKw &&
+    s1.results.optimized.refKw === greedy.refTotalKw && s1.results.optimized.matchedCaseId === 'greedy')
+  ok('02 导出不再出现「实测·FLORIS」标签',
+    !JSON.stringify(s1).includes('实测·FLORIS') && TAG_REF.includes('参考仿真') && TAG_FAST.includes('快速计算'))
+  ok('04 导出声明执行模型 = TS GCH，PINN 未加载（不叫 PINN 推理）',
+    s1.model.executed === MODEL_EXECUTED && s1.model.pinnLoaded === false && /未加载/.test(s1.model.pinnNote))
+  ok('04 导出不含「PINN 代理」表述', !JSON.stringify(s1).includes('PINN 代理'))
+
+  // 08 死区边界：0→5 起动 / 0→10 起动 / 0→−5 起动 / 0→4 不动
+  const runTo = (cmd: number, n = 400) => {
+    let st = createYawActuator(0)
+    for (let i = 0; i < n; i++) st = stepYaw(st, cmd, 0.1)
+    return st
+  }
+  const y5 = runTo(5), y10 = runTo(10), ym5 = runTo(-5), y4 = runTo(4)
+  ok('08 边界：0→5° 起动（死区 = |err| < 5°）', y5.actual > 0.5 && y5.cycles >= 1, `actual=${y5.actual}`)
+  ok('08 边界：0→10° 起动', y10.actual > 5 && y10.cycles >= 1)
+  ok('08 边界：0→−5° 起动（负向同一边界）', ym5.actual < -0.5 && ym5.cycles >= 1)
+  ok('08 边界：0→4° 不动（死区内）', y4.actual === 0 && y4.cycles === 0)
+  ok('08 到达后 eta 为 0，未起动时 eta > 0', yawEtaFrom(30, 0) > 0 && yawEtaFrom(4, 0) === 0)
+
+  // 06 源码级回归锁：goto 与挂载都不允许求解/下发优化角度
+  const panel = readFileSync(new URL('../src/demo/DemoPanel.tsx', import.meta.url), 'utf8')
+  const gotoBody = panel.slice(panel.indexOf('const goto ='), panel.indexOf('const invalidateRun'))
+  ok('06 进步骤 goto 不调用求解器', !gotoBody.includes('solveRun') && !gotoBody.includes('runGreedy'))
+  ok('06 进步骤不下发优化角度（不存在 n >= 4 的 applyDemoYaw 分支）',
+    !gotoBody.includes('n >= 4') && !gotoBody.includes('applyDemoYaw(run'))
+  const mountBody = panel.slice(panel.indexOf("useEffect(() => {\n    if (ACTIVE_LAYOUT !== '1x3') return"), panel.indexOf('}, [])'))
+  ok('06 挂载只推理，不自动求解', !mountBody.includes('solveRun') && !mountBody.includes('startOptimize'))
+  ok('06 ?step= 不再触发自动优化（initialStep 仅用于初始页，不调用求解）',
+    panel.includes("const initialStep = Math.min(7") && !/initialStep\s*>=?\s*4/.test(panel))
+}
+
+// ---------------------------------------------------------------------------
+// 2026-12-20 审查 09/10/11 · 遥测契约（纯函数，不碰 store/DOM）
+// ---------------------------------------------------------------------------
+{
+  console.log('-- 遥测契约 · 审查回归 --')
+  const now = 1_700_000_000_000
+  const opt = { unitCount: 3, ratedMW: 15 }
+  const good = {
+    v: TELEMETRY_PROTOCOL_VERSION, sentAt: now - 1000,
+    tHours: 6, unitYaw: [0, 0, 0], targetMW: 15,
+  }
+  const okFrame = sanitizeControlFrame(good, opt, now)
+  ok('09 合法控制帧通过整帧校验', okFrame.frame !== null && okFrame.frame.unitYaw.length === 3)
+  const clamped = sanitizeControlFrame({ ...good, unitYaw: [999, -999, 0] }, opt, now)
+  ok('09 越界值按契约钳制（999° → 30°）', clamped.frame?.unitYaw[0] === 30 && clamped.frame?.unitYaw[1] === -30)
+  ok('09 钳制有记录（不静默改数）', clamped.rejected.some((r) => r.startsWith('unitYaw')))
+  const badLen = sanitizeControlFrame({ ...good, unitYaw: [0, 0] }, opt, now)
+  ok('10 长度不对 → 整帧拒收（不半更新）', badLen.frame === null && /3 个/.test(badLen.reason ?? ''))
+  const stale = sanitizeControlFrame({ ...good, sentAt: now - 60_000 }, opt, now)
+  ok('10 过期帧拒收并说明原因', stale.frame === null && /过期/.test(stale.reason ?? ''))
+  const future = sanitizeControlFrame({ ...good, sentAt: now + 60_000 }, opt, now)
+  ok('10 时间戳超前帧拒收', future.frame === null && /超前/.test(future.reason ?? ''))
+  const noVer = sanitizeControlFrame({ ...good, v: 2 }, opt, now)
+  ok('10 版本不符拒收', noVer.frame === null)
+  const nonNum = sanitizeControlFrame({ ...good, tHours: '6' }, opt, now)
+  ok('10 非数值 tHours 拒收', nonNum.frame === null)
+
+  // 原子提交：store 只有一个 applyTelemetry 入口，applyFrame 只调它
+  const storeSrc = readFileSync(new URL('../src/state/simStore.ts', import.meta.url), 'utf8')
+  ok('10 store 提供单次 set 的 applyTelemetry（整帧一次提交）',
+    /applyTelemetry:[\s\S]{0,220}set\(\(\) => \(\{/.test(storeSrc))
+  const telSrc = readFileSync(new URL('../src/data/telemetry.ts', import.meta.url), 'utf8')
+  const applyBody = telSrc.slice(telSrc.indexOf('export function applyFrame'), telSrc.indexOf('export function applyPatch'))
+  ok('10 applyFrame 不在校验前写 store', applyBody.indexOf('sanitizeControlFrame') < applyBody.indexOf('applyTelemetry'))
+  ok('10 拒帧路径不调用 applyTelemetry', applyBody.indexOf('if (!r.frame)') < applyBody.indexOf('applyTelemetry'))
+
+  // 09 观测帧：脱敏声明 + 质量码 + 缺测留空
+  const obsRaw = {
+    v: TELEMETRY_PROTOCOL_VERSION, sourceId: 'unit-test-anon', deidentified: true,
+    rows: [
+      { time: '06:00', unitId: 'T01', powerKw: 1753.95, windMs: 8, yawDeg: 0, quality: 'good' },
+      { time: '06:00', unitId: 'T02', powerKw: null, windMs: null, yawDeg: null, quality: 'missing' },
+    ],
+  }
+  const obs = sanitizeObservationFrame(obsRaw, ['T01', 'T02', 'T03'])
+  ok('09 脱敏观测帧通过（缺测保持 null，不补零）', obs.frame?.rows[1].powerKw === null && obs.frame?.rows[1].quality === 'missing')
+  const notDeid = sanitizeObservationFrame({ ...obsRaw, deidentified: undefined }, ['T01', 'T02', 'T03'])
+  ok('09 未声明脱敏 → 拒收', notDeid.frame === null)
+  const noQuality = sanitizeObservationFrame({ ...obsRaw, rows: [{ time: '06:00', unitId: 'T01', powerKw: 1, quality: undefined }] }, ['T01'])
+  ok('09 缺质量码 → 拒收', noQuality.frame === null)
+  const wrongUnit = sanitizeObservationFrame(obsRaw, ['T09'])
+  ok('09 机组号不在当前布局 → 拒收', wrongUnit.frame === null)
+  const obsWithValues = sanitizeObservationFrame({ ...obsRaw, rows: [{ time: '06:00', unitId: 'T01', powerKw: 1, quality: 'missing' }] }, ['T01'])
+  ok('09 missing 行带数值 → 记录（不静默接受）', obsWithValues.rejected.includes('row0:missing-with-values'))
+
+  // CSV 解析（离线文件形态）
+  const csv = '# sourceId=anon-2026-10\ntime,unit,power_kw,wind_ms,yaw_deg,quality\n06:00,T01,1753.95,8.0,0,good\n06:00,T02,,, ,missing\n'
+  const parsed = parseReplayCsv(csv)
+  ok('09 CSV：注释里的 sourceId 被采用', parsed.frame?.sourceId === 'anon-2026-10')
+  ok('09 CSV：缺测行留空（null），不补零', parsed.frame?.rows[1].powerKw === null)
+  const badCsv = 'time,unit,power_kw,wind_ms,yaw_deg,quality\n06:00,T01,1,2,3,great\n'
+  ok('09 CSV：非法质量码 → 整份拒收', parseReplayCsv(badCsv).frame === null)
+  ok('09 JSON：未脱敏文件拒收', parseReplayFile(JSON.stringify({ v: 1, rows: [] })).frame === null)
+
+  // 链路状态：演示 / 在线 / 过期 / 断开
+  ok('10 链路：demo 恒为演示（不会被误显示为在线）', linkPhaseNow(now, null, 'demo') === 'demo')
+  ok('10 链路：最后有效帧超 10 s → 过期', linkPhaseNow(now, now - LINK_STALE_MS - 1, 'live') === 'stale')
+  ok('10 链路：刚收到帧 → 在线', linkPhaseNow(now, now - 1000, 'live') === 'live')
+  ok('10 链路：断开不被"最近有帧"掩盖', linkPhaseNow(now, now - 1000, 'down') === 'down')
+  ok('10 断线退避 0.5/1/2/4/8/16 s 封顶', backoffMs(1) === 500 && backoffMs(2) === 1000 && backoffMs(6) === 16000 && backoffMs(12) === 16000)
+
+  // 09 数据字典：三类齐备；观测列在演示中必须标"无"
+  ok('09 数据字典含指令/观测/推算三类',
+    ['command', 'observation', 'derived'].every((c) => TELEMETRY_DICTIONARY.some((d) => d.channel === c)))
+  ok('09 本演示没有任何"在线观测"字段（观测一律标无）',
+    TELEMETRY_DICTIONARY.filter((d) => d.channel === 'observation').every((d) => !d.available))
+  ok('09 明确声明不控制真实机组', /不控制任何真实机组/.test(NO_REAL_CONTROL) && Object.values(CHANNEL_ZH).length === 3)
+}
+
+// ---------------------------------------------------------------------------
+// v2 · 30 s 导演时间轴（纯函数）：章节覆盖 / 静止窗 / 终点=寻优结果
+// ---------------------------------------------------------------------------
+{
+  console.log('-- 30s 导演时间轴 --')
+  ok('P3 章节覆盖 [0,30)：从 1 到最后，首尾相接且无空洞',
+    CHAPTERS[0].t0 === 0 && CHAPTERS[CHAPTERS.length - 1].t1 === DIRECTOR_DURATION &&
+    CHAPTERS.every((c, i) => i === 0 || c.t0 === CHAPTERS[i - 1].t1))
+  ok('P3 t=30 归入最后一章（不越界）', chapterAt(30).no === CHAPTERS[CHAPTERS.length - 1].no)
+  const chain = directorChain(FARM.map((f) => ({ id: f.id, x: f.x, z: f.z })))
+  ok('P3 串列链按 z 由北到南（上游→下游）', chain.every((u, i) => i === 0 || u.z >= chain[i - 1].z))
+  const cHold = cameraAt(DIRECTOR_HOLD_START, chain)
+  const cClimax = cameraAt(DIRECTOR_CLIMAX_T, chain)
+  ok('P3 静止窗（22.2–23.0 s）相机位姿逐位相同',
+    isHold(22.5) && JSON.stringify(cHold) === JSON.stringify(cClimax))
+  ok('P3 静止窗之外相机确实移动（不是全程锁死）',
+    JSON.stringify(cameraAt(18, chain)) !== JSON.stringify(cameraAt(26, chain)))
+  const optDir = optimizeYaw(DIRECTOR_HOUR, new Array<number>(chain.length).fill(0), null, { ti: 0.06 }).unitYaw
+  const y0 = yawAt(0, optDir, chain.length)
+  const yClimax = yawAt(DIRECTOR_CLIMAX_T, optDir, chain.length)
+  const expected = optDir.map((v) => Math.round(v * 2) / 2)
+  ok('P3 0 s 时偏航指令全 0（开场不预先下发）', y0.every((v) => v === 0))
+  ok('P3 高潮偏航 = optimizeYaw 终值（0.5° 量化）', yClimax.join(',') === expected.join(','))
+  ok('P3 进度函数单调且边界正确', progressAt(0) === 0 && progressAt(30) === 1 && progressAt(15) > 0.49 && progressAt(15) < 0.51)
+}
+
+// ---------------------------------------------------------------------------
+// v2 · 审查 D1–D7：布局额定 / 只读缓存 / 派生向量 / 超切出 / 字体清理
+// 放在最后执行：深冻结缓存后不再有依赖缓存的用例。
+// ---------------------------------------------------------------------------
+{
+  console.log('-- v2 审查 D1–D7 --')
+  // D1：同样的功率缺额，1×3（15 MW）偏差应是 3×3（45 MW）的 3 倍
+  // 同一个 15 MW 偏差（1×3 是满额、3×3 是三分之一额定）
+  const d15 = gridFrequency(30, 15, 6, 15) - gridFrequency(15, 15, 6, 15)
+  const d45 = gridFrequency(45, 45, 6, 45) - gridFrequency(30, 45, 6, 45)
+  ok('D1 1×3 额定 15 MW：满额缺额 Δf ≈ 0.06 Hz（不再是 45 分母的 1/3）',
+    Math.abs(d15 - 0.06) < 1e-9)
+  ok('D1 同样 15 MW 偏差：3×3 只有 0.02 Hz，1×3 恰为 3 倍',
+    Math.abs(d45 - 0.02) < 1e-9 && Math.abs(d15 / d45 - 3) < 1e-9)
+  ok('D1 非法额定（0 / NaN）不产生 NaN，输出仍被钳在 [49.85,50.15]',
+    Number.isFinite(gridFrequency(0, 15, 6, 0)) && Number.isFinite(gridFrequency(0, 15, 6, Number.NaN)) &&
+    gridFrequency(0, 15, 6, 15) >= 49.85 && gridFrequency(0, 15, 6, 15) <= 50.15)
+  // D2：深冻结轻帧缓存后，farmFrame 仍只读、不抛异常、数值可复现
+  const zy = __zeroYaw()
+  const base = farmFrame(6, zy, 15)
+  const frozen = __freezeCachesForTest()
+  let threw: unknown = null
+  let after: ReturnType<typeof farmFrame> | null = null
+  try { after = farmFrame(6, zy, 15) } catch (e) { threw = e }
+  ok('D2 深冻结全部缓存条目后仍可求值（零异常）', threw === null && frozen > 0)
+  ok('D2 冻结前后同一 tick 的逐机功率/状态逐位一致',
+    !!after && after.totalMW === base.totalMW &&
+    after.units.every((u, i) => u.powerKw === base.units[i].powerKw && u.status === base.units[i].status &&
+      u.tempC === base.units[i].tempC && u.yawDeg === base.units[i].yawDeg))
+  ok('D2 缓存对象确实已被 Object.freeze（否则上面的断言没有意义）', frozen > 0)
+  // D3：零偏航 / 排偏移向量由布局派生
+  ok('D3 __zeroYaw 长度 = N_UNITS = FARM.length（1×3 为 3，3×3 为 9）',
+    zy.length === N_UNITS && zy.length === FARM.length && zy.every((v) => v === 0))
+  const opt = optimizeYaw(6, zy, null, { ti: 0.06 })
+  ok('D3 寻优 rowOffsets 长度 = ROW_COUNT（3），不是写死 3×3 的 3 行数组',
+    opt.rowOffsets.length === ROW_COUNT && ROW_COUNT === 3)
+  ok('D3 寻优输出长度 = 布局机组数', opt.unitYaw.length === zy.length)
+  // D6：26 m/s 超切出风速 → 全场 0 MW、逐机停机、功率为 0
+  const storm = farmFrame(6, zy, 15, { u: 26, fromDeg: 0 })
+  ok('D6 26 m/s：全场 totalMW === 0（不是"限功率"而是切出）',
+    storm.totalMW === 0 && storm.units.every((u) => u.powerKw === 0))
+  ok('D6 26 m/s：逐机状态 = stop（安全链停机）且转速 0',
+    storm.units.every((u) => u.status === 'stop' && u.rpm === 0))
+  // D7：未引用的 Barlow 字体已从 public 与 HTML 中清除
+  const fontDir = 'public/fonts'
+  const barlow = existsSync(fontDir) ? readdirSync(fontDir).filter((f) => /barlow/i.test(f)) : []
+  ok('D7 public/fonts 不再含 Barlow 字件', barlow.length === 0)
+  ok('D7 index.html 不再引用 Barlow', !readFileSync('index.html', 'utf8').toLowerCase().includes('barlow'))
+}
+
 console.log(`\n结果: ${pass} 通过 / ${fail} 失败`)
 process.exit(fail ? 1 : 0)

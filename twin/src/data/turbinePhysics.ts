@@ -189,9 +189,23 @@ export function genTempC(loadFrac: number, tHours: number, unitIdx: number): num
   return ambient + loadHeat + turb
 }
 
-/** 电网频率代理 (Hz)：源荷失衡一阶摆动 + 慢漂移 */
-export function gridFrequency(totalMW: number, targetMW: number, tHours: number): number {
-  const imb = (totalMW - targetMW) / 45
+/**
+ * 电网频率代理 (Hz)：源荷失衡一阶摆动 + 慢漂移。
+ *
+ * BUG-FIX（v2）：分母原为写死的 `45`（3×3 九机额定）。1×3 布局额定 15 MW，
+ * 同样的功率缺额本该产生 3 倍的频率偏差，旧式把它压成 1/3 —— 3×3 与 1×3
+ * 的频率读数在几何切换后不可比。现要求调用方显式传入布局额定（farmSim 传
+ * FARM_RATED_MW，即 N_UNITS×5），本函数不再知道任何具体机组数。
+ * @param ratedMW 布局额定（MW），必须 > 0；非法值按 1 MW 兜底（偏差被钳位，绝不 NaN）
+ */
+export function gridFrequency(
+  totalMW: number,
+  targetMW: number,
+  tHours: number,
+  ratedMW: number,
+): number {
+  const rated = Number.isFinite(ratedMW) && ratedMW > 0 ? ratedMW : 1
+  const imb = (totalMW - targetMW) / rated
   const slow = 0.045 * Math.sin((tHours / 6.3) * Math.PI * 2 + 1.1)
   const f = 50 + imb * 0.06 + slow
   return Math.min(50.15, Math.max(49.85, f))
