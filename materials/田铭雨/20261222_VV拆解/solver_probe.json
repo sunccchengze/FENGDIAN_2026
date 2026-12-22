@@ -1,0 +1,32 @@
+{
+  "executables": {
+    "fluent": null,
+    "fluent2d": null,
+    "ansys": null,
+    "blockMesh": null,
+    "simpleFoam": null,
+    "pimpleFoam": null,
+    "snappyHexMesh": null,
+    "gmsh": null,
+    "elmerSolver": null,
+    "code_saturne": null,
+    "mpirun": null,
+    "gcc": "/usr/bin/gcc",
+    "g++": "/usr/bin/g++"
+  },
+  "python_libraries": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "torch": "2.13.0+cu130",
+    "floris": "4.6.6",
+    "py_wake": "2.6.20",
+    "netCDF4": "1.7.6",
+    "h5py": "ABSENT (ModuleNotFoundError)",
+    "openpyxl": "3.1.5",
+    "tensorflow": "ABSENT (ModuleNotFoundError)"
+  },
+  "openfoam_dirs": [],
+  "conclusion": "无商业 Fluent 授权、无 OpenFOAM / gmsh / SU2 / Code_Saturne 求解器；本机可跑 FLORIS 4.6.6、py_wake 2.6.20、GCI 制造解校验与误差传播模型。"
+}
