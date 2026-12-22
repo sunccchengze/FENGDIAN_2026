@@ -32,7 +32,7 @@ Agent 用的 GitHub App 没有 `workflows` 和 `administration` 权限。2026-12
 
 **顺序不能反**：先有检查，再要求检查，否则所有 PR 都会一直等一个不存在的检查。
 
-1. 把 [`workflow-drafts/ci.yml`](workflow-drafts/ci.yml) 原样提交为 `.github/workflows/ci.yml`。PR 上出现绿色的 `Repository contracts` 即成功。
+1. 把 [`workflow-drafts/ci.yml`](workflow-drafts/ci.yml) 原样提交为 `.github/workflows/ci.yml`。PR 上出现绿色的 `Repository contracts` 即成功；没出现就到 Settings → Actions → General 确认允许运行 Actions。
 2. Settings → Rules → Rulesets → New ruleset → **Import a ruleset**，选 [`ruleset-main.json`](ruleset-main.json) → Create。
 
 命令行等价做法（本人账号，`gh auth login -s workflow` 之后）：
