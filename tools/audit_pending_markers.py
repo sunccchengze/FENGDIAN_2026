@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs" / "audits"
+OUT = ROOT / "docs" / "evidence" / "2026-12-22_audit"
 PAT = re.compile(r"(待算|待补|待核|未复核|待签|待批|未验)")
 SKIP = (".git/", "viz/_archive/", "materials/孙承泽/自学白皮书/")
 

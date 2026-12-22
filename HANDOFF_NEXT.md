@@ -22,8 +22,8 @@
 3. **RL 对 PI 已先调 PI 并完成裁决**，勿再拿默认 PI `kp=1.5, ki=0.08` 作“公平基线”。
 4. **CFD 单机推力比参考低 20.0% / 22.0%**，旧的 “−4.4% / −7.0%” 停用。−9.8% / −12.2% 同口径机械功率差是 −20.0% 推力与 +12.8% 盘面速度抵消；交付 `power_W = T·u_disk` 残差 0.0 W；阻塞比 10.82% 与 FLORIS 反解 8.03 m/s 仅为诊断线索。见 [EVID-2026-011](docs/evidence/EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md)。
 5. **7 次 ASME V&V 一键批处理就绪**：本机无 Fluent/OpenFOAM，工作站设置 `FLUENT_EXE` 后双击 `tools/asme_vv_batch.bat`（Linux `tools/asme_vv_batch.sh`），自动断点续跑 + `validate_cfd_export.py` + GCI + `acceptance.json`；本机仅以标注的制造解自检状态机（中断 130 → 续跑/验收 0）。
-6. **Table 1 / DOI 已复核**：`10.5194/wes-11-4005-2026` 全文证实 `D_OMEGA_REL=0.002`、额定 46 W / 0.517 N·m / 850 rpm；`D_Q=0.005` 仍标 Table 1 XLSX 待核，不得升 FULL。见 [EVID-2026-012](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)。全仓 68 行遗留标记见 [`2026-12-22_遗留标记机读清单.md`](docs/audits/2026-12-22_遗留标记机读清单.md)。
-7. **Issue #18 与残留分支**：均已由 PR #19/#36/#42 吸收，无未合并工作；远端关闭/删除属授权操作，单命令交接见 [`2026-12-22_Issue18与残留分支处置核验.md`](docs/audits/2026-12-22_Issue18与残留分支处置核验.md)。
+6. **Table 1 / DOI 已复核**：`10.5194/wes-11-4005-2026` 全文证实 `D_OMEGA_REL=0.002`、额定 46 W / 0.517 N·m / 850 rpm；`D_Q=0.005` 仍标 Table 1 XLSX 待核，不得升 FULL。见 [EVID-2026-012](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)。全仓 68 行遗留标记见 [`2026-12-22_遗留标记机读清单.md`](docs/evidence/2026-12-22_audit/2026-12-22_遗留标记机读清单.md)。
+7. **Issue #18 与残留分支**：均已由 PR #19/#36/#42 吸收，无未合并工作；远端关闭/删除属授权操作，单命令交接见 [`2026-12-22_Issue18与残留分支处置核验.md`](docs/evidence/2026-12-22_audit/2026-12-22_Issue18与残留分支处置核验.md)。
 8. **门禁**：`main` 只收 PR；检查名 `Repository contracts`。规则与激活步骤见 [`ci/README.md`](ci/README.md)。
 9. **冻结**：到 2027-01-05，`skills/`、`twin/`、`viz/`、`docs/` 不收新文件（证据卡除外）；到 2027-06-19，展示线与 RL 代码不改。没有目录级豁免，见 [ADR-2026-007 §4](docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md)。
 
