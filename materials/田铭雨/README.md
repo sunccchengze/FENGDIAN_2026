@@ -27,7 +27,7 @@
 | `audit（数据提取过程）/` | 数据提取脚本 3 个（`audit2.py`、`extract_case.py`、`verify_docx_numbers.py`） |
 | `k-omega_data/`、`k-epsilon_data/` | 两算例各 7 个文件：`README.md`、`case_meta.json`、`power_thrust.csv`、`rotor{1,2,3}_plane.csv`、`wake_centerline.csv`、`wake_profiles.csv` |
 
-> ⚠️ **可用性核查已完成，结论见 [`docs/evidence/EVID-2026-003`](../../docs/evidence/EVID-2026-003_三机串列CFD数据可用性核查.md)**：单机功率/推力可信（与项目 FLORIS 同配置差 −4.4%/−7.0%）；**串列干扰量不可用**（3D 间距下 T2 盘面速度只比 T1 低 0.2%，而 T3 相对 T2 掉 34%，自身不自洽）；`wake_profiles.csv` 含 30.8 m/s、−19.6 m/s 等非物理取值，不可用于画剖面。是否重做网格由田铭雨与厉今飞决定。
+> ⚠️ **可用性核查已完成，结论见 [`docs/evidence/EVID-2026-003`](../../docs/evidence/EVID-2026-003_三机串列CFD数据可用性核查.md)**：单机功率只能说同量级（同口径差 −9.8% / −12.2%），**单机推力比参考低 20.0% / 22.0%**（2026-12-22 更正）；**串列干扰量不可用**（3D 间距下 T2 盘面速度只比 T1 低 0.2%，而 T3 相对 T2 掉 34%，自身不自洽）；`wake_profiles.csv` 含 30.8 m/s、−19.6 m/s 等非物理取值，不可用于画剖面。是否重做网格由田铭雨与厉今飞决定。
 
 ## 群聊里的口头记录
 
