@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "seeds": {
+    "1001": {
+      "max_abs_rmse_diff_w": 0.0,
+      "bytes": 339457
+    },
+    "1002": {
+      "max_abs_rmse_diff_w": 0.0,
+      "bytes": 339457
+    },
+    "1003": {
+      "max_abs_rmse_diff_w": 0.0,
+      "bytes": 339457
+    },
+    "1004": {
+      "max_abs_rmse_diff_w": 0.0,
+      "bytes": 339457
+    },
+    "1005": {
+      "max_abs_rmse_diff_w": 0.0,
+      "bytes": 339457
+    },
+    "1006": {
+      "max_abs_rmse_diff_w": 0.0,
+      "bytes": 339457
+    },
+    "1007": {
+      "max_abs_rmse_diff_w": 0.0,
+      "bytes": 339457
+    },
+    "1008": {
+      "max_abs_rmse_diff_w": 0.0,
+      "bytes": 339457
+    },
+    "1009": {
+      "max_abs_rmse_diff_w": 0.0,
+      "bytes": 339457
+    },
+    "1010": {
+      "max_abs_rmse_diff_w": 0.0,
+      "bytes": 339457
+    }
+  }
+}

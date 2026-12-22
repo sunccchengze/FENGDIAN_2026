@@ -1,0 +1,103 @@
+{
+  "grid1": {
+    "kp": [
+      0.5,
+      0.75,
+      1.0,
+      1.5
+    ],
+    "ki": [
+      0.08,
+      0.16,
+      0.32,
+      0.64
+    ]
+  },
+  "boundary_at_grid1": [
+    [
+      "p",
+      1.5,
+      0.08
+    ]
+  ],
+  "extended_search": {
+    "grid1": {
+      "controller": "p",
+      "kp": "1.5",
+      "ki": "0.08",
+      "validation_rmse_w": "1025628.5971114623"
+    },
+    "extended": {
+      "controller": "p",
+      "kp": "3.0",
+      "ki": "0.08",
+      "validation_rmse_w": "877779.0000284415"
+    }
+  },
+  "selected": {
+    "p": {
+      "three_channel": true,
+      "yaw_offset_rad": 0.0,
+      "speed_per_wind_rad_m": 0.11114035087719298,
+      "pitch_bias_rad": 0.04,
+      "kp": 3.0,
+      "ki": 0.08,
+      "antiwindup_gain": 0.2,
+      "integral_limit_rad": 0.3
+    },
+    "pi": {
+      "three_channel": true,
+      "yaw_offset_rad": 0.0,
+      "speed_per_wind_rad_m": 0.11114035087719298,
+      "pitch_bias_rad": 0.04,
+      "kp": 1.0,
+      "ki": 0.32,
+      "antiwindup_gain": 0.2,
+      "integral_limit_rad": 0.3
+    }
+  },
+  "controllers": {
+    "tuned_pi": {
+      "three_channel": true,
+      "yaw_offset_rad": 0.0,
+      "speed_per_wind_rad_m": 0.11114035087719298,
+      "pitch_bias_rad": 0.04,
+      "kp": 1.0,
+      "ki": 0.32,
+      "antiwindup_gain": 0.2,
+      "integral_limit_rad": 0.3
+    },
+    "tuned_p": {
+      "three_channel": true,
+      "yaw_offset_rad": 0.0,
+      "speed_per_wind_rad_m": 0.11114035087719298,
+      "pitch_bias_rad": 0.04,
+      "kp": 3.0,
+      "ki": 0.08,
+      "antiwindup_gain": 0.2,
+      "integral_limit_rad": 0.3
+    },
+    "default_pi": {
+      "three_channel": true,
+      "yaw_offset_rad": 0.0,
+      "speed_per_wind_rad_m": 0.11114035087719298,
+      "pitch_bias_rad": 0.04,
+      "kp": 1.5,
+      "ki": 0.08,
+      "antiwindup_gain": 0.2,
+      "integral_limit_rad": 0.3
+    },
+    "default_p": {
+      "three_channel": true,
+      "yaw_offset_rad": 0.0,
+      "speed_per_wind_rad_m": 0.11114035087719298,
+      "pitch_bias_rad": 0.04,
+      "kp": 1.5,
+      "ki": 0.0,
+      "antiwindup_gain": 0.2,
+      "integral_limit_rad": 0.3
+    }
+  },
+  "elapsed_s": 89.45348989399997,
+  "source": "mixed_stability.tune_baselines on 18 frozen validation winds"
+}

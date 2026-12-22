@@ -1,0 +1,12 @@
+{
+  "master": 1006,
+  "agent_seed": 3857164931,
+  "steps": 16384,
+  "best": {
+    "score_w": 435463.7229699046,
+    "step": 14336,
+    "checkpoint": "/home/user/FENGDIAN_2026/optimization_control/experiments/paper1_baseline_compare/campaign_10x120_data/runs/1006/step_00014336_policy.pt"
+  },
+  "final_validation_rmse_w": 644420.0435127621,
+  "elapsed_s": 109.68898907399989
+}
