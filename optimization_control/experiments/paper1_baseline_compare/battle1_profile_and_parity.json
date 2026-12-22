@@ -1,0 +1,29 @@
+{
+  "n_cases_val_parity": 10,
+  "n_grid_evals": 6,
+  "total_scalar_episodes": 60,
+  "scalar_tune_baselines_s": 8.499835674999986,
+  "vectorized_same_grid_s": 0.167071481999983,
+  "speedup_factor": 50.87544309327938,
+  "max_abs_score_diff_w": 0.0,
+  "parity_pass": true,
+  "vec_1200_episodes_s": 0.1151734679999663,
+  "vec_episodes_per_sec": 10419.066307878747,
+  "verbatim_selected_pi": {
+    "three_channel": true,
+    "yaw_offset_rad": 0.0,
+    "speed_per_wind_rad_m": 0.11114035087719298,
+    "pitch_bias_rad": 0.04,
+    "kp": 0.75,
+    "ki": 0.16,
+    "antiwindup_gain": 0.2,
+    "integral_limit_rad": 0.3
+  },
+  "scalar_profile_top_hotspots": [
+    "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+    "510456    0.607    0.000    0.607    0.000 {method 'reduce' of 'numpy.ufunc' objects}",
+    "7740    0.506    0.000    0.755    0.000 /home/user/FENGDIAN_2026/optimization_control/environments/pinn_adapter.py:123(__call__)",
+    "404430    0.457    0.000    1.141    0.000 /tmp/fd_venv/lib/python3.11/site-packages/numpy/_core/fromnumeric.py:86(_wrapreduction_any_all)",
+    "7680    0.427    0.000    1.034    0.000 /home/user/FENGDIAN_2026/optimization_control/utils/actuator_model.py:214(step)"
+  ]
+}

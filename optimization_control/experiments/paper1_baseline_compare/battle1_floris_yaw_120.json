@@ -1,0 +1,35 @@
+{
+  "provenance": "PROXY_ONLY: FLORIS 4.6.6 steady GCH (3D=378 m); NOT comparable to dynamic mock pitch-tracking RMSE!",
+  "floris_version": "4.6.6",
+  "n_states": 120,
+  "yaw_grid_deg": [
+    -30.0,
+    -25.0,
+    -20.0,
+    -15.0,
+    -10.0,
+    -5.0,
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0
+  ],
+  "greedy_mean_kw": 3912.4748479285254,
+  "floris_table_mean_kw": 4629.306858441799,
+  "mean_gain_kw": 716.8320105132735,
+  "total_ratio_gain_pct": 18.321702716959408,
+  "mean_pct_gain": 18.929056442213206,
+  "median_pct_gain": 20.04640656096673,
+  "max_pct_gain": 31.6222410865923,
+  "ci95_gain_kw": [
+    665.2746180975996,
+    771.0636705765456
+  ],
+  "p_wilcoxon_paired": 1.9719517121524354e-21,
+  "states_positive": 120,
+  "wall_greedy_s": 0.03141458700019939,
+  "wall_grid_search_s": 7.969294213000012
+}

@@ -1,0 +1,59 @@
+{
+  "as_of_date": "2026-12-22",
+  "overall_status": "SWITCHED_AWAY_FROM_RL_AS_PRIMARY (Default S4 active + historical mock S1 triggered)",
+  "primary_innovation": "多模型一致性回退规则：什么时候信代理、什么时候退回安全动作（EVID-2026-008 已获 3/3 实测初证，待扩展 ≥20 工况组）",
+  "criteria": {
+    "S1": {
+      "rule": "阶段 A：整定后的 PI 平均误差 ≤ RL（C 或 Y）",
+      "mock_historical_evidence": {
+        "triggered": true,
+        "mixed_stability_20260922": "pi_tuned 378.37 kW <= actor_slow 430.21 kW (RL 劣 -13.7%, 0/3 种子更优)",
+        "tracking_study_20260922": "pi_tuned 338.69 kW <= baseline 366.23 kW (RL 劣 -8.1%, 1/3 种子更优)"
+      },
+      "mock_10x120_new_headroom": {
+        "pi_default_kw": 920.6965153601535,
+        "pi_edge_0922_kw": 759.0888475342077,
+        "pi_tuned_exp_kw": 733.2102976923735,
+        "gain_vs_default_pct": -20.363519850451485,
+        "extra_gain_beyond_0922_edge_pct": -3.409159537239569
+      },
+      "keras_1105_status": "PENDING_LAB_ASSET (optimization_final_20261106.zip TLS-blocked in sandbox; turnkey script ready)",
+      "verdict": "TRIGGERED_ON_MOCK / PENDING_ON_KERAS_1105"
+    },
+    "S2": {
+      "rule": "阶段 B（10×120）：95% 区间上界 ≥ 0，或优势不足 5%",
+      "historical_1022_note": "10-22（3×9，对默认 PI）：95% CI [-89.7, +55.0] kW（跨 0），p=0.4961",
+      "stage_b_10_seed_rl_status": "BLOCKED_BY_ADR_2026_007 (冻结令禁止新增 RL 训练；须书面解冻方可跑 10 独立 RL 种子)",
+      "mde_10x120_from_1105_var_pct": {
+        "C": 5.289361111507012,
+        "Y": 5.9399055612699865,
+        "pitch1022": 8.447852103951249
+      },
+      "mde_20x120_from_1105_var_pct": {
+        "C": 4.455735581850731,
+        "Y": 5.173878976792074,
+        "pitch1022": 6.933796044040516
+      },
+      "verdict": "NOT_CLEARED (10-22 CI crosses 0; Stage B frozen)"
+    },
+    "S3": {
+      "rule": "阶段 B（10×120）：10 个种子里不到 9 个更好",
+      "historical_seed_counts": {
+        "20260922_mixed_vs_pi_tuned": "0/3",
+        "20260922_tracking_vs_pi_tuned": "1/3",
+        "20261022_vs_pi_default": "2/3",
+        "20261105_C_vs_pi_default": "3/3",
+        "20261105_Y_vs_pi_default": "3/3"
+      },
+      "verdict": "NOT_CLEARED (existing 3-stream mock runs fail vs pi_tuned 0/3; 10 independent RL seeds frozen)"
+    },
+    "S4": {
+      "rule": "2027-01-31 前未拿到书面解冻则默认放弃 RL 主创新",
+      "freeze_until": "2027-06-19",
+      "written_unfreeze_present": false,
+      "verdict": "TRIGGERED_DEFAULT (ADR-2026-007 active; no written unfreeze)"
+    }
+  },
+  "any_triggered": true,
+  "recommended_decision": "保持 RL 冻结（不花时间解冻补训），仅由洪祖名在实验室运行 run_stage_a_keras_tuning.py 做 10 分钟 Stage A 终审，全力转攻 G1 三机 1,650 试验数据集扩展验证。"
+}
