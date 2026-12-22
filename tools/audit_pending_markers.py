@@ -58,6 +58,7 @@ RULES = [
     ("twin/FROZEN.md", "HANDOFF_SIGNATURE", "导师批注栏待签（冻结令本身已生效）", "导师", "ADR-2026-007"),
     ("viz/README.md", "HANDOFF_EXTERNAL", "XGBoost 图源级佐证资产待补（viz 冻结不修改）", "孙承泽", "冻结线遵守"),
     ("EVID-2026-012", "CLOSED_BY_TABLE1_AUDIT", "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行", "孙承泽", "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"),
+    ("HANDOFF_NEXT.md", "CLOSED_BY_TABLE1_AUDIT", "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行", "孙承泽", "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"),
     ("2026-12-22_DEFAULT_FAIL.md", "SELF_REFERENCE_AUDIT_LOG", "台账自身引用「待核」字样的说明行，不是新待办", "—", "EVID-2026-012"),
     ("2026-12-22_两阶段敌意审查.md", "SELF_REFERENCE_AUDIT_LOG", "审查记录引用「待核」字样的说明行，不是新待办", "—", "EVID-2026-012"),
 ]

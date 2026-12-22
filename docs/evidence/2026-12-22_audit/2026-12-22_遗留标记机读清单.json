@@ -2,16 +2,27 @@
   "provenance": "live scan of *.md in repository at 2026-12-22",
   "total_marker_lines": 73,
   "by_category": {
-    "UNCLASSIFIED_HANDOFF": 1,
+    "CLOSED_BY_TABLE1_AUDIT": 3,
     "FROZEN_ARCHIVE": 32,
     "HANDOFF_COMPUTE": 19,
     "HANDOFF_SIGNATURE": 9,
     "SELF_REFERENCE_AUDIT_LOG": 2,
-    "CLOSED_BY_TABLE1_AUDIT": 2,
     "CLOSED_BY_DECISION": 6,
     "HANDOFF_EXTERNAL": 2
   },
   "closeable_now": [
+    {
+      "file": "HANDOFF_NEXT.md",
+      "line": 25,
+      "markers": [
+        "待核"
+      ],
+      "text": "6. **Table 1 / DOI 已复核**：`10.5194/wes-11-4005-2026` 全文证实 `D_OMEGA_REL=0.002`、额定 46 W / 0.517 N·m / 850 rpm；`D_Q=0.005` 仍标 Table 1 XLSX 待核，不得升 FULL。见 [EVID-2026-012](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)。全仓 68 行遗留标记见 [`2026-12-22_遗留标记机读清单.md`](docs/evidence/2026-12-22",
+      "category": "CLOSED_BY_TABLE1_AUDIT",
+      "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"
+    },
     {
       "file": "docs/evidence/2026-12-22_audit/2026-12-22_DEFAULT_FAIL.md",
       "line": 30,
@@ -134,18 +145,6 @@
     }
   ],
   "handoffs": [
-    {
-      "file": "HANDOFF_NEXT.md",
-      "line": 25,
-      "markers": [
-        "待核"
-      ],
-      "text": "6. **Table 1 / DOI 已复核**：`10.5194/wes-11-4005-2026` 全文证实 `D_OMEGA_REL=0.002`、额定 46 W / 0.517 N·m / 850 rpm；`D_Q=0.005` 仍标 Table 1 XLSX 待核，不得升 FULL。见 [EVID-2026-012](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)。全仓 68 行遗留标记见 [`2026-12-22_遗留标记机读清单.md`](docs/evidence/2026-12-22",
-      "category": "UNCLASSIFIED_HANDOFF",
-      "action": "人工核签或外部数据；Default-FAIL 保持",
-      "owner": "责任人见所在文件",
-      "evidence": "未用本机资源闭合"
-    },
     {
       "file": "docs/08_合并评审_最终清单.md",
       "line": 4,
