@@ -1,4 +1,6 @@
-# pinn/ 路径约定（本目录只有说明，代码不在这里）
+# `pinn/…` 路径约定
+
+> 2026-12-22 由根目录 `pinn/README.md` 迁来。归属定案：PINN 代码与权重归 `materials/厉今飞/`，集成代码与实验归 `optimization_control/`；根目录不再设 `pinn/`。
 
 2026-10-22 的多份实验配置（`optimization_control/experiments/20261022_*/config.yaml`）
 把队友 PINN 交付写为仓库根相对路径：

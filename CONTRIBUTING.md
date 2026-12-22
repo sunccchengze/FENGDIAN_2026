@@ -1,6 +1,6 @@
 # 贡献与协作规范
 
-> 本文件是 `Dachuang-SZLS` 五人团队的实际协作规则。完整的技术取舍、证据链和目录边界见 [`docs/14_协作治理与可复现研究工作台方案.md`](docs/14_协作治理与可复现研究工作台方案.md)。
+> 本文件是 `FENGDIAN_2026` 五人团队的实际协作规则。完整的技术取舍、证据链和目录边界见 [`docs/14_协作治理与可复现研究工作台方案.md`](docs/14_协作治理与可复现研究工作台方案.md)。
 
 ## 1. 我们如何协作
 
@@ -53,6 +53,8 @@ Issue 类型包括：任务、实验、决策、证据、文献和材料。
 - `material/`
 - `chore/`
 
+用网页上传文件的同学：`main` 已锁定，上传页请选 **Create a new branch**，并把提交信息从默认的 “Add files via upload” 改成“交付了什么”，否则门禁会拒收。交付件放 `materials/<姓名>/`，不放根目录。
+
 Pull Request 必须：
 
 1. 关联 Issue；
@@ -101,7 +103,7 @@ Pull Request 必须：
 - `viz/`：按 `viz/README.md` 执行相应契约检查；
 - 文档：检查本地链接、标题、状态、来源和过时数字；
 - 材料：核对每个数字对应的证据来源；
-- 仓库治理：运行 `python3 ci/repo_quality.py`。
+- 仓库治理：运行 `python3 ci/repo_quality.py --base origin/main` 与 `python3 -m unittest discover -s tests`。
 
 沙箱中的 SwiftShader 帧率不能作为真实硬件性能结论。所有实验结果都必须区分“实测环境”和“可推广结论”。
 

@@ -14,7 +14,7 @@
     不得封存任何预测**（T-LJF-04 联动）。
 
 用法：
-  g1_model.py gate     # 评估数据门 → g1_data_gate.json（当前预期 FAIL+缺项清单）
+  g1_model.py gate     # 重判数据门 → g1_data_gate.json（状态以 GATE_ITEMS 为准，证据块原样保留）
   g1_model.py build    # 门过后构建 FLORIS 双机模型（否则拒绝）
   g1_model.py info     # 打印白名单工况配置（只读）
 """
@@ -23,8 +23,6 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-
-import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -65,10 +63,10 @@ GATE_ITEMS = [
          source="/FlowData/Probe* 或论文 SI", status="PASS_NOMINAL", blocks="phase4_unblind"),
     dict(item="single_turbine_power_curve",
          need="独立单机功率曲线 P(U)（G1, D=1.1 m；禁 NREL 缩放、禁 U³）",
-         source="Zenodo 18755240 SimulinkModelParameters.mat independent OpenFAST-BEM LUT export", status="PRESENT",
-         blocks="phase2_model_and_seal"),
+         source="Zenodo 18755240 SimulinkModelParameters.mat independent OpenFAST-BEM LUT export", status="PASS",
+         blocks=None),
     dict(item="single_turbine_ct_curve", need="独立单机 C_T(U) 或 CT(λ,θ)",
-         source="Zenodo 18755240 SimulinkModelParameters.mat independent OpenFAST-BEM LUT export", status="PRESENT", blocks="phase2_model_and_seal"),
+         source="Zenodo 18755240 SimulinkModelParameters.mat independent OpenFAST-BEM LUT export", status="PASS", blocks=None),
     dict(item="yaw_sign_convention", need="yaw 正号几何约定（+30° 朝向）",
          source=".nc Yaw/YawDem 时序 + 论文坐标图", status="PASS",
          blocks="phase4_unblind"),
@@ -81,7 +79,8 @@ GATE_ITEMS = [
          blocks="phase4_unblind"),
     dict(item="units_and_calibration", need="Power/Pitot/Yaw/Torque 精确单位与标定"
          "（D01：.nc attrs 全空，须论文查证）",
-         source="论文 wes-11-4005-2026", status="MISSING", blocks="phase4_unblind"),
+         source="论文 wes-11-4005-2026 Table 1（XLSX 逐项核对，2026-12-22）与正文 §2.1.2, §2.2.1–2.2.3, §3.2, §3.4, §3.6",
+         status="PASS", blocks="phase4_unblind"),
     dict(item="label_files_sealed",
          need="DATA_test_37/42.nc 标签（保管人本地只读锁定，禁上 GitHub）",
          source="D01 远程 ZIP 分块下载（CRC32+SHA256 双校验）",
@@ -114,28 +113,29 @@ OK_ITEMS = [
 
 
 def gate() -> int:
-    curve_ok = CURVE.exists()
-    items = [dict(i) for i in GATE_ITEMS]
-    for i in items:
-        if i["item"] == "single_turbine_power_curve" and curve_ok:
-            i["status"] = "PRESENT"
-        if i["item"] == "single_turbine_ct_curve" and curve_ok:
-            i["status"] = "PRESENT"
+    path = OUT / "g1_data_gate.json"
+    prev = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    recorded = {i["item"]: i for i in prev.get("items", [])}
+    items = [{**recorded.get(i["item"], {}), **i} for i in GATE_ITEMS]
+    if not CURVE.exists():
+        for i in items:
+            if i["item"].startswith("single_turbine_"):
+                i["status"] = "MISSING"
     missing = [i for i in items if i["status"] in ("MISSING", "NOT_REQUESTED")]
     blocked = {i["blocks"] for i in items
                if i["status"] in ("MISSING", "DATA_AVAILABLE_RULE_PENDING")
                and i.get("blocks")}
-    rep = dict(
+    rep = {**prev, **dict(
         gate="PASS" if not missing else "FAIL",
         n_missing=len(missing), blocked_phases=sorted(blocked),
         items=items, whitelist_pass=OK_ITEMS,
         forbidden=["NREL-5MW 曲线硬缩放", "直接 U³ 修正", "临时换终点"],
         consequence=("门未过 ⇒ T-LJF-04 不得封存预测；G1 盲测主线按 Phase1 "
-                     "判 数据门未过，走遗留项补数据（准入卡 §7）"),
-        missing=[i["item"] for i in missing])
+                     "判 数据门未过，走遗留项补数据（准入卡 §7）") if missing else
+                    "门已过 ⇒ 允许封存预测；开盲另由 I2–I4 把关",
+        missing=[i["item"] for i in missing])}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "g1_data_gate.json").write_text(
-        json.dumps(rep, indent=1, ensure_ascii=False), encoding="utf-8")
+    path.write_text(json.dumps(rep, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(rep, indent=1, ensure_ascii=False))
     print("G1 DATA GATE:", rep["gate"])
     return 0 if rep["gate"] == "PASS" else 3

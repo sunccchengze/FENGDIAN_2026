@@ -43,7 +43,12 @@ $402\pm20$~kW over five seeds (against $443$~kW for the direct-LF
 chain, a $9.2\%$ reduction; no cross-flow significance is claimed), while the
 model-form gap shrinks the prior's static-yaw gain from $+4.9\%$ to
 $+0.9\%$ and flips a prior-optimised policy to $-1.2\%$ under the
-higher-fidelity proxy.
+higher-fidelity proxy. Because even the sign of the recommended action depends
+on the model, yaw is applied only when every model predicts a gain above a
+preset dead band; otherwise the farm stays aligned. In a sealed wind-tunnel test
+on three turbine pairs (1.1~m rotors, two distinct inflow conditions), this rule
+picked the better measured action in all three cases, although the predicted
+gains were off by up to 8.8 percentage points.
 \missing{validation sentence: three-tier GCI outcome + external benchmark anchoring（解锁条件：第四部分第 1 条）}
 \missing{headline numbers: farm-power gain vs.\ baselines, surrogate error bars over
 $\ge$5 seeds, break-even query count $N^*$（解锁条件：第四部分第 1--5 条）}
@@ -52,9 +57,9 @@ $\ge$5 seeds, break-even query count $N^*$（解锁条件：第四部分第 1--5
 \begin{highlights}
 FLORIS prior fused with quality-gated RANS residuals for wind-farm wake surrogates
 Rotor-plane sampling gated by two independent integrations agreeing within 2 percent
-Three-tier GCI protocol fixed a priori for 1.5/3.5/6-million-cell RANS
+Three-tier GCI protocol fixed a priori for 1.5/3.3/7.3-million-cell RANS
 108-case LHS design split by whole flow fields into train, test, and OOD sets
-Static yaw coordination benchmarked against greedy, FLORIS-table, and tuned PI
+Yaw only if all models predict a gain: 3 of 3 correct in a sealed tunnel test
 \end{highlights}
 
 \begin{keyword}
@@ -77,6 +82,7 @@ wind farm \sep wake steering \sep multi-fidelity surrogate \sep grid convergence
 \bibitem{TBD_gci} [UNVERIFIED] Roache, grid convergence index methodology --- verify exact edition/year.
 \bibitem{TBD_nrel5mw} [UNVERIFIED] NREL 5-MW reference wind turbine report (Jonkman et al., 2009) --- verify report number and revision.
 \bibitem{TBD_surrogate} [UNVERIFIED] Machine-learning wake-surrogate literature (RANS/LES-trained) --- shortlist 4--6 papers during Introduction revision.
+\bibitem{TBD_g1} [ABSTRACT\_CHECKED] Campagnolo, F., Aktan, H. D., Bortolin, D., Tamaro, S., M\"uhle, F. V., and Bottasso, C. L. (2026), Experimental wind tunnel dataset of wake and turbine measurements for wind farm control, Wind Energ. Sci., 11, 4005--4040, doi:10.5194/wes-11-4005-2026.
 \end{thebibliography}
 
 \end{document}

@@ -29,6 +29,7 @@
 | 优化控制代码（新增 `environments/wind_generator.py`、`wind_pinn_backend.py`、`maddpg_wind_farm/midterm_figures.py`、`tests/test_wind_pinn.py`、`tests/test_random_wind_training.py` 等 34 个文件更新） | [`optimization_control/`](../../../../optimization_control/WORK_INDEX.md) |
 | 交付说明、任务说明 docx + markitdown 镜像、`PROJECT_STATUS.md`、`CLAUDE.md`、`GIT_WORKFLOW.md`、`AGENTS.md`、`manifest.json`、`environment_versions.txt`、`文献综述_第一次组会.md`、`project_context/` | [`materials/洪祖名/20261022_optimization_handoff/`](../../../洪祖名/20261022_optimization_handoff/接手说明.md) |
 | 7 张中期图（PNG 220 dpi / PDF / SVG，共 21 个图形文件）+ 逐图讲解 | [`optimization_control/experiments/20261022_midterm_figures/`](../../../../optimization_control/experiments/20261022_midterm_figures/图表说明.md) |
+| 队长说明 docx（10-24 编号修订版）+ 镜像，2026-12-22 由仓库根目录归位 | [本目录](三机优化控制中期答辩队长说明_20261022版本_编号修订.md) |
 
 ## 3. 入库时修的问题
 

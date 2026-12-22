@@ -99,7 +99,7 @@ class FixedConditionPredictor:
 def _resolve_repo_path(raw):
     """Resolve config paths that historical configs wrote relative to a repo-root
     ``pinn/<version>/`` tree. That tree was never committed; the delivery lives
-    under ``materials/厉今飞/20261021_PINN十二输入交付/<version>/`` (see pinn/README.md).
+    under ``materials/厉今飞/20261021_PINN十二输入交付/<version>/`` (see PINN_PATHS.md).
     Missing paths are returned resolved as-is so existing validation reports them.
     """
     p = Path(raw)

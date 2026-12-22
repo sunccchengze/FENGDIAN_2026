@@ -1,5 +1,12 @@
 # 仓库科研脚本统一依赖（2026-12-17 锁定，ADR-2026-006）
 #
+# 环境口径（2026-12-22 评估）：维持 requirements.txt，不加 pyproject.toml，也不加 environment.yml。
+#   - 仓库不是可安装的包，没有构建或发布需求；
+#   - 没有 conda 专有依赖，加 environment.yml 只会多一份要同步的清单；
+#   - 三套环境互斥，不能合并：本文件（科研脚本）、optimization_control/requirements.txt（冻结的控制环境）、
+#     materials/厉今飞/ 交付包自带的 tensorflow==2.16.1 环境。
+#   - 门禁与 tests/ 只用标准库，不需要安装任何东西。
+#
 # FLORIS 全仓唯一版本 = 4.6.6：项目 oracle（docs/research/oracle/floris_gch_oracle_v1.json）、
 # twin 自检与 docs/research/scripts/floris_probe.py 均在 4.6.6 下复现；
 # 4.7 曾产生第二套数字（5.02D/TI6% P2/P1=0.261 vs 4.6.6 的 0.249），已禁止混用。
