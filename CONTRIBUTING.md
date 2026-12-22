@@ -53,6 +53,8 @@ Issue 类型包括：任务、实验、决策、证据、文献和材料。
 - `material/`
 - `chore/`
 
+用网页上传文件的同学：`main` 已锁定，上传页请选 **Create a new branch**，并把提交信息从默认的 “Add files via upload” 改成“交付了什么”，否则门禁会拒收。交付件放 `materials/<姓名>/`，不放根目录。
+
 Pull Request 必须：
 
 1. 关联 Issue；

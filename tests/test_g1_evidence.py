@@ -1,6 +1,7 @@
 """EVID-2026-008 / 009 的关键数字必须能从入库数据重新算出来。"""
 
 import importlib.util
+import itertools
 import unittest
 from pathlib import Path
 
@@ -33,6 +34,12 @@ class TrustOrFallback(unittest.TestCase):
     def test_decision_does_not_hinge_on_the_threshold(self):
         for delta in (0.0, 0.5, 1.0, 2.0, 2.8):
             self.assertEqual([min(v["pred"].values()) > delta for v in self.pairs.values()], [False, True, False])
+
+    def test_any_two_sealed_models_give_the_same_decision(self):
+        """锁定原文是“两模型 g 均 > δ”；记分卡取全部模型的最小值，两种读法必须一致。"""
+        for v in self.pairs.values():
+            decisions = {min(two) > card.DELTA for two in itertools.combinations(v["pred"].values(), 2)}
+            self.assertEqual(decisions, {min(v["pred"].values()) > card.DELTA})
 
     def test_instrument_uncertainty_brackets_the_preregistered_scenario(self):
         for v in self.pairs.values():

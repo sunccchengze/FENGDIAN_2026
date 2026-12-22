@@ -18,6 +18,8 @@ python3 ci/repo_quality.py --base origin/main      # 提交前；不带 --base �
 | 读不到文件列表或比对基准时报错 | 旧版 git 一出错就按 0 个文件放行 |
 | 死链、镜像、SHA256、大文件、JSON/Python 语法等 11 项 | 原有规则，未改 |
 
+**已知边界**：有写权限的人仍能在同一个 PR 里改门禁本身。它会出现在 `ci/` 的 diff 里，合并前要看；仓库只有一名 CODEOWNER，暂时没法强制第二人批准。
+
 **解冻**：改 `FREEZES` 表，并在 PR 里附书面确认（[ADR-2026-007 §4](../docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md)）。不认目录里的 `FROZEN.md` 豁免。
 
 ## 激活（一次性，必须由仓库所有者操作）
