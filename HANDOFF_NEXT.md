@@ -17,12 +17,11 @@
 
 ## ★ 2026-12-22 · 最新状态（先读这段，与下文冲突时以本段为准）
 
-1. **G1 盲测已全部开盲**，不再是“数据门 FAIL、禁止开盲”。裁决 HOLD / NO-GO / HOLD，不翻案；锁定的回退规则 3/3 选对。见 [EVID-2026-008](docs/evidence/EVID-2026-008_G1盲测_回退规则决策记分卡.md)。
-2. **主创新 = 什么时候信代理、什么时候退回安全动作。** RL 降为待定的次要贡献，切换判据见 [EVID-2026-009](docs/evidence/EVID-2026-009_RL对PI_归因与公平对比预注册.md) §6。
-3. **RL 对 PI 的下一步是先调 PI**，不训练 RL。10-22 之后所有对比里的 PI 都用默认增益。
-4. **CFD 单机推力比参考低 20%–22%**，旧的 “−4.4% / −7.0%” 停用。第 0 步不花核时：用 Fluent 自带力/力矩报告重读现有 6 个 `.dat`。见 [验证协议 v2](docs/research/GCI网格收敛性验证协议.md)。
-5. **门禁**：`main` 只收 PR；检查名 `Repository contracts`。规则与激活步骤见 [`ci/README.md`](ci/README.md)。
-6. **冻结**：到 2027-01-05，`skills/`、`twin/`、`viz/`、`docs/` 不收新文件（证据卡除外）；到 2027-06-19，展示线与 RL 代码不改。没有目录级豁免，见 [ADR-2026-007 §4](docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md)。
+1. **G1 盲测已全部开盲 + 独立逐行复算 PASS**：裁决 HOLD / NO-GO / HOLD，不翻案；锁定规则 3/3（`+1.55 pp`）。`SEAL_MANIFEST` R1/R2 均 OK；检出 `manifest_sha256.txt` 有 3/6 非封存说明/日志过期，待孙承泽核签。见 [EVID-2026-008](docs/evidence/EVID-2026-008_G1盲测_回退规则决策记分卡.md) 与 [EVID-2026-012](docs/evidence/EVID-2026-012_第三战场_G1独立复算与全仓残项清点.md)。
+2. **主创新 = 什么时候信代理、什么时候退回安全动作。** RL 历史两组整定过 PI 的 `20260922` 实验中均值全部输给 PI（`+8.1% / +13.7%`）；mock 扩网整定 `kp=3.0, ki=0.64` 在 `10×120` / `20×120` 上较默认 PI 降 **`−20.4%`**；新发现 `antiwindup_gain=0.2` 拖差默认 PI `+24.5%`。S1（mock）与 S4 默认触发；11-05 Keras 终审只需洪祖名本机跑 `run_stage_a_keras_tuning.py`。见 [EVID-2026-010](docs/evidence/EVID-2026-010_第一战场_PI严格整定与S1-S4裁决.md)。
+3. **CFD 偏差已精确闭合 + 工作站调度器就位**：`validate_cfd_export.py` 实跑 `27 PASS / 22 FAIL / 12 GAP`；`η_gen=0.944`（−5.35/−5.21 pp）、`T·u_disk`（+22.94%）、11.0% 阻塞（虚高 +19.82%）、`T3 8D` 出口钳位均已量化；`run_vv_pipeline.py`（7 次 Fluent 算例，`--dry-run` PASS）就绪。见 [EVID-2026-011](docs/evidence/EVID-2026-011_第二战场_CFD偏差拆解与V&V自动化.md) 与 [验证协议 v2](docs/research/GCI网格收敛性验证协议.md)。
+4. **门禁与冻结**：`main` 只收 PR（检查名 `Repository contracts`）；到 2027-01-05，`skills/`、`twin/`、`viz/`、`docs/`（除 `docs/evidence/`）冻结新增；到 2027-06-19，`twin/src/`、`viz/site/`、`maddpg_wind_farm/` 与 `experiments/202*` 冻结。见 [ADR-2026-007 §4](docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md)。
+5. **唯一 2 分钟高杠杆决策**：拍板保持 RL 冻结（不解冻补训），由洪祖名本机 10 分钟跑完 Stage A 终审，全力转攻 `Zenodo 18723855`（三机 1,650 试验、≥20 工况组）盲测扩展。
 
 ## 用户沟通规范（自第 2 任交接迁入，仍有效）
 
