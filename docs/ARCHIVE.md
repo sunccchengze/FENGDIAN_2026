@@ -24,7 +24,7 @@
 | [`docs/defense/2026-10-22_中期答辩PPT大纲.md`](defense/2026-10-22_中期答辩PPT大纲.md) | **13 页**结构。2026-10-24 用户给定新结构（开篇 1 + 中间 12 + 结尾 1）后整体取代 | [`2026-10-24_中期答辩大纲_按建议结构.md`](defense/2026-10-24_中期答辩大纲_按建议结构.md)（14 页）。⚠️ 但它的 §4.1 禁语表、§4.2 外部引用清单、§4.3 追问答法**仍有效**，新大纲继续引用 |
 | [`docs/defense/答辩_证据骨架_v1_20261005.pptx`](defense/答辩_证据骨架_v1_20261005.pptx) | 9 页旧 deck，**不是中期答辩成品** | 同上新大纲。素材另见 [`2026-10-23_答辩素材清单.md`](defense/2026-10-23_答辩素材清单.md) |
 | [`docs/defense/generate_defense_pptx.py`](defense/generate_defense_pptx.py) | 上面那份旧 deck 的生成器 | — |
-| [`HANDOFF.md`](..//HANDOFF.md) | **第 2 任 Agent** 的交接，人员与阶段均已变化 | [`HANDOFF_NEXT.md`](..//HANDOFF_NEXT.md)（2026-10-24 刷新） |
+| [`HANDOFF_第2任_20260828.md`](project/HANDOFF_第2任_20260828.md)（原根目录 `HANDOFF.md`） | **第 2 任 Agent** 的交接，人员与阶段均已变化 | [`HANDOFF_NEXT.md`](../HANDOFF_NEXT.md)（唯一交接入口） |
 | `docs/defense/defense_assets_20261023.zip` | 包内 g19 是**旧图**（2026-09 的双机 11.4 m/s），且大纲是已作废的 13 页版。2026-10-24 已删除 | `defense_assets_20261024.zip`（42 个文件与仓库逐字节一致）。取回旧包：`git show <本提交之前>:docs/defense/defense_assets_20261023.zip > /tmp/old.zip` |
 
 ---
@@ -99,7 +99,26 @@
 | `materials/<姓名>/` 里队友交付的原件 | 是**原始交付**，不是本项目复核过的结论。带 ⚠️ 的要用证据卡核对 |
 | `skills/` | 外部技能参考资料，**任何数字都不能从它引用** |
 | `docs/audits/` 里的审计报告 | 记录的是**审计当时**发现的问题，不代表现在还没修 |
-| `pinn/README.md` | 只有路径说明，**代码不在这里**，实际在 `materials/厉今飞/` 与 `optimization_control/` |
+| `optimization_control/environments/PINN_PATHS.md`（原 `pinn/README.md`） | 只是路径说明。PINN 的代码与权重归 `materials/厉今飞/`，集成与实验归 `optimization_control/`；根目录不再设 `pinn/` |
+
+---
+
+## 七、根目录清理迁移表（2026-12-22）
+
+根目录 11 个文件夹 + 10 个文件 → **10 个文件夹 + 8 个文件**。全部用 `git mv`，内容未改；四个历史 tag 未动。
+
+| 原位置 | 新位置 | 理由 |
+|---|---|---|
+| `my-17-skills-complete.zip` | `materials/孙承泽/学习计划与Agent准则/` | 唯一含 5 个未装技能的源归档，不能删 |
+| `三机优化控制中期答辩队长说明_20261022版本_编号修订.docx` | `materials/集体/交付收取/20261022_三机优化控制与中期答辩/` | 同批交付归一处，补了 Markdown 镜像 |
+| `image-search/`（5 张网图） | `docs/research/shots/r36/ref_web/` | 只有 round36 用过；许可仍未确定，见 ADR-2026-004 |
+| `HANDOFF.md` | `docs/project/HANDOFF_第2任_20260828.md` | 仍有效的三节已并入 `HANDOFF_NEXT.md` |
+| `pinn/README.md` | `optimization_control/environments/PINN_PATHS.md` | 只有使用方需要；冻结配置里的 `pinn/…` 路径由代码映射，不受影响 |
+| — | `LICENSE`、`tests/`（新增） | 许可声明与回归测试 |
+
+旧文档正文里的老路径不回改，按此表对照。
+
+同日修复：`docs/project/` 里 12-21 的《…圆桌与论文差距（不说人话版）.docx》在网页改名时被截成 2 字节，已从提交 `07a2428` 恢复原件（2,680,105 字节）。
 
 ---
 

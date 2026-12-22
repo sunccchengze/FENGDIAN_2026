@@ -1,0 +1,16 @@
+版权所有 © 2026 风电流场智能感知与智能调控项目组（西安交通大学）。保留所有权利。
+Copyright (c) 2026 FENGDIAN_2026 project team, Xi'an Jiaotong University. All rights reserved.
+
+本仓库公开可读，但不授予复制、修改、再分发或商用许可。学术评审可在本地阅读和运行代码以核对结果；
+其他用途请先取得项目组书面同意。
+
+This repository is publicly readable. No permission is granted to copy, modify, redistribute or use it
+commercially. Reviewers may read and run the code locally to verify results; any other use requires prior
+written consent from the project team.
+
+例外：仓库内的第三方内容按其自带许可执行，不受本声明约束，例如 skills/ 下的技能包、
+materials/ 与 docs/research/external/ 下的外部工程和论文，以及 CC BY 4.0 的 G1 风洞数据说明。
+Third-party content keeps its own licence and is not covered by this notice.
+
+说明：软件著作权的权利人尚未确定（见 docs/decisions/ADR-2026-004），因此先取最保守的条款。
+改为开源许可需要全体成员同意，并且一旦发出就无法收回。

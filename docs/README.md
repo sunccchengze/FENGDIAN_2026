@@ -37,7 +37,7 @@
 - `project/`：**项目级时间线主干（`TIMELINE.md`，全仓唯一的「什么时候发生了什么」入口）**，以及 GitHub Project 的字段、视图、自动化和配置状态；
 - `audits/`：治理、迁移边界和自动化实现的复核记录。
 
-> **时间线分层**：`project/TIMELINE.md` 是主干，其余 6 处是分区明细，各自只负责一个领域并已在顶部回链主干——① 会议 `materials/集体/会议时间线.md`；② 会议纪要 `meetings/README.md`；③ 群聊 `materials/集体/聊天记录/`；④ 研发轮次 `research/README.md`；⑤ 仓库治理 `12_两仓归一….md` + `audits/`；⑥ Agent 交接 根 `HANDOFF.md` / `HANDOFF_NEXT.md`。新增事件先进主干，再在分区展开。
+> **时间线分层**：`project/TIMELINE.md` 是主干，其余 6 处是分区明细，各自只负责一个领域并已在顶部回链主干——① 会议 `materials/集体/会议时间线.md`；② 会议纪要 `meetings/README.md`；③ 群聊 `materials/集体/聊天记录/`；④ 研发轮次 `research/README.md`；⑤ 仓库治理 `12_两仓归一….md` + `audits/`；⑥ Agent 交接 根 `HANDOFF_NEXT.md`（唯一入口）。新增事件先进主干，再在分区展开。
 
 历史文档尽量保留原路径和原始语境。新文档必须写清用途、状态、负责人、日期、来源和后续链接。
 
