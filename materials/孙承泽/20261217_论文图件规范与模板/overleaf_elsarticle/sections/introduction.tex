@@ -30,9 +30,9 @@ $3D=378$~m; inflow 9~m/s at 10\% turbulence intensity). We ask three
 questions: (i) when are tandem CFD interference quantities usable---that is,
 which mesh and sampling gates must pass before data enters a training set;
 (ii) what accuracy and computational break-even does a multi-fidelity surrogate
-achieve over single-fidelity baselines; and (iii) does static yaw coordination
-built on that surrogate beat greedy, FLORIS-table, and tuned-PI baselines with
-statistical significance?
+achieve over single-fidelity baselines; and (iii) when wake models disagree on
+whether to yaw, when should the recommendation be trusted, and when should the
+farm fall back to aligned operation?
 
 The contributions are:
 \begin{itemize}
@@ -41,7 +41,7 @@ independent integral routes must agree within 2\%, backed by probe-level sanity
 checks and an automated export validator enforced before any datum enters the
 training set;
 \item a \textbf{pre-registered mesh-verification protocol}: three systematically
-refined grids (1.5/3.5/6 million cells) with a-priori GCI acceptance bounds and
+refined grids (1.5/3.3/7.3 million cells) with a-priori GCI acceptance bounds and
 a dual turbulence-model cross-check, so no tandem claim can be reported before
 it passes;
 \item \textbf{PG-MFS}, a multi-fidelity surrogate that keeps FLORIS as the
@@ -50,8 +50,11 @@ fidelity-separated inputs, and is named honestly: without PDE residual terms it
 is physics-guided, not physics-informed;
 \item an \textbf{evaluation protocol} combining a flow-group-disjoint 108-case
 design, out-of-distribution extremes, at least five independent seeds, strong
-classical baselines, and a hardware-disclosed break-even analysis, feeding a
-static yaw-coordination study reported with paired significance tests.
+classical baselines, and a hardware-disclosed cost ledger;
+\item a \textbf{trust-or-fallback decision rule}, fixed before unblinding and
+tested on sealed wind-tunnel pairs: the upstream turbine is yawed only when
+every sealed model predicts a gain above a preset dead band, and the farm
+otherwise stays aligned.
 \end{itemize}
 
 Section~\ref{sec:methods} presents the verification chain;
@@ -70,7 +73,7 @@ with the four acceptance gates marked}}
 \caption{System overview of the verification-first chain. Data flow from
 quality-gated steady-RANS exports through the FLORIS prior and residual
 correction to static yaw coordination; the four acceptance gates (mesh GCI,
-dual-integration sampling, multi-seed evaluation, paired significance) are
+dual-integration sampling, multi-seed evaluation, model agreement) are
 marked on the path. Figure class: schematic (not a measurement).}
 \label{fig:system}
 \end{figure}

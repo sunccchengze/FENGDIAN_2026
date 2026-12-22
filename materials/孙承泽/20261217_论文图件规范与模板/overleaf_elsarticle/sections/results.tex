@@ -215,6 +215,37 @@ PG-MFS-lite surrogate & TurbOPark & $-1.38$ & $-3.79$ & $-2.29$ \\
 \end{tabular}
 \end{table}
 
-\missing{tuned-PI baseline on the same 108-case design, paired $p$-values
-against PI, and the channel-flag table from the comparison harness
-（解锁：第四部分第 5 条剩余部分）}
+\subsection{Sealed wind-tunnel test of the fallback rule}
+\label{subsec:r-blind}
+The rule was tested on three pairs of runs from an open wind-tunnel dataset
+\cite{TBD_g1}: two 1.1~m rotors in tandem at $5D$, with the upstream rotor
+aligned or yawed by $30^\circ$. These are the only measured data in this paper.
+
+\begin{table}[t]
+\centering
+\caption{Sealed predictions and measured change in farm power for yawing the
+upstream rotor by $30^\circ$ (measured; model scale; brackets: 95\% block
+bootstrap, statistical part only).}
+\label{tab:blind}
+\begin{tabular}{lccccc}
+\toprule
+Tests & Inflow & Measured (pp) & Primary (pp) & Lowest model (pp) & Rule \\
+\midrule
+37/42 & High-TI & $-2.30$ $[-3.12,-1.19]$ & $-0.95$ & $-0.95$ & align \\
+29/34 & Mod-TI & $+4.64$ $[+4.16,+5.08]$ & $+13.42$ & $+2.83$ & yaw \\
+52/57 & High-TI & $-2.91$ $[-4.29,-1.46]$ & $+0.13$ & $-3.20$ & align \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rule picked the better measured action in all three pairs and realised
+$+1.55$~pp on average, against $0$ for always staying aligned, $-0.19$ for always
+yawing and $+0.58$ for following the primary model without a dead band
+(Table~\ref{tab:blind}). Its choices are the same for any threshold between 0 and
+2.8~pp. The predicted magnitudes were not reliable: the primary model missed by
+1.35, 8.78 and 3.04~pp, and it underestimated the upstream yaw loss in every pair
+(measured cosine exponent 2.10--2.24 against 1.33--1.43). Propagating the
+dataset's stated torque and speed uncertainties gives $\pm1.4$~pp for independent
+errors and up to $\pm2.8$~pp in the worst case. Three pairs cover only two
+distinct inflow conditions, and three correct choices would occur by chance with
+probability $1/8$; the test shows consistency, not proven effectiveness.

@@ -1,6 +1,7 @@
 label,type,source
 title,frontmatter,ADR-2026-006 §3（PG-MFS 命名规则）+ docs/research/2026-12-17_论文写作现状.md
 abstract,frontmatter,占位两处待解锁（第四部分 1–5 条）；协议句数字=GCI协议+DOE交付
+abstract-blind-test,frontmatter,docs/evidence/EVID-2026-008_G1盲测_回退规则决策记分卡.md（3/3 选对、幅值最多差 8.78 pp、2 个独立工况；真实=风洞模型机组）
 abstract-model-form,frontmatter,docs/evidence/EVID-2026-007_模型形式战役三模型交叉与多保真实跑.md（1514±95→402±20 kW；直调 LF 443 → −9.2% ID/−4.6% OOD；+4.9%→+0.9%、−1.16%；跨流 p 值已按 R-4 撤回；model-form tier）
 highlights,frontmatter,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/main.tex
 sec:intro,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/introduction.tex
@@ -10,19 +11,21 @@ sec:limitations,section,materials/孙承泽/20261217_论文图件规范与模板
 sec:conclusion,section,materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/sections/conclusion.tex（冻结）
 fig:system,figure,introduction.tex 占位；待按论文图件规范生成（Schematic 标签）
 subsec:config,subsection,docs/evidence/EVID-2026-003_三机串列CFD数据可用性核查.md + docs/decisions/ADR-2026-006-统一基准间距3D与主线口径.md（3D=378 m→D=126 m 为算术推得）
-subsec:gci,subsection,docs/research/GCI网格收敛性验证协议.md + docs/research/scripts/gci_calculator.py；2.7% 双模型互差见根 README 能说表
+subsec:gci,subsection,docs/research/GCI网格收敛性验证协议.md（v2：1.5/3.3/7.3 M、阻塞比 11%）+ docs/research/scripts/gci_calculator.py；2.7% 双模型互差见 docs/evidence/EVID-2026-003
 subsec:sampling,subsection,docs/evidence/EVID-2026-006_盘面取样双法复核.md（1.295%<2%、27/22 校验）
-subsec:floris,subsection,docs/research/oracle/floris_baseline_3d_v1.csv（3565.03 kW、P2/P1=0.2218、五档表）
+subsec:floris,subsection,docs/research/oracle/floris_baseline_3d_v1.csv（3565.03 kW、P2/P1=0.2218、五档表）；单机功率与推力差见 docs/evidence/EVID-2026-003 更正（2026-12-22）
 subsec:doe,subsection,materials/袁夫达/20261217_DOE采样与零泄漏划分/（108、76/20/12、种子 20261217、零泄漏）
 subsec:pgmfs,subsection,materials/厉今飞/20261217_多保真训练基线/ + ADR-2026-006 §3（model-form 标签、无 PDE 残差、命名纪律；ridge 自检冻结/gbr 实跑、仿射校准见 train_multifidelity.py）
 subsec:eval,subsection,materials/厉今飞/20261217_多保真训练基线/train_multifidelity.py（评测协议设计）+ docs/audits/2026-12-17_优化数字复核与显著性.md（统计协议与禁语）
-subsec:yaw,subsection,optimization_control/experiments/paper1_baseline_compare/compare_baselines.py（三基线定义、通道旗标、NOT_IMPLEMENTED 状态）
+subsec:yaw,subsection,docs/research/scripts/mf_campaign.py（greedy 与 FLORIS 表两基线）+ docs/evidence/EVID-2026-008（回退规则定义）；tuned-PI 占位 2026-12-22 撤除：PI 是功率跟踪控制器，不是静态偏航基线
 subsec:r-gci,subsection,待回填（第四部分第 1 条）
 subsec:r-sampling,subsection,待回填（第四部分第 1、6 条）
 subsec:r-cross,subsection,docs/research/oracle/cross_model.csv + model_form_doe.csv + docs/evidence/EVID-2026-007（3565.0/4157.4/3752.7/3232.7 kW；108 工况三列；model-form tier）
 subsec:r-surrogate,subsection,materials/厉今飞/20261217_多保真训练基线/report_real_{ridge,gbr}.json + docs/research/oracle/stats.json + hi_ablation.*（五种子 mean±std、N 曲线；跨流 p 值已按 R-4 撤回；model-form tier；分层/曲线仍缺=第四部分第 3、4 条）
 subsec:r-breakeven,subsection,report_real_gbr.json（离线 5.3 s、在线 24.7±0.8 ms）+ docs/research/oracle/model_form_rho.json（rho=0.582 三测取最小）+ materials/厉今飞/20261219_三轨重构与基线/cost_ledger.csv（N* 按 R-5 台账公式读出，旧 N*=0.8 启发式已撤回；model-form tier）
-subsec:r-yaw,subsection,docs/research/oracle/yaw_summary{,_split}.json + yaw_policies.csv + yaw_estimators.csv + stats.json（总量比/组均值分列，跨流 p 值已按 R-4 撤回；greedy/表基线已实现；PI/channel-flag 仍缺=第四部分第 5 条剩余）
+subsec:r-yaw,subsection,docs/research/oracle/yaw_summary{,_split}.json + yaw_policies.csv + yaw_estimators.csv + stats.json（总量比/组均值分列，跨流 p 值已按 R-4 撤回；greedy/表基线已实现；PI 占位已撤除，理由见 subsec:yaw）
+subsec:r-blind,subsection,docs/evidence/EVID-2026-008_G1盲测_回退规则决策记分卡.md + materials/孙承泽/20261219_G1数据保管/g1_decision_scorecard.py（真实=风洞模型机组）
+tab:blind,table,同 subsec:r-blind；统计区间见 docs/audits/2026_12_19_g1_37_42.md 与 2026_12_20_g1_r2_3pair_summary.md
 fig:cross,figure,docs/research/figs/fig1_cross_model.pdf（四模型五档；模板 figures/ 副本）
 fig:doe,figure,docs/research/figs/fig2_model_form_doe.pdf（108 工况散点+parity）
 fig:yaw,figure,docs/research/figs/fig3_yaw_policies.pdf（策略×真值增益柱）
