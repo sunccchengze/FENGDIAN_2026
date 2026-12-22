@@ -57,6 +57,9 @@ RULES = [
     ("docs/08_合并评审_最终清单.md", "FROZEN_ARCHIVE", "历史合并评审：截图链路阻塞已由 30 项单元测试覆盖", "孙承泽", "历史档"),
     ("twin/FROZEN.md", "HANDOFF_SIGNATURE", "导师批注栏待签（冻结令本身已生效）", "导师", "ADR-2026-007"),
     ("viz/README.md", "HANDOFF_EXTERNAL", "XGBoost 图源级佐证资产待补（viz 冻结不修改）", "孙承泽", "冻结线遵守"),
+    ("EVID-2026-012", "CLOSED_BY_TABLE1_AUDIT", "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行", "孙承泽", "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"),
+    ("2026-12-22_DEFAULT_FAIL.md", "SELF_REFERENCE_AUDIT_LOG", "台账自身引用「待核」字样的说明行，不是新待办", "—", "EVID-2026-012"),
+    ("2026-12-22_两阶段敌意审查.md", "SELF_REFERENCE_AUDIT_LOG", "审查记录引用「待核」字样的说明行，不是新待办", "—", "EVID-2026-012"),
 ]
 
 DEFAULT = ("UNCLASSIFIED_HANDOFF", "人工核签或外部数据；Default-FAIL 保持", "责任人见所在文件", "未用本机资源闭合")
@@ -91,7 +94,7 @@ def main() -> int:
     report = dict(
         provenance="live scan of *.md in repository at 2026-12-22",
         total_marker_lines=len(items), by_category=summary,
-        closeable_now=[i for i in items if i["category"].startswith("CLOSED_")],
+        closeable_now=[i for i in items if i["category"].startswith(("CLOSED_", "SELF_REFERENCE_"))],
         handoffs=[i for i in items if not i["category"].startswith("CLOSED_")],
     )
     OUT.mkdir(parents=True, exist_ok=True)

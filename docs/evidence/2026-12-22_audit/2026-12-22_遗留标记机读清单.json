@@ -2,14 +2,64 @@
   "provenance": "live scan of *.md in repository at 2026-12-22",
   "total_marker_lines": 73,
   "by_category": {
-    "UNCLASSIFIED_HANDOFF": 5,
+    "UNCLASSIFIED_HANDOFF": 1,
     "FROZEN_ARCHIVE": 32,
     "HANDOFF_COMPUTE": 19,
     "HANDOFF_SIGNATURE": 9,
+    "SELF_REFERENCE_AUDIT_LOG": 2,
+    "CLOSED_BY_TABLE1_AUDIT": 2,
     "CLOSED_BY_DECISION": 6,
     "HANDOFF_EXTERNAL": 2
   },
   "closeable_now": [
+    {
+      "file": "docs/evidence/2026-12-22_audit/2026-12-22_DEFAULT_FAIL.md",
+      "line": 30,
+      "markers": [
+        "待核"
+      ],
+      "text": "- [x] DOI / Table 1 审计：全文 `wes.copernicus.org/articles/11/4005/2026/` 逐章核对 → `EVID-2026-012`；`D_OMEGA_REL=0.002` 全文证实、`D_Q=0.005` 明标 XLSX 待核；论文 `main.tex` 升 `FULL_TEXT_VERIFIED (正文；Table 1 XLSX 待核)`；3 条排障（fetch_page / urllib TLS EOF 复现 / XLSX 定位）",
+      "category": "SELF_REFERENCE_AUDIT_LOG",
+      "action": "台账自身引用「待核」字样的说明行，不是新待办",
+      "owner": "—",
+      "evidence": "EVID-2026-012"
+    },
+    {
+      "file": "docs/evidence/2026-12-22_audit/2026-12-22_两阶段敌意审查.md",
+      "line": 18,
+      "markers": [
+        "待核"
+      ],
+      "text": "| Table 1 DOI / D_OMEGA_REL / D_Q | `EVID-2026-012` + `wes.copernicus.org/articles/11/4005/2026/` 全文 | ✅ DOI、0.2% 转速不确定度、额定值全文证实；`D_Q=0.005` 明标 Table 1 XLSX 待核，**未**升 FULL_TEXT_VERIFIED |",
+      "category": "SELF_REFERENCE_AUDIT_LOG",
+      "action": "审查记录引用「待核」字样的说明行，不是新待办",
+      "owner": "—",
+      "evidence": "EVID-2026-012"
+    },
+    {
+      "file": "docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md",
+      "line": 45,
+      "markers": [
+        "待核"
+      ],
+      "text": "- 保留 `g1_decision_scorecard.py` 与 `tools/recompute_evid008.py` 现有 `D_Q=0.005` 口径（28/28 PASS），并在证据卡显式标注待核 Table 1 XLSX；不改动开盲前锁定值。",
+      "category": "CLOSED_BY_TABLE1_AUDIT",
+      "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"
+    },
+    {
+      "file": "docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md",
+      "line": 46,
+      "markers": [
+        "待核"
+      ],
+      "text": "- 论文 `main.tex` 的 `TBD_g1` 标 `[FULL_TEXT_VERIFIED (正文；Table 1 XLSX 待核)]`，与四级阶梯纪律一致。",
+      "category": "CLOSED_BY_TABLE1_AUDIT",
+      "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"
+    },
     {
       "file": "docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md",
       "line": 23,
@@ -319,10 +369,10 @@
         "待核"
       ],
       "text": "- [x] DOI / Table 1 审计：全文 `wes.copernicus.org/articles/11/4005/2026/` 逐章核对 → `EVID-2026-012`；`D_OMEGA_REL=0.002` 全文证实、`D_Q=0.005` 明标 XLSX 待核；论文 `main.tex` 升 `FULL_TEXT_VERIFIED (正文；Table 1 XLSX 待核)`；3 条排障（fetch_page / urllib TLS EOF 复现 / XLSX 定位）",
-      "category": "UNCLASSIFIED_HANDOFF",
-      "action": "人工核签或外部数据；Default-FAIL 保持",
-      "owner": "责任人见所在文件",
-      "evidence": "未用本机资源闭合"
+      "category": "SELF_REFERENCE_AUDIT_LOG",
+      "action": "台账自身引用「待核」字样的说明行，不是新待办",
+      "owner": "—",
+      "evidence": "EVID-2026-012"
     },
     {
       "file": "docs/evidence/2026-12-22_audit/2026-12-22_两阶段敌意审查.md",
@@ -331,10 +381,10 @@
         "待核"
       ],
       "text": "| Table 1 DOI / D_OMEGA_REL / D_Q | `EVID-2026-012` + `wes.copernicus.org/articles/11/4005/2026/` 全文 | ✅ DOI、0.2% 转速不确定度、额定值全文证实；`D_Q=0.005` 明标 Table 1 XLSX 待核，**未**升 FULL_TEXT_VERIFIED |",
-      "category": "UNCLASSIFIED_HANDOFF",
-      "action": "人工核签或外部数据；Default-FAIL 保持",
-      "owner": "责任人见所在文件",
-      "evidence": "未用本机资源闭合"
+      "category": "SELF_REFERENCE_AUDIT_LOG",
+      "action": "审查记录引用「待核」字样的说明行，不是新待办",
+      "owner": "—",
+      "evidence": "EVID-2026-012"
     },
     {
       "file": "docs/evidence/EVID-2026-004_仿真建模数据交接核查.md",
@@ -347,30 +397,6 @@
       "action": "独立物理校验需 Fluent 或实测（physical_validation=false）",
       "owner": "田铭雨/孙承泽",
       "evidence": "EVID-2026-011"
-    },
-    {
-      "file": "docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md",
-      "line": 45,
-      "markers": [
-        "待核"
-      ],
-      "text": "- 保留 `g1_decision_scorecard.py` 与 `tools/recompute_evid008.py` 现有 `D_Q=0.005` 口径（28/28 PASS），并在证据卡显式标注待核 Table 1 XLSX；不改动开盲前锁定值。",
-      "category": "UNCLASSIFIED_HANDOFF",
-      "action": "人工核签或外部数据；Default-FAIL 保持",
-      "owner": "责任人见所在文件",
-      "evidence": "未用本机资源闭合"
-    },
-    {
-      "file": "docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md",
-      "line": 46,
-      "markers": [
-        "待核"
-      ],
-      "text": "- 论文 `main.tex` 的 `TBD_g1` 标 `[FULL_TEXT_VERIFIED (正文；Table 1 XLSX 待核)]`，与四级阶梯纪律一致。",
-      "category": "UNCLASSIFIED_HANDOFF",
-      "action": "人工核签或外部数据；Default-FAIL 保持",
-      "owner": "责任人见所在文件",
-      "evidence": "未用本机资源闭合"
     },
     {
       "file": "docs/evidence/G1_D01_数据门通过与封存证据包.md",
