@@ -17,12 +17,15 @@
 
 ## ★ 2026-12-22 · 最新状态（先读这段，与下文冲突时以本段为准）
 
-1. **G1 盲测已全部开盲**，不再是“数据门 FAIL、禁止开盲”。裁决 HOLD / NO-GO / HOLD，不翻案；锁定的回退规则 3/3 选对。见 [EVID-2026-008](docs/evidence/EVID-2026-008_G1盲测_回退规则决策记分卡.md)。
-2. **主创新 = 什么时候信代理、什么时候退回安全动作。** RL 降为待定的次要贡献，切换判据见 [EVID-2026-009](docs/evidence/EVID-2026-009_RL对PI_归因与公平对比预注册.md) §6。
-3. **RL 对 PI 的下一步是先调 PI**，不训练 RL。10-22 之后所有对比里的 PI 都用默认增益。
-4. **CFD 单机推力比参考低 20%–22%**，旧的 “−4.4% / −7.0%” 停用。第 0 步不花核时：用 Fluent 自带力/力矩报告重读现有 6 个 `.dat`。见 [验证协议 v2](docs/research/GCI网格收敛性验证协议.md)。
-5. **门禁**：`main` 只收 PR；检查名 `Repository contracts`。规则与激活步骤见 [`ci/README.md`](ci/README.md)。
-6. **冻结**：到 2027-01-05，`skills/`、`twin/`、`viz/`、`docs/` 不收新文件（证据卡除外）；到 2027-06-19，展示线与 RL 代码不改。没有目录级豁免，见 [ADR-2026-007 §4](docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md)。
+1. **G1 盲测已全部开盲**，不再是“数据门 FAIL、禁止开盲”。裁决 HOLD / NO-GO / HOLD，不翻案；锁定的回退规则 3/3、平均实得 +1.55 pp；`python3 tools/recompute_evid008.py` 独立复算 **28/28 PASS**（`docs/evidence/EVID-2026-008_独立复算.json`）。见 [EVID-2026-008](docs/evidence/EVID-2026-008_G1盲测_回退规则决策记分卡.md)。
+2. **主创新 = 什么时候信代理、什么时候退回安全动作。** RL 降为次要贡献：10 独立种子 × 120 风公平对照（对手 `tune_baselines()` 严格整定 PI `kp=1.0, ki=0.32` / P `kp=3.0`），RL 比整定 PI 低 **170.96 kW（−24.92%）**，p_seed 0.009766、CI [−259.07, −75.20] kW、9/10 种子 PI 胜；S1–S3 false、S4 true，**无书面解冻前不恢复 RL 主线**。全部【代理·合成标签】。见 [EVID-2026-010](docs/evidence/EVID-2026-010_10种子120风公平对照与放弃RL判据裁决.md)。
+3. **RL 对 PI 已先调 PI 并完成裁决**，勿再拿默认 PI `kp=1.5, ki=0.08` 作“公平基线”。
+4. **CFD 单机推力比参考低 20.0% / 22.0%**，旧的 “−4.4% / −7.0%” 停用。−9.8% / −12.2% 同口径机械功率差是 −20.0% 推力与 +12.8% 盘面速度抵消；交付 `power_W = T·u_disk` 残差 0.0 W；阻塞比 10.82% 与 FLORIS 反解 8.03 m/s 仅为诊断线索。见 [EVID-2026-011](docs/evidence/EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md)。
+5. **7 次 ASME V&V 一键批处理就绪**：本机无 Fluent/OpenFOAM，工作站设置 `FLUENT_EXE` 后双击 `tools/asme_vv_batch.bat`（Linux `tools/asme_vv_batch.sh`），自动断点续跑 + `validate_cfd_export.py` + GCI + `acceptance.json`；本机仅以标注的制造解自检状态机（中断 130 → 续跑/验收 0）。
+6. **Table 1 / DOI 已复核**：`10.5194/wes-11-4005-2026` 全文证实 `D_OMEGA_REL=0.002`、额定 46 W / 0.517 N·m / 850 rpm；`D_Q=0.005` 仍标 Table 1 XLSX 待核，不得升 FULL。见 [EVID-2026-012](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)。全仓 68 行遗留标记见 [`2026-12-22_遗留标记机读清单.md`](docs/audits/2026-12-22_遗留标记机读清单.md)。
+7. **Issue #18 与残留分支**：均已由 PR #19/#36/#42 吸收，无未合并工作；远端关闭/删除属授权操作，单命令交接见 [`2026-12-22_Issue18与残留分支处置核验.md`](docs/audits/2026-12-22_Issue18与残留分支处置核验.md)。
+8. **门禁**：`main` 只收 PR；检查名 `Repository contracts`。规则与激活步骤见 [`ci/README.md`](ci/README.md)。
+9. **冻结**：到 2027-01-05，`skills/`、`twin/`、`viz/`、`docs/` 不收新文件（证据卡除外）；到 2027-06-19，展示线与 RL 代码不改。没有目录级豁免，见 [ADR-2026-007 §4](docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md)。
 
 ## 用户沟通规范（自第 2 任交接迁入，仍有效）
 

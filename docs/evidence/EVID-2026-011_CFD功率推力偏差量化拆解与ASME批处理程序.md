@@ -18,7 +18,7 @@ python3 tools/asme_vv_batch.py --root /tmp/asme_vv_selftest --selftest          
 python3 tools/asme_vv_batch.py --root /tmp/asme_vv_selftest --selftest --resume # 期望退出码 0，acceptance=PASS
 ```
 
-产物落点：`materials/田铭雨/20261222_VV拆解/{solver_probe.json,decomposition.json,decomposition.csv,gap_decomposition.{pdf,png},REPORT.md}`；批处理脚本 `tools/asme_vv_batch.{py,bat,sh}`。
+产物落点：`materials/田铭雨/20261222_VV拆解/{solver_probe.json,decomposition.json,decomposition.csv,gap_decomposition.png,REPORT.md}`；批处理脚本 `tools/asme_vv_batch.{py,bat,sh}`。
 
 ## 3. 硬数字（单源：`decomposition.json`）
 

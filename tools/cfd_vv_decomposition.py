@@ -213,7 +213,6 @@ def make_figure(out: dict, p_mech: float, t_ref_kw: float, u_eq_mech: float):
     fig.suptitle("CFD single-turbine V&V gap decomposition | 9 m/s, TI 10%, 3D=378 m | post-processing only",
                  fontsize=9.5, color=gray, y=1.02)
     fig.tight_layout()
-    fig.savefig(OUT / "gap_decomposition.pdf", bbox_inches="tight")
     fig.savefig(OUT / "gap_decomposition.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
