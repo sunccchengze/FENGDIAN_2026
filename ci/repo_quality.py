@@ -26,11 +26,18 @@ Checks (all stdlib, no network):
     vs ``viz/site/assets/data_3d_real.js``, modulo header comment and the
     ``export default`` / ``window.WIND_3D_REAL`` wrappers);
 11. every tracked ``.py`` compiles and every tracked ``.json`` parses
-    (tsconfig files are JSONC and excluded by name).
+    (tsconfig files are JSONC and excluded by name);
+12. the repository root only holds the entries in ``ROOT_ALLOWED``;
+13. Office/PDF files start with their real file signature (a truncated upload fails).
+
+With ``--base REF`` (pull requests) it also checks the range ``REF..HEAD``:
+14. no default web-upload commit messages; no changes that the ``FREEZES`` table forbids.
 """
 
 from __future__ import annotations
 
+import argparse
+import datetime as dt
 import hashlib
 import re
 import subprocess
@@ -49,6 +56,26 @@ LARGE_ASSET_BASELINE = {
     "materials/孙承泽/PS科研制图/Figure1_Wake_Steering_Mechanism.psd",
     "materials/洪祖名/20261007_optimization_handoff/archives/task_bundle.zip.001",
 }
+
+# 根目录白名单。交付物进 materials/<姓名>/，不许再堆在根目录；要加新条目就改这里并过评审。
+ROOT_ALLOWED = {
+    ".github", "ci", "docs", "materials", "optimization_control", "skills", "tests", "tools", "twin", "viz",
+    ".editorconfig", ".gitattributes", ".gitignore",
+    "CONTRIBUTING.md", "HANDOFF_NEXT.md", "LICENSE", "README.md", "requirements.txt",
+}
+
+# 冻结由门禁执行，不认目录里自拟的豁免（ADR-2026-007 §4）。解冻 = 改这张表并附书面确认。
+# (解除日, 冻结目录, 例外, 拦哪些改动 A=新增 M=修改, 依据)
+FREEZES = (
+    (dt.date(2027, 1, 5), ("skills/", "twin/", "viz/", "docs/"), ("docs/evidence/",), "A",
+     "14 天冻结：不收新文件，证据卡除外"),
+    (dt.date(2027, 6, 19), ("twin/src/", "viz/site/", "optimization_control/maddpg_wind_farm/"), (), "AM",
+     "ADR-2026-007：展示线与 RL 代码冻结"),
+    (dt.date(2027, 6, 19), ("optimization_control/experiments/202",), (), "A",
+     "ADR-2026-007：不新增 RL 训练批次"),
+)
+WEB_UPLOAD_MESSAGE = "Add files via upload"  # GitHub 网页上传的默认提交信息
+OFFICE_SIGNATURES = {".docx": b"PK\x03\x04", ".pptx": b"PK\x03\x04", ".xlsx": b"PK\x03\x04", ".pdf": b"%PDF"}
 
 REQUIRED_PATHS = [
     "README.md",
@@ -136,6 +163,54 @@ def tracked_files() -> list[Path]:
         print(f"ERROR: cannot read tracked files: {exc}", file=sys.stderr)
         return []
     return [ROOT / item for item in result.stdout.decode().split("\0") if item]
+
+
+def check_visible(files: list[Path], errors: list[str]) -> None:
+    """看不到任何文件 = 门禁失明。必须报错，否则 git 一坏就 0 error 放行。"""
+    if not files:
+        errors.append("git ls-files returned nothing: the gate cannot see the repository")
+
+
+def check_root_layout(files: list[Path], errors: list[str]) -> None:
+    for name in sorted({rel(path).split("/", 1)[0] for path in files} - ROOT_ALLOWED):
+        errors.append(f"root entry not in ROOT_ALLOWED (deliverables go to materials/<name>/): {name}")
+
+
+def check_office_integrity(files: list[Path], errors: list[str]) -> None:
+    for path in files:
+        signature = OFFICE_SIGNATURES.get(path.suffix.lower())
+        if signature is None or not path.is_file():
+            continue
+        with path.open("rb") as handle:
+            if handle.read(len(signature)) != signature:
+                errors.append(f"office/pdf file is damaged or not what it claims ({path.stat().st_size} bytes): {rel(path)}")
+
+
+def check_pr_range(base: str, errors: list[str], today: dt.date | None = None) -> None:
+    """PR 级检查：提交信息与冻结清单。取不到 base 就报错，绝不静默放行。"""
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+
+    def git(*args: str) -> list[str]:
+        out = subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True).stdout
+        return [item for item in out.decode("utf-8", "replace").split("\0") if item]
+
+    try:
+        messages = git("log", "-z", "--format=%h %s", f"{base}..HEAD")
+        changes = iter(git("diff", "--name-status", "-M", "-z", f"{base}...HEAD"))
+    except (OSError, subprocess.CalledProcessError) as exc:
+        errors.append(f"cannot compare with {base}: {exc}")
+        return
+
+    for message in messages:
+        if message.split(" ", 1)[1:] == [WEB_UPLOAD_MESSAGE]:
+            errors.append(f'commit {message}: say what was added (squash-merge or reword); "{WEB_UPLOAD_MESSAGE}" may not reach main')
+    for status in changes:
+        path, kind = next(changes), status[0]
+        if kind == "R":  # 仓库内原样搬家不算新增；边搬边改算修改，不能借改名绕过冻结
+            path, kind = next(changes), "" if status == "R100" else "M"
+        for until, prefixes, exempt, kinds, reason in FREEZES:
+            if today < until and kind and kind in kinds and path.startswith(prefixes) and not path.startswith(exempt):
+                errors.append(f"frozen until {until} ({reason}): {kind} {path}")
 
 
 def check_required(errors: list[str]) -> None:
@@ -397,11 +472,20 @@ def check_parseable(files: list[Path], errors: list[str]) -> None:
                 errors.append(f"{rel(path)}: invalid JSON ({exc.msg} line {exc.lineno})")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Repository hygiene gate; exit 1 on any error.")
+    parser.add_argument("--base", help="pull request base, e.g. origin/main: also check REF..HEAD")
+    args = parser.parse_args(argv)
+
     errors: list[str] = []
     warnings: list[str] = []
     files = tracked_files()
 
+    check_visible(files, errors)
+    check_root_layout(files, errors)
+    check_office_integrity(files, errors)
+    if args.base:
+        check_pr_range(args.base, errors)
     check_required(errors)
     check_forms(errors)
     linked = check_local_links(files, errors, warnings)

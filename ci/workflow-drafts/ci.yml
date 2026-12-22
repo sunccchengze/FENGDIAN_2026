@@ -1,0 +1,32 @@
+name: Repository quality
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-quality:
+    # 分支保护按这个名字要求检查通过。改名 = 门禁失效，必须和 ci/ruleset-main.json 一起改。
+    name: Repository contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # 冻结检查要拿 PR 与 main 比对
+          filter: blob:none # 只取历史骨架，不拉旧的大文件
+
+      - name: Test the gate itself
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Check repository contracts
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 ci/repo_quality.py ${BASE_REF:+--base "origin/$BASE_REF"}

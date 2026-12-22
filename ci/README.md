@@ -1,31 +1,54 @@
-# 仓库质量检查
+# 仓库门禁
 
-`ci/repo_quality.py` 是不依赖第三方包的仓库级检查，目的是尽早发现协作和证据链问题，而不是替代领域审阅。
+`repo_quality.py` 只用标准库、不联网，任何一条 error 退出码为 1。它查仓库契约，不判断科学结论对错。
 
-当前 CI 文件分工：
+```bash
+python3 -m unittest discover -s tests              # 门禁和关键数字的回归测试
+python3 ci/repo_quality.py --base origin/main      # 提交前；不带 --base 只查当前文件树
+```
 
-- `repo_quality.py`：仓库级本地检查，也是 `repo-quality.yml` 的执行内容；
-- `workflow-drafts/repo-quality.yml`：待 GitHub 权限恢复后激活的仓库检查；
-- `workflow-drafts/twin-quality.yml`：待激活的 `twin` lint/selftest/typecheck/build 检查；
-- `qa-gates.yml`：R38 以来的历史 QA 草案，保留供追溯，**不要与 `twin-quality.yml` 同时激活**。
+## 拦什么，因为哪次事故
 
-受治理的 Markdown 链接应保持为零断链。`skills/` 和 `viz/` 中存在历史资料引用的边界例外；它们不属于本轮封板/治理文件的强制链接门禁，若要修复需另开 Issue，不能借治理改造顺手重排 `viz/`。
+| 规则 | 起因 |
+|---|---|
+| 根目录只允许 `ROOT_ALLOWED` 里的条目 | `c468ca2` 把 `my-17-skills-complete.zip` 传进根目录 |
+| Office / PDF 文件头必须是真的 | `65fb46f` 网页改名把 2.6 MB 的 docx 截成 2 字节 |
+| PR 里不许有默认提交信息 “Add files via upload” | `main` 上已有 10 次，最近一次 `e110903` |
+| 冻结目录不收新文件、冻结代码不许改（`FREEZES` 表） | `96ade25`、`8136e81` 靠目录内自拟豁免绕过冻结 |
+| 读不到文件列表或比对基准时报错 | 旧版 git 一出错就按 0 个文件放行 |
+| 死链、镜像、SHA256、大文件、JSON/Python 语法等 11 项 | 原有规则，未改 |
 
-## 本地运行
+**解冻**：改 `FREEZES` 表，并在 PR 里附书面确认（[ADR-2026-007 §4](../docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md)）。不认目录里的 `FROZEN.md` 豁免。
 
-在仓库根目录执行：
+## 激活（一次性，必须由仓库所有者操作）
 
-`python3 ci/repo_quality.py`
+Agent 用的 GitHub App 没有 `workflows` 和 `administration` 权限。2026-12-22 两次实测都被 GitHub 拒绝：
 
-它会检查：
+> refusing to allow a GitHub App to create or update workflow `.github/workflows/ci.yml` without `workflows` permission
+>
+> Resource not accessible by integration (HTTP 403)
 
-- 治理入口、模板和导航是否存在；
-- 新增 Issue Form 和 PR 模板是否有必要字段；
-- 受治理文档中的本地链接是否存在；
-- 是否有 0 字节图片；
-- 是否有超过安全阈值的大文件；
-- 是否有明显的临时版本命名。
+**顺序不能反**：先有检查，再要求检查，否则所有 PR 都会一直等一个不存在的检查。
 
-大文件只在超过 95 MiB 时阻断；50 MiB 以上先给出警告。已有历史资产不因一次治理改造而被强制重写，但新增大文件必须在 PR 中说明来源、用途和长期存储方案。
+1. 把 [`workflow-drafts/ci.yml`](workflow-drafts/ci.yml) 原样提交为 `.github/workflows/ci.yml`。PR 上出现绿色的 `Repository contracts` 即成功。
+2. Settings → Rules → Rulesets → New ruleset → **Import a ruleset**，选 [`ruleset-main.json`](ruleset-main.json) → Create。
 
-本检查不联网，不验证外部 URL，不判断科学结论是否正确，也不把沙箱帧率当成真实硬件性能。
+命令行等价做法（本人账号，`gh auth login -s workflow` 之后）：
+
+```bash
+mkdir -p .github/workflows && cp ci/workflow-drafts/ci.yml .github/workflows/ci.yml
+git add .github && git commit -m "ci: activate repository gate" && git push
+gh api -X POST repos/sunccchengze/FENGDIAN_2026/rulesets --input ci/ruleset-main.json
+```
+
+规则集的内容：`main` 禁止删除、禁止强推、只收 PR、必须通过 `Repository contracts`，没有任何绕过名单。批准人数设为 0，因为 CODEOWNERS 只有一人，设成 1 会让你合不了自己的 PR。
+
+## 文件
+
+| 文件 | 用途 |
+|---|---|
+| `repo_quality.py` | 门禁本体 |
+| `ruleset-main.json` | `main` 的分支保护，可直接导入 |
+| `workflow-drafts/ci.yml` | 门禁工作流，激活后以 `.github/workflows/ci.yml` 为准 |
+| `workflow-drafts/{twin,viz,optimization}-quality.yml` | 三个模块的检查草案，**未激活**；冻结期内代码不改，暂不需要 |
+| `qa-gates.yml` | R38 以来的历史草案，不要与 `twin-quality.yml` 同时激活 |
