@@ -63,7 +63,7 @@
   {
    "item": "single_turbine_power_curve",
    "need": "独立单机功率曲线 P(U)（G1, D=1.1 m；禁 NREL 缩放、禁 U³）",
-   "source": "单尾流分册 zenodo 18732794 / 论文 SI",
+   "source": "Zenodo 18755240 SimulinkModelParameters.mat independent OpenFAST-BEM LUT export",
    "status": "PASS",
    "blocks": null,
    "evidence": {
@@ -100,7 +100,7 @@
   {
    "item": "single_turbine_ct_curve",
    "need": "独立单机 C_T(U) 或 CT(λ,θ)",
-   "source": "同上",
+   "source": "Zenodo 18755240 SimulinkModelParameters.mat independent OpenFAST-BEM LUT export",
    "status": "PASS",
    "blocks": null,
    "evidence": {
@@ -181,7 +181,7 @@
   {
    "item": "steady_window",
    "need": "稳态窗起止与分块规则（1150/3425 s 内切窗，开盲前书面锁定；数据已可由保管人切）",
-   "source": ".nc Pitot/功率平台段（D01 数据已到）",
+   "source": "sealed G1 protocol: discard first 5.0 s; minimum block 30.0 s",
    "status": "PASS_LOCKED",
    "blocks": "phase4_unblind",
    "evidence": {},
@@ -190,7 +190,7 @@
   {
    "item": "uncertainty_envelope",
    "need": "仪器/漂移/相关系统误差包络（开盲区间输入）",
-   "source": "论文（.nc 无内置 attrs，D01 确认）",
+   "source": "wes-11-4005-2026 Table 1 & Sect. 3.6; conservative arithmetic uncertainty rules",
    "status": "PASS",
    "blocks": "phase4_unblind",
    "evidence": {
@@ -217,12 +217,12 @@
   {
    "item": "units_and_calibration",
    "need": "Power/Pitot/Yaw/Torque 精确单位与标定（D01：.nc attrs 全空，须论文查证）",
-   "source": "论文 wes-11-4005-2026 正文（§2.1.2, §2.2.1–2.2.3, §3.2, §3.4, §3.6）；Table 1 XLSX 未获取，本项不冒充 Table 1 终表",
-   "status": "PASS_PROVISIONAL",
+   "source": "论文 wes-11-4005-2026 Table 1（XLSX 逐项核对，2026-12-22）与正文 §2.1.2, §2.2.1–2.2.3, §3.2, §3.4, §3.6",
+   "status": "PASS",
    "blocks": "phase4_unblind",
    "evidence": {
-    "status": "PASS_PROVISIONAL",
-    "basis": "论文正文硬件规格与标定描述（已逐段核实）；Table 1 XLSX 未下载、未核对",
+    "status": "PASS",
+    "basis": "论文 Table 1（XLSX）逐项核对 + 正文硬件规格与标定描述",
     "power": "P = Ω × Q_shaft（W）；§3.4：功率为转速与轴扭矩乘积，扭矩降采样至 250 Hz；额定 P_R = 46 W（§2.2）",
     "torque": "Q（N·m）；额定 Q_R = 0.517 N·m（§2.2）；扭矩计 Lorenz DR2112-R 不确定度 ±0.002 N·m（§2.2.2）；Q_Meas 为扭矩计与应变片轴扭矩经摩擦估计融合后的值（§2.2.2）；应变片扭矩漂移修正见 §3.4.2",
     "rotor_speed": "Ω（rpm）；额定 Ω_R = 850 rpm（§2.2）；发电机侧 HEDL 5540 测速计 500 PPR，齿轮比 14:1（§2.2.1）",
@@ -232,10 +232,30 @@
     "pitch_angle": "β（°）；正值为顺桨（§2.2.2）；俯仰编码器 ENX10 EASY 128 PPR，齿轮比 62:1；俯仰斜率经实验室标定（§2.2.3）",
     "calibration": "载荷传感器：已知质量（±0.1 g）砝码，3×3 / 2×2 标定矩阵最小二乘（§2.2.3）；载荷线性不确定度取残差标准差（§3.6）；扭矩计、Pitot 压力计、转台位置每次试验前后调零（§3.2）",
     "not_verified": [
-     "Table 1 XLSX 未下载或核对（见 G1_封存预测前协议与来源记录.md）",
-     "NetCDF attrs 未读取（.nc 按盲测规则不读取）",
-     "uncertainty_envelope 中 delta_Q_Meas_Nm = 0.005 大于论文扭矩计 ±0.002 N·m，属更保守的预登记值，未改动"
-    ]
+     "NetCDF attrs 未读取（D01 记录为全空）"
+    ],
+    "table1_check": {
+     "date": "2026-12-22",
+     "url": "https://wes.copernicus.org/articles/11/4005/2026/wes-11-4005-2026-t01.xlsx",
+     "confidence_level": 0.95,
+     "overall_uncertainty": {
+      "delta_pos_m": 0.005,
+      "delta_rho_kg_m3": 0.01,
+      "delta_Phi_deg": 0.0052,
+      "delta_beta_deg": 0.2,
+      "delta_psi_deg": 0.5,
+      "delta_Omega_rel": 0.002,
+      "delta_gamma_nac_deg": 0.2,
+      "delta_Q_Meas_Nm": 0.005,
+      "delta_shaft_moment_Nm": 0.01,
+      "delta_tower_moment_Nm": 0.1,
+      "delta_CTA_u_ms": 0.1,
+      "delta_CTA_angle_deg": 0.2
+     },
+     "power_formula": "ΔP = sqrt((Ω·ΔQ_Meas)² + (Q_Meas·ΔΩ)²)",
+     "result": "12 个数值与功率公式同 uncertainty_envelope 全部一致；ΔQ_Meas = 0.005 N·m 就是 Table 1 的总不确定度，不是额外放宽",
+     "limits": "在线读取表格文本核对，原 XLSX 未入库，因此没有本地 SHA-256；Δp_dyn = 0.4 Pa 来自正文 §2.1.2，Table 1 只给传播公式"
+    }
    }
   },
   {
@@ -304,7 +324,7 @@
   "直接 U³ 修正",
   "临时换终点"
  ],
- "consequence": "门未过 ⇒ T-LJF-04 不得封存预测；G1 盲测主线按 Phase1 判 数据门未过，走遗留项补数据（准入卡 §7）",
+ "consequence": "门已过 ⇒ 允许封存预测；开盲另由 I2–I4 把关",
  "missing": [],
  "independent_evidence_patch_v2": {
   "updated_at": "2026-12-19",
@@ -490,7 +510,7 @@
    }
   }
  },
- "phase2_decision": "READY_FOR_MODEL_FORECAST; unblind remains blocked",
- "phase2_note": "Independent LUT files resolve the curve evidence; units_and_calibration 已由论文正文核实为 PASS_PROVISIONAL（Table 1 XLSX 未获取，不冒充 Table 1 终表），I1 据此放行；I2 封存哈希、I3 稳态窗、I4 系统误差仍由 g1_unblind.py 独立检查。",
- "evidence_sync_date": "2026-12-19"
+ "phase2_decision": "DONE：37/42 于 2026-12-19、29/34 与 52/57 于 2026-12-20 开盲",
+ "phase2_note": "Independent LUT files resolve the curve evidence. units_and_calibration 于 2026-12-19 以论文正文暂定放行，2026-12-22 用 Table 1 逐项核对后转 PASS；I2 封存哈希、I3 稳态窗、I4 系统误差由 g1_unblind*.py 独立检查。",
+ "evidence_sync_date": "2026-12-22"
 }
