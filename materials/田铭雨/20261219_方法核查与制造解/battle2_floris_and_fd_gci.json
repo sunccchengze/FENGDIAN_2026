@@ -1,0 +1,176 @@
+{
+  "validator": {
+    "exit_code": 1,
+    "n_pass": 27,
+    "n_fail": 22,
+    "n_gap": 12
+  },
+  "floris_ti_sweep_9ms_3d": [
+    {
+      "TI": 0.0355,
+      "P1_kW": 2496.43,
+      "P2_kW": 391.33,
+      "P3_kW": 135.11,
+      "farm_kW": 3022.87,
+      "P2_over_P1": 0.1568,
+      "P3_over_P1": 0.0541
+    },
+    {
+      "TI": 0.0464,
+      "P1_kW": 2496.43,
+      "P2_kW": 418.54,
+      "P3_kW": 177.27,
+      "farm_kW": 3092.23,
+      "P2_over_P1": 0.1677,
+      "P3_over_P1": 0.071
+    },
+    {
+      "TI": 0.06,
+      "P1_kW": 2496.43,
+      "P2_kW": 456.74,
+      "P3_kW": 265.83,
+      "farm_kW": 3218.99,
+      "P2_over_P1": 0.183,
+      "P3_over_P1": 0.1065
+    },
+    {
+      "TI": 0.08,
+      "P1_kW": 2496.43,
+      "P2_kW": 507.66,
+      "P3_kW": 380.75,
+      "farm_kW": 3384.84,
+      "P2_over_P1": 0.2034,
+      "P3_over_P1": 0.1525
+    },
+    {
+      "TI": 0.1,
+      "P1_kW": 2496.43,
+      "P2_kW": 553.62,
+      "P3_kW": 514.99,
+      "farm_kW": 3565.03,
+      "P2_over_P1": 0.2218,
+      "P3_over_P1": 0.2063
+    },
+    {
+      "TI": 0.12,
+      "P1_kW": 2496.43,
+      "P2_kW": 632.39,
+      "P3_kW": 642.01,
+      "farm_kW": 3770.83,
+      "P2_over_P1": 0.2533,
+      "P3_over_P1": 0.2572
+    }
+  ],
+  "floris_u_input_sensitivity_3d": [
+    {
+      "u_scale": 0.9,
+      "U_m_s": 8.1,
+      "P1_kW": 1825.99,
+      "farm_kW": 2561.11,
+      "P2_over_P1": 0.2086,
+      "P3_over_P1": 0.194
+    },
+    {
+      "u_scale": 0.95,
+      "U_m_s": 8.55,
+      "P1_kW": 2161.21,
+      "farm_kW": 3045.04,
+      "P2_over_P1": 0.2136,
+      "P3_over_P1": 0.1953
+    },
+    {
+      "u_scale": 1.0,
+      "U_m_s": 9.0,
+      "P1_kW": 2496.43,
+      "farm_kW": 3565.03,
+      "P2_over_P1": 0.2218,
+      "P3_over_P1": 0.2063
+    },
+    {
+      "u_scale": 1.05,
+      "U_m_s": 9.45,
+      "P1_kW": 2908.07,
+      "farm_kW": 4163.75,
+      "P2_over_P1": 0.2222,
+      "P3_over_P1": 0.2096
+    },
+    {
+      "u_scale": 1.1,
+      "U_m_s": 9.9,
+      "P1_kW": 3325.12,
+      "farm_kW": 4770.2,
+      "P2_over_P1": 0.2224,
+      "P3_over_P1": 0.2122
+    }
+  ],
+  "fd_3grid_adv_diff_demo": {
+    "LABEL": "DEMO_ONLY: 2D steady advection-diffusion Crank-Nicolson FD wake (NOT RANS, NOT Fluent!)",
+    "refinement_ratio": 1.5,
+    "runs": [
+      {
+        "nx": 40,
+        "ny": 40,
+        "cells_2d": 1600,
+        "h_norm": 0.025,
+        "center_deficit_m_s": 1.6093466707426556,
+        "center_exact_m_s": 1.6035674514745464,
+        "momentum_deficit_flux": 47.30065915681557,
+        "l2_err_m_s": 0.0022824774768557886
+      },
+      {
+        "nx": 60,
+        "ny": 60,
+        "cells_2d": 3600,
+        "h_norm": 0.016666666666666666,
+        "center_deficit_m_s": 1.6061150916440792,
+        "center_exact_m_s": 1.6035674514745464,
+        "momentum_deficit_flux": 47.308763727264676,
+        "l2_err_m_s": 0.0010174243023971183
+      },
+      {
+        "nx": 90,
+        "ny": 90,
+        "cells_2d": 8100,
+        "h_norm": 0.011111111111111112,
+        "center_deficit_m_s": 1.604695692144667,
+        "center_exact_m_s": 1.6035674514745464,
+        "momentum_deficit_flux": 47.31233069565434,
+        "l2_err_m_s": 0.0004610349789655791
+      }
+    ],
+    "l2_order_slope": 1.9724790077896701,
+    "gci_center_deficit": {
+      "r21": 1.5,
+      "r32": 1.5,
+      "p": 2.029119132304776,
+      "phi_ext": 1.6035839397886305,
+      "gci_fine": 0.08660149409313778,
+      "R": 0.4392278375725223,
+      "kind": "单调",
+      "verdict": "PASS(严格 <3%)"
+    },
+    "gci_momentum_flux": {
+      "r21": 1.5,
+      "r32": 1.5,
+      "p": 2.024125121144345,
+      "phi_ext": 47.31513465759859,
+      "gci_fine": 0.007408116190397889,
+      "R": 0.44011812989500254,
+      "kind": "单调",
+      "verdict": "PASS(严格 <3%)"
+    }
+  },
+  "planned_fluent_mesh_ratios": {
+    "v1_1.5_3.5_6.0M": {
+      "r32": 1.3264,
+      "r21": 1.1968,
+      "pass_ge_1.3": false
+    },
+    "v2_1.5_3.3_7.3M": {
+      "r32": 1.3006,
+      "r21": 1.303,
+      "pass_ge_1.3": true
+    },
+    "two_grid_sensitivity_note_k_eps_3.3_7.3M_example_1pct": 4.257
+  }
+}

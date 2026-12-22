@@ -1,0 +1,462 @@
+{
+  "total_rotor_pts": 11664,
+  "total_wake_pts": 13824,
+  "cases": {
+    "case_07_keps": {
+      "U_inf": 7.0,
+      "rotors": {
+        "rotor1": {
+          "n_pts": 648,
+          "oob_frac_pct": 44.6,
+          "neg_frac_pct": 21.45,
+          "over_105_frac_pct": 23.15,
+          "min_m_s": -21.88,
+          "max_m_s": 34.57,
+          "raw_mean_m_s": 4.62,
+          "median_m_s": 6.283,
+          "iqr_m_s": 6.445,
+          "trimmed_10_90_mean_m_s": 4.621,
+          "inband_mean_m_s": 4.908,
+          "ti_mean_pct": 3.7,
+          "ti_outer_r50_pct": 1.64
+        },
+        "rotor2": {
+          "n_pts": 648,
+          "oob_frac_pct": 40.59,
+          "neg_frac_pct": 19.14,
+          "over_105_frac_pct": 21.45,
+          "min_m_s": -18.63,
+          "max_m_s": 24.69,
+          "raw_mean_m_s": 4.545,
+          "median_m_s": 5.428,
+          "iqr_m_s": 5.573,
+          "trimmed_10_90_mean_m_s": 4.657,
+          "inband_mean_m_s": 4.84,
+          "ti_mean_pct": 5.02,
+          "ti_outer_r50_pct": 3.43
+        },
+        "rotor3": {
+          "n_pts": 648,
+          "oob_frac_pct": 41.98,
+          "neg_frac_pct": 27.01,
+          "over_105_frac_pct": 14.97,
+          "min_m_s": -25.15,
+          "max_m_s": 27.45,
+          "raw_mean_m_s": 2.732,
+          "median_m_s": 3.861,
+          "iqr_m_s": 6.882,
+          "trimmed_10_90_mean_m_s": 2.993,
+          "inband_mean_m_s": 4.25,
+          "ti_mean_pct": 5.82,
+          "ti_outer_r50_pct": 3.65
+        }
+      },
+      "wake_profiles": {
+        "n_pts": 2304,
+        "n_unique_U": 457,
+        "oob_pct": 5.43,
+        "min_m_s": -15.21,
+        "max_m_s": 24.02,
+        "adj_dup_rate_pct": 77.6,
+        "edge_abs_dy_gt100_TI_pct": 0.433,
+        "T3_8D_all_128_identical": true,
+        "downstream_rotor_collision_ranges_m_s": {
+          "T1_3D": [
+            -8.75,
+            24.02
+          ],
+          "T1_6D": [
+            -15.21,
+            23.89
+          ],
+          "T2_3D": [
+            -11.02,
+            23.04
+          ]
+        }
+      },
+      "wake_centerline_pts": 528,
+      "shaft_tilt_deg": 5.52
+    },
+    "case_085_keps": {
+      "U_inf": 8.5,
+      "rotors": {
+        "rotor1": {
+          "n_pts": 648,
+          "oob_frac_pct": 44.91,
+          "neg_frac_pct": 21.76,
+          "over_105_frac_pct": 23.15,
+          "min_m_s": -26.76,
+          "max_m_s": 41.98,
+          "raw_mean_m_s": 5.606,
+          "median_m_s": 7.65,
+          "iqr_m_s": 7.938,
+          "trimmed_10_90_mean_m_s": 5.601,
+          "inband_mean_m_s": 5.998,
+          "ti_mean_pct": 3.64,
+          "ti_outer_r50_pct": 1.6
+        },
+        "rotor2": {
+          "n_pts": 648,
+          "oob_frac_pct": 40.12,
+          "neg_frac_pct": 18.67,
+          "over_105_frac_pct": 21.45,
+          "min_m_s": -22.64,
+          "max_m_s": 29.99,
+          "raw_mean_m_s": 5.519,
+          "median_m_s": 6.583,
+          "iqr_m_s": 6.759,
+          "trimmed_10_90_mean_m_s": 5.654,
+          "inband_mean_m_s": 5.831,
+          "ti_mean_pct": 4.99,
+          "ti_outer_r50_pct": 3.42
+        },
+        "rotor3": {
+          "n_pts": 648,
+          "oob_frac_pct": 41.82,
+          "neg_frac_pct": 26.85,
+          "over_105_frac_pct": 14.97,
+          "min_m_s": -30.56,
+          "max_m_s": 33.35,
+          "raw_mean_m_s": 3.332,
+          "median_m_s": 4.716,
+          "iqr_m_s": 8.374,
+          "trimmed_10_90_mean_m_s": 3.65,
+          "inband_mean_m_s": 5.164,
+          "ti_mean_pct": 5.76,
+          "ti_outer_r50_pct": 3.63
+        }
+      },
+      "wake_profiles": {
+        "n_pts": 2304,
+        "n_unique_U": 457,
+        "oob_pct": 5.43,
+        "min_m_s": -18.47,
+        "max_m_s": 29.19,
+        "adj_dup_rate_pct": 77.6,
+        "edge_abs_dy_gt100_TI_pct": 0.432,
+        "T3_8D_all_128_identical": true,
+        "downstream_rotor_collision_ranges_m_s": {
+          "T1_3D": [
+            -10.64,
+            29.19
+          ],
+          "T1_6D": [
+            -18.47,
+            29.04
+          ],
+          "T2_3D": [
+            -13.46,
+            28.0
+          ]
+        }
+      },
+      "wake_centerline_pts": 528,
+      "shaft_tilt_deg": 5.52
+    },
+    "case_08_keps": {
+      "U_inf": 8.0,
+      "rotors": {
+        "rotor1": {
+          "n_pts": 648,
+          "oob_frac_pct": 44.6,
+          "neg_frac_pct": 21.76,
+          "over_105_frac_pct": 22.84,
+          "min_m_s": -25.09,
+          "max_m_s": 39.49,
+          "raw_mean_m_s": 5.296,
+          "median_m_s": 7.233,
+          "iqr_m_s": 7.423,
+          "trimmed_10_90_mean_m_s": 5.294,
+          "inband_mean_m_s": 5.662,
+          "ti_mean_pct": 3.57,
+          "ti_outer_r50_pct": 1.61
+        },
+        "rotor2": {
+          "n_pts": 648,
+          "oob_frac_pct": 40.43,
+          "neg_frac_pct": 19.14,
+          "over_105_frac_pct": 21.3,
+          "min_m_s": -21.3,
+          "max_m_s": 28.22,
+          "raw_mean_m_s": 5.189,
+          "median_m_s": 6.198,
+          "iqr_m_s": 6.371,
+          "trimmed_10_90_mean_m_s": 5.316,
+          "inband_mean_m_s": 5.534,
+          "ti_mean_pct": 4.99,
+          "ti_outer_r50_pct": 3.42
+        },
+        "rotor3": {
+          "n_pts": 648,
+          "oob_frac_pct": 41.82,
+          "neg_frac_pct": 26.85,
+          "over_105_frac_pct": 14.97,
+          "min_m_s": -28.74,
+          "max_m_s": 31.37,
+          "raw_mean_m_s": 3.133,
+          "median_m_s": 4.424,
+          "iqr_m_s": 7.878,
+          "trimmed_10_90_mean_m_s": 3.432,
+          "inband_mean_m_s": 4.856,
+          "ti_mean_pct": 5.78,
+          "ti_outer_r50_pct": 3.63
+        }
+      },
+      "wake_profiles": {
+        "n_pts": 2304,
+        "n_unique_U": 457,
+        "oob_pct": 5.25,
+        "min_m_s": -17.38,
+        "max_m_s": 27.47,
+        "adj_dup_rate_pct": 77.6,
+        "edge_abs_dy_gt100_TI_pct": 0.444,
+        "T3_8D_all_128_identical": true,
+        "downstream_rotor_collision_ranges_m_s": {
+          "T1_3D": [
+            -10.0,
+            27.47
+          ],
+          "T1_6D": [
+            -17.38,
+            27.32
+          ],
+          "T2_3D": [
+            -12.64,
+            26.34
+          ]
+        }
+      },
+      "wake_centerline_pts": 528,
+      "shaft_tilt_deg": 5.52
+    },
+    "case_09_keps": {
+      "U_inf": 9.0,
+      "rotors": {
+        "rotor1": {
+          "n_pts": 648,
+          "oob_frac_pct": 44.14,
+          "neg_frac_pct": 21.45,
+          "over_105_frac_pct": 22.69,
+          "min_m_s": -28.22,
+          "max_m_s": 44.46,
+          "raw_mean_m_s": 5.907,
+          "median_m_s": 8.115,
+          "iqr_m_s": 8.228,
+          "trimmed_10_90_mean_m_s": 5.932,
+          "inband_mean_m_s": 6.319,
+          "ti_mean_pct": 3.55,
+          "ti_outer_r50_pct": 1.6
+        },
+        "rotor2": {
+          "n_pts": 648,
+          "oob_frac_pct": 40.43,
+          "neg_frac_pct": 19.14,
+          "over_105_frac_pct": 21.3,
+          "min_m_s": -23.98,
+          "max_m_s": 31.76,
+          "raw_mean_m_s": 5.849,
+          "median_m_s": 6.983,
+          "iqr_m_s": 7.157,
+          "trimmed_10_90_mean_m_s": 5.996,
+          "inband_mean_m_s": 6.242,
+          "ti_mean_pct": 4.97,
+          "ti_outer_r50_pct": 3.41
+        },
+        "rotor3": {
+          "n_pts": 648,
+          "oob_frac_pct": 41.82,
+          "neg_frac_pct": 26.85,
+          "over_105_frac_pct": 14.97,
+          "min_m_s": -32.33,
+          "max_m_s": 35.31,
+          "raw_mean_m_s": 3.54,
+          "median_m_s": 5.003,
+          "iqr_m_s": 8.857,
+          "trimmed_10_90_mean_m_s": 3.877,
+          "inband_mean_m_s": 5.482,
+          "ti_mean_pct": 5.73,
+          "ti_outer_r50_pct": 3.61
+        }
+      },
+      "wake_profiles": {
+        "n_pts": 2304,
+        "n_unique_U": 457,
+        "oob_pct": 5.16,
+        "min_m_s": -19.54,
+        "max_m_s": 30.91,
+        "adj_dup_rate_pct": 77.6,
+        "edge_abs_dy_gt100_TI_pct": 0.445,
+        "T3_8D_all_128_identical": true,
+        "downstream_rotor_collision_ranges_m_s": {
+          "T1_3D": [
+            -11.25,
+            30.91
+          ],
+          "T1_6D": [
+            -19.54,
+            30.75
+          ],
+          "T2_3D": [
+            -14.27,
+            29.65
+          ]
+        }
+      },
+      "wake_centerline_pts": 528,
+      "shaft_tilt_deg": 5.52
+    },
+    "case_09_komega": {
+      "U_inf": 9.0,
+      "rotors": {
+        "rotor1": {
+          "n_pts": 648,
+          "oob_frac_pct": 43.98,
+          "neg_frac_pct": 21.6,
+          "over_105_frac_pct": 22.38,
+          "min_m_s": -28.25,
+          "max_m_s": 44.63,
+          "raw_mean_m_s": 5.916,
+          "median_m_s": 8.085,
+          "iqr_m_s": 8.434,
+          "trimmed_10_90_mean_m_s": 5.939,
+          "inband_mean_m_s": 6.371,
+          "ti_mean_pct": 4.64,
+          "ti_outer_r50_pct": 3.67
+        },
+        "rotor2": {
+          "n_pts": 648,
+          "oob_frac_pct": 40.28,
+          "neg_frac_pct": 19.14,
+          "over_105_frac_pct": 21.14,
+          "min_m_s": -23.9,
+          "max_m_s": 31.63,
+          "raw_mean_m_s": 5.835,
+          "median_m_s": 6.912,
+          "iqr_m_s": 7.272,
+          "trimmed_10_90_mean_m_s": 5.97,
+          "inband_mean_m_s": 6.199,
+          "ti_mean_pct": 8.11,
+          "ti_outer_r50_pct": 7.93
+        },
+        "rotor3": {
+          "n_pts": 648,
+          "oob_frac_pct": 41.2,
+          "neg_frac_pct": 26.85,
+          "over_105_frac_pct": 14.35,
+          "min_m_s": -32.37,
+          "max_m_s": 35.38,
+          "raw_mean_m_s": 3.554,
+          "median_m_s": 5.007,
+          "iqr_m_s": 8.711,
+          "trimmed_10_90_mean_m_s": 3.92,
+          "inband_mean_m_s": 5.571,
+          "ti_mean_pct": 9.9,
+          "ti_outer_r50_pct": 8.27
+        }
+      },
+      "wake_profiles": {
+        "n_pts": 2304,
+        "n_unique_U": 457,
+        "oob_pct": 5.43,
+        "min_m_s": -19.58,
+        "max_m_s": 30.82,
+        "adj_dup_rate_pct": 77.6,
+        "edge_abs_dy_gt100_TI_pct": 2.266,
+        "T3_8D_all_128_identical": true,
+        "downstream_rotor_collision_ranges_m_s": {
+          "T1_3D": [
+            -11.26,
+            30.82
+          ],
+          "T1_6D": [
+            -19.58,
+            30.75
+          ],
+          "T2_3D": [
+            -14.23,
+            29.68
+          ]
+        }
+      },
+      "wake_centerline_pts": 528,
+      "shaft_tilt_deg": 5.52
+    },
+    "case_10_keps": {
+      "U_inf": 10.0,
+      "rotors": {
+        "rotor1": {
+          "n_pts": 648,
+          "oob_frac_pct": 43.36,
+          "neg_frac_pct": 20.99,
+          "over_105_frac_pct": 22.38,
+          "min_m_s": -31.45,
+          "max_m_s": 49.33,
+          "raw_mean_m_s": 6.556,
+          "median_m_s": 9.014,
+          "iqr_m_s": 9.234,
+          "trimmed_10_90_mean_m_s": 6.574,
+          "inband_mean_m_s": 6.981,
+          "ti_mean_pct": 3.55,
+          "ti_outer_r50_pct": 1.59
+        },
+        "rotor2": {
+          "n_pts": 648,
+          "oob_frac_pct": 40.12,
+          "neg_frac_pct": 18.67,
+          "over_105_frac_pct": 21.45,
+          "min_m_s": -26.64,
+          "max_m_s": 35.29,
+          "raw_mean_m_s": 6.505,
+          "median_m_s": 7.762,
+          "iqr_m_s": 7.988,
+          "trimmed_10_90_mean_m_s": 6.664,
+          "inband_mean_m_s": 6.869,
+          "ti_mean_pct": 4.95,
+          "ti_outer_r50_pct": 3.38
+        },
+        "rotor3": {
+          "n_pts": 648,
+          "oob_frac_pct": 41.82,
+          "neg_frac_pct": 26.85,
+          "over_105_frac_pct": 14.97,
+          "min_m_s": -35.93,
+          "max_m_s": 39.23,
+          "raw_mean_m_s": 3.946,
+          "median_m_s": 5.58,
+          "iqr_m_s": 9.834,
+          "trimmed_10_90_mean_m_s": 4.321,
+          "inband_mean_m_s": 6.107,
+          "ti_mean_pct": 5.67,
+          "ti_outer_r50_pct": 3.58
+        }
+      },
+      "wake_profiles": {
+        "n_pts": 2304,
+        "n_unique_U": 457,
+        "oob_pct": 5.47,
+        "min_m_s": -21.71,
+        "max_m_s": 34.35,
+        "adj_dup_rate_pct": 77.6,
+        "edge_abs_dy_gt100_TI_pct": 0.443,
+        "T3_8D_all_128_identical": true,
+        "downstream_rotor_collision_ranges_m_s": {
+          "T1_3D": [
+            -12.5,
+            34.35
+          ],
+          "T1_6D": [
+            -21.71,
+            34.19
+          ],
+          "T2_3D": [
+            -15.91,
+            32.96
+          ]
+        }
+      },
+      "wake_centerline_pts": 528,
+      "shaft_tilt_deg": 5.52
+    }
+  }
+}
