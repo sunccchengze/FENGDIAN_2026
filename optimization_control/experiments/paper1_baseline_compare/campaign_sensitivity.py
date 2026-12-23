@@ -189,7 +189,7 @@ def perturb(root: Path):
             else ("nominal" if v == "nominal" else "effective_perturbation")
         )
         variants_out[v] = entry
-    out = dict(note="6 sensitivity variants (5 effective plant-form perturbations + 1 near-null control yaw_1.5) x (10 RL + tuned PI) on 120 preregistered winds",
+    out = dict(note="6 sensitivity variants (1 nominal + 4 effective plant-form perturbations + 1 near-null control yaw_1.5) x (10 RL + tuned PI) on 120 preregistered winds",
                shortcut="perturbations of simplified simulator coupled_integration_mock only; synthetic labels only",
                effective_variants=[v for v in variants if v != "yaw_1.5"],
                noop_variants={"yaw_1.5": "近空扰动对照（MASK=(0,1,1) 下偏航指令固定为 0，仅风向微小跟踪残差导致 <0.002 kW 数值差，实质等价于 nominal）"},

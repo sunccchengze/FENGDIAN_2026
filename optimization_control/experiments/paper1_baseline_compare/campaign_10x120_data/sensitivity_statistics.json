@@ -1,5 +1,5 @@
 {
-  "note": "6 sensitivity variants (5 effective plant-form perturbations + 1 near-null control yaw_1.5) x (10 RL + tuned PI) on 120 preregistered winds",
+  "note": "6 sensitivity variants (1 nominal + 4 effective plant-form perturbations + 1 near-null control yaw_1.5) x (10 RL + tuned PI) on 120 preregistered winds",
   "shortcut": "perturbations of simplified simulator coupled_integration_mock only; synthetic labels only",
   "effective_variants": [
     "nominal",

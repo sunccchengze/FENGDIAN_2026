@@ -9,7 +9,7 @@
 - [x] `tune_baselines()` 18 条验证风真实跑完（89.45 s）：仅对 `kp`/`ki` 执行**预注册网格整定**（选中 PI `kp=1.0, ki=0.32`；P 由边界 `kp=1.5` 扩至 `kp=3.0`）；等价性 `{"p":0.0,"pi":0.0,"rl":0.0}`
 - [x] **被控对象已明确限定为仓库内置简化准静态模拟程序 `coupled_integration_mock`（非 PINN、非 CFD、非风洞，`physical_validation: false`）**；10 独立种子 1001–1010 各 16384 步，`raw_predictions.csv` 共 1560 行 = RL 1200（10 种子×120 风）+ 三基线各 120
 - [x] `statistics.json`：RL 515.1369±238.8427 kW vs 预注册网格整定 PI 686.0944±305.9516；在该简化模拟对象上跟踪 RMSE 差 **−170.9575 kW（−24.9175%，负值=RL 跟踪误差更小）**；主推断以 10 种子配对精确 Wilcoxon **p_seed = 0.009765625** 与双因素聚类 bootstrap CI **[−259.0712, −75.1979] kW** 为准（严禁把 120 风当作独立样本引用 `p_wind`）；**9/10 种子 RL 更好，仅 seed 1003 PI 更好（+102.44 kW）**
-- [x] 扩展 480 风 −25.7794%（p_seed 0.005859375）；敏感性 `sensitivity_statistics.json` 共 6 组（**5 组有效扰动 + 1 组近空扰动对照 `yaw_1.5`**：`MASK=(0,1,1)` 下偏航指令固定为 0，已标 `near_null_control_yaw_cmd_fixed_zero`），`pitch_0.17` p=0.105469 / CI 跨 0 → 非稳健
+- [x] 扩展 480 风 −25.7794%（p_seed 0.005859375）；敏感性 `sensitivity_statistics.json` 共 6 组（**1 组基准 `nominal` + 4 组有效扰动 + 1 组近空扰动对照 `yaw_1.5`**：`MASK=(0,1,1)` 下偏航指令固定为 0，已标 `near_null_control_yaw_cmd_fixed_zero`），`pitch_0.17` p=0.105469 / CI 跨 0 → 非稳健
 - [x] **已移除 S4 硬编码开关**：`statistics.json` 仅保留科学判据 S1–S3（均 `false`，`any_trigger: false`）；同时因 `coupled_integration_mock` 无物理验证、敏感性不稳健，不得宣称“RL 优于传统控制器”，项目主创新维持 `EVID-2026-008`
 - [x] `banks/` 996 个绝对路径 symlink 已从 Git 移除，改为相对路径（`../../cases/...`）并列入 `.gitignore`；`campaign_figures.py` 重绘 `fig1_fair_10x120.{pdf,png}`、`fig2_sensitivity_and_extension.{pdf,png}`（已标 `coupled_integration_mock`、`yaw_1.5` 灰标近空对照、修复面板 `(a)` 文字重叠）
 - [ ] **人工算法与统计口径复核（洪祖名/厉今飞）及领域签字栏**（当前为空；合并代码不等于领域签字）

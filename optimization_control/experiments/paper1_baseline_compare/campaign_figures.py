@@ -142,7 +142,7 @@ def main(root: Path):
     axes[1].invert_yaxis()
     axes[1].set_xlim(min(vlo) - 12, max(max(vhi), 0) + 22)
     axes[1].set_xlabel("RL advantage over tuned PI [%] (95% CI)")
-    axes[1].set_title("(b) Sensitivity (5 effective + 1 near-null) | green p<0.05", fontsize=10, loc="left", pad=10)
+    axes[1].set_title("(b) Sensitivity (nominal + 4 perturbations + 1 near-null) | green p<0.05", fontsize=10, loc="left", pad=10)
     axes[1].spines["top"].set_visible(False)
     axes[1].spines["right"].set_visible(False)
     axes[1].grid(axis="x", alpha=0.22, linewidth=0.7)

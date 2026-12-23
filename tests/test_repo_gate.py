@@ -5,6 +5,7 @@ import importlib.util
 import json
 import re
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -147,6 +148,19 @@ class Wiring(unittest.TestCase):
         self.assertEqual(ruleset["enforcement"], "active")
         self.assertEqual(ruleset["bypass_actors"], [])
         self.assertIn("pull_request", rules)
+
+    def test_evid008_recompute_passes_in_ci(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_json = Path(tmp) / "evid008_ci.json"
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "recompute_evid008.py"), "--out", str(out_json)],
+                cwd=ROOT, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            report = json.loads(out_json.read_text(encoding="utf-8"))
+            self.assertTrue(report["all_pass"])
+            self.assertEqual(report["verdict"], "PASS")
+            self.assertEqual(len(report["checks"]), 28)
 
     def test_repo_root_matches_the_allow_list(self):
         errors = []
