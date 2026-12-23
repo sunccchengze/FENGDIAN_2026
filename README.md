@@ -18,8 +18,8 @@
 | 事项 | 状态 | 落点 |
 |---|---|---|
 | **R1 六条口径撤回（R-1..R-6）** | ✅ 内部底稿固化、**不送签**；对外一律改用「发现了新的X/更好在Y」演进表述，绝不说原申报书错 | [`docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md`](docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md) + [`docs/defense/2026-12-19_答辩口径_较申报书演进框架.md`](docs/defense/2026-12-19_答辩口径_较申报书演进框架.md) |
-| **ADR-2026-007 冻结令** | ✅ MADDPG/闭环 RL 调参与 `twin/`、`viz/` 新功能**即日冻结**（89 个实验目录已清点归档，解冻条件在案） | [`docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md`](docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md) |
-| **py_wake `ti_consumed: false`** | ⚠️ 限制：site TI 三档场功率**完全不变**（TI 不进模型）——跨 TI 对照必须走 wake 模型参数/显式 TI 通道，禁止拿 site TI 当结论 | [`materials/袁夫达/20261219_G1同开关对照/T-YFD-01_GCH同开关对照与pywake_TI核查报告.md`](materials/袁夫达/20261219_G1同开关对照/T-YFD-01_GCH同开关对照与pywake_TI核查报告.md) |
+| **ADR-2026-007 冻结令（已废止）** | 2026-12-23 **已废止全部冻结条款**（`FREEZES = ()`），改为硬质量门禁（禁绝对路径/断链 symlink、禁隐藏/双向控制字符）+ 固定人工复核签字窗口；既有统计口径更正与禁止过度宣称红线保留 | [`docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md`](docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md) |
+| **py_wake `ti_consumed: false`** | ⚠ 限制：site TI 三档场功率**完全不变**（TI 不进模型）——跨 TI 对照必须走 wake 模型参数/显式 TI 通道，禁止拿 site TI 当结论 | [`materials/袁夫达/20261219_G1同开关对照/T-YFD-01_GCH同开关对照与pywake_TI核查报告.md`](materials/袁夫达/20261219_G1同开关对照/T-YFD-01_GCH同开关对照与pywake_TI核查报告.md) |
 | **G1 风洞盲测** | ✅ 数据门 I1 已 **PASS**（单位与标定已用论文 Table 1 逐项核对）。三对已开盲：37/42 **HOLD**、29/34 **NO-GO**、52/57 **HOLD**；裁决针对幅值，不翻案。锁定的回退规则 3/3 选对，但只有 2 个独立工况。原始 `.nc` **永不入 Git，不用 LFS**；封存件注明 FLORIS 4.7 不含名为 GCH 的模型，不得称为 GCH 结果。 | [`EVID-2026-008`](docs/evidence/EVID-2026-008_G1盲测_回退规则决策记分卡.md) + [`三对合拢审计`](docs/audits/2026_12_20_g1_r2_3pair_summary.md) + [`g1_data_gate.json`](materials/袁夫达/20261219_G1模型/g1_data_gate.json) |
 
 **当前主线：五人清零验收清单**（[`docs/audits/2026-12-17_全量清零验收清单.md`](docs/audits/2026-12-17_全量清零验收清单.md)，Default-FAIL、逐项证据）；答辩材料按 [`ADR-2026-006`](docs/decisions/ADR-2026-006-统一基准间距3D与主线口径.md) 转为存档参考。统一基准间距：**3D = 378 m**（全项目所有 Fluent/FLORIS/PINN/图件一律同口径）。
@@ -38,7 +38,7 @@
 
 **三条导航铁律**：时间 → `TIMELINE`；待办 → `WORKLIST`；技术现状与红线 → `HANDOFF_NEXT`。其余文档都是这三者的分区明细，**不要把它们当入口**。
 
-> ⚠️ **本仓文档多且互相重叠，且有不少是历史版本。** 读任何一份之前，先看 [`docs/ARCHIVE.md`](docs/ARCHIVE.md) 确认它是不是已被取代。
+> ⚠ **本仓文档多且互相重叠，且有不少是历史版本。** 读任何一份之前，先看 [`docs/ARCHIVE.md`](docs/ARCHIVE.md) 确认它是不是已被取代。
 
 ---
 
@@ -75,7 +75,7 @@
 | [`viz/`](viz/README.md) | 科研可视化平台（15 页科研台） | **封板**，只修 bug |
 | [`twin/`](twin/README.md) | AEOLUS TWIN 数字孪生（3D 大屏，支持 1×3 / 3×3 切换） | 暂停 |
 | [`tools/`](tools/README.md) | 维护脚本：出图、镜像同步、打包 | 持续维护 |
-| [`ci/`](ci/README.md) | 仓库门禁：根目录白名单、冻结清单、坏文件、死链、镜像、校验清单、大文件 | 每个 PR 必过 |
+| [`ci/`](ci/README.md) | 仓库门禁：根目录白名单、symlink 检查、文本控制字符卫生、坏文件、死链、镜像、校验清单、大文件 | 每个 PR 必过 |
 | `skills/` | 外部技能参考资料 + **12 个项目专用技能**（见下方"动手前先调技能库"） | **不是事实来源** |
 | [`tests/`](tests/) | 门禁、G1 数据门、GCI 工具、证据卡数字的回归测试；只用标准库 | 随门禁一起跑 |
 
@@ -109,15 +109,15 @@
 | 能力 | 现状 | 能说吗 |
 |---|---|---|
 | Fluent 三机串列仿真流程 | 跑通，1,055,511 单元，两套湍流模型交叉核对 | ✅ 能说 |
-| CFD **单机**功率 | 机械功率比 FLORIS 的 NREL-5MW 参考低 9.8%（k-ω）/ 12.2%（k-ε）。旧口径 −4.4% / −7.0% 是拿机械功率比电功率，**停用** | ⚠️ 只能说“同量级”，必须带口径 |
-| CFD **单机**推力 | 比 NREL 参考低 20.0% / 22.0%（388.0 / 378.7 kN 对 485.2 kN）；交付 `power_W = T·u_disk` 代理残差 0.0 W，−9.8% 是 −20.0% 推力与 +12.8% 盘面速度抵消；阻塞比 10.82% 与 FLORIS 反解 U_eff 8.03 m/s 仅作诊断线索（[`EVID-2026-011`](docs/evidence/EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md)） | ❌ **不能说**“可信”或已过 V&V |
+| CFD **单机**功率 | 机械功率比 FLORIS 的 NREL-5MW 参考低 9.80%（k-ω）/ 12.21%（k-ε）。旧口径 −4.4% / −7.0% 是拿机械功率比电功率，**停用** | ⚠ 只能说“同量级”，必须带口径 |
+| CFD **单机**推力 | SST k-ω 推力 387.96 kN（−20.04%）、Realizable k-ε 378.66 kN（−21.96%），分母为 NREL 参考表 `485.21 kN`（另 FLORIS 4.6.6 单机为 `486.157 kN`）；交付 `power_W = T·u_disk` 定义式恒等核验残差 0.0 W（非独立物理验证），−9.80% 是 −20.04% 推力与 SST k-ω **+12.81%** 盘面速度抵消、−12.21% 是 −21.96% 推力与 Realizable k-ε **+12.49%** 盘面速度抵消；阻塞比 10.82% 与 FLORIS 反解 U_eff 8.03/7.94 m/s 仅作诊断线索（[`EVID-2026-011`](docs/evidence/EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md)） | ❌ **不能说**“可信”或已过 V&V |
 | CFD **串列**干扰量 | 盘面平均/剖面的**取样口径不可靠**，两种汇总互相矛盾（[`EVID-2026-003`](docs/evidence/EVID-2026-003_三机串列CFD数据可用性核查.md) §4.1.1）；2026-11-15 过期包同病（[`EVID-2026-006`](docs/evidence/EVID-2026-006_盘面取样双法复核.md)：648 点双积分离散 <2%，但采样层 40–45% 出界、探针 77.6% 完全相同） | ❌ **不能说** |
 | PINN 12 输入接口改造 | 完成，六项结构自检通过 | ✅ 能说 |
-| PINN 训练 | **已训 120 epoch**，测试集 MAE 4%–5% | ⚠️ 只能带"合成标签"说 |
+| PINN 训练 | **已训 120 epoch**，测试集 MAE 4%–5% | ⚠ 只能带"合成标签"说 |
 | PINN 物理精度 | `physical_validation: false` | ❌ **不能说** |
 | 优化控制链路 | 跑通，相对初始策略 +58.5% | ✅ 能说 |
-| 控制与传统 PI 的公平对照 | 10 独立种子 × 120 风（对手为 `tune_baselines()` 严格整定的 PI/P，指标为功率跟踪 **RMSE，越低越好**）：RL 515.14 vs 整定 PI 686.09 kW，RL **误差低 170.96 kW（−24.92%）**，p_seed 0.009766、95% CI [−259.07, −75.20] kW、**9/10 种子 RL 更好**（仅 seed 1003 整定 PI 更好 +102.44 kW）；**S1–S3 均未触发**，即代理对象上 RL 数据上显著更优。不作主创新的原因是 **S4 行政条件**（无书面解冻）+ 合成标签无物理验证 + 敏感性不稳健（`pitch_decay=0.17` CI 跨 0、p=0.105） | ⚠️ 只能说「合成对象上 RL 跟踪误差显著低于整定 PI」，**不得**说真实物理收益或「稳健优于 PI」，也不得说 RL 不如 PI；依 ADR-2026-007 保留为次要贡献（[`EVID-2026-010`](docs/evidence/EVID-2026-010_10种子120风公平对照与放弃RL判据裁决.md)） |
-| 回退规则选对偏航动作 | 风洞 3 对 3/3，平均实得 +1.55 pp，一律对风为 0；独立一键复算 28/28 PASS（[`EVID-2026-008_独立复算.json`](docs/evidence/EVID-2026-008_独立复算.json)）；Table 1 引用与 DOI 已复核（[`EVID-2026-012`](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)） | ⚠️ 必须同句带“3 对、2 个独立工况、1.1 m 风洞模型机组”；`D_Q=0.005` 仍待 Table 1 XLSX 原件核对 |
+| 控制与传统 PI 的公平对照 | **仅在仓库内置简化准静态模拟程序 `coupled_integration_mock` 上**跑通 10 独立种子 × 120 风（非 PINN、非 CFD、非风洞；对手为 `tune_baselines()` **预注册网格整定**的 PI `kp=1.0, ki=0.32` / P `kp=3.0`；指标为功率跟踪 **RMSE，越低越好**）：RL 515.14 vs 整定 PI 686.09 kW，在该简化模拟对象上跟踪误差低 170.96 kW（**−24.92%**），按 10 种子配对 `p_seed = 0.009766`、双因素重抽样 95% CI [−259.07, −75.20] kW、**9/10 种子 RL 更好**（仅 seed 1003 PI 更好 +102.44 kW；严禁把 120 条风当独立样本引用按风 p 值）。S1–S3 未触发、已移除 S4 硬编码开关；敏感性 5 组有效扰动 + 1 组近空扰动对照 `yaw_1.5`，其中 `pitch_decay=0.17` CI 跨 0（p=0.1055）；人工审稿人/签字栏仍为空（[`EVID-2026-010`](docs/evidence/EVID-2026-010_10种子120风公平对照与放弃RL判据裁决.md)） | ⚠ 只能表述为「在这个简化模拟对象（`coupled_integration_mock`）上，跟踪误差低了 24.92%」，**不得**宣称“RL 优于传统控制器”或推广到真实风场 |
+| 回退规则选对偏航动作 | 风洞 3 对 3/3，平均实得 +1.55 pp，一律对风为 0；自动复算 28/28 PASS（[`EVID-2026-008_独立复算.json`](docs/evidence/EVID-2026-008_独立复算.json)）；Table 1 引用与 DOI 已复核（[`EVID-2026-012`](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)） | ⚠ 必须同句带“3 对、2 个独立工况、1.1 m 风洞模型机组”；`D_Q=0.005` 仍待 Table 1 XLSX 原件核对 |
 | 数字孪生界面演示 | 七步流程可跑，可切换 1×3 / 3×3 | ✅ 能说 |
 | 实时控制 / 毫秒级 | 只是界面内单次求解亚秒级 | ❌ **不能说** |
 
@@ -125,7 +125,7 @@
 
 ## 仓库规矩（不遵守会被门禁拦下）
 
-1. **提交前跑门禁**：`python3 ci/repo_quality.py --base origin/main`，必须 0 error。`main` 只接受 PR；根目录不收新文件，冻结目录不收新功能，默认的 “Add files via upload” 提交信息会被拒。
+1. **提交前跑门禁**：`python3 ci/repo_quality.py --base origin/main`，必须 0 error。`main` 只接受 PR；根目录不收新文件，禁止绝对路径/越界/断链 symlink 与隐藏/双向控制字符，默认的 “Add files via upload” 提交信息会被拒；原 `ADR-2026-007` 冻结令已于 2026-12-23 废止，改为人工复核签字窗口把关。
 2. **Office / PDF 一律带 `.md` 镜像**：放好文件后跑 `python3 tools/markitdown_sync.py`。
 3. **交付包只留解压件**：zip 逐文件核对 sha256 后删除，zip 本体的 sha 记进对应 README。
 4. **超过 50 MiB 的文件不进 git**：走 GitHub Release，按 [`ADR-2026-003`](docs/decisions/) 的大文件口径，并在清单里登记。
@@ -176,4 +176,4 @@ Node v22.22.3；`twin` 自检 **277/0**（3×3）、**274/0**（`TWIN_LAYOUT=1x3
 
 答辩（2026-10-24，14 页 / 7 分钟）已完成，大纲与素材转为存档参考；物理瓶颈不变——**CFD 网格与取样口径**，它仍是整条链上唯一的物理卡点。
 
-**2026-12-22 四战线升级完成**：① 公平对照与 sensitivity 已实跑并裁决 S1–S3 false / S4 true（EVID-2026-010）；② CFD 偏差同口径拆解 + 7 次 ASME V&V 零修改批处理/断点续跑/验收门（EVID-2026-011，`tools/asme_vv_batch.{py,bat,sh}`）；③ EVID-2026-008 一键独立复算 + Table 1/DOI 复核（EVID-2026-012）+ 全仓 73 行遗留标记机读清单；④ 两阶段敌意审查与 Default-FAIL 台账。一键核验：`python3 tools/recompute_evid008.py && python3 tools/audit_pending_markers.py && python3 ci/repo_quality.py --base origin/main && python3 -m unittest discover -s tests`。
+**2026-12-22 / 12-23 四战线升级与治理更新**：① `coupled_integration_mock` 简化模拟对象 10×120 公平对照与敏感性（5 有效扰动 + `yaw_1.5` 近空对照）已完成并移除 S4 硬编码开关（EVID-2026-010，待人工复核签字）；② CFD 偏差同口径拆解（k-ω +12.81% / k-ε +12.49% 区分，`485.21` vs `486.157 kN` 分列）+ 7 次 ASME V&V 批处理脚本（EVID-2026-011，`tools/asme_vv_batch.{py,bat,sh}`）；③ EVID-2026-008 自动复算 + Table 1/DOI 复核（EVID-2026-012）+ 全仓遗留标记机读清单；④ 废止 `ADR-2026-007` 冻结令并上线 symlink 与控制字符硬门禁、两阶段自动自查与 Default-FAIL 台账。一键核验：`python3 tools/recompute_evid008.py && python3 tools/audit_pending_markers.py && python3 ci/repo_quality.py --base origin/main && python3 -m unittest discover -s tests`。

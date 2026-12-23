@@ -77,14 +77,12 @@ def make_extended(root: Path):
         write_json(root / "extended_manifest.json", dict(version="campaign_10x120_ext_v1", cases=rows,
                                                         note="360 independent supplementary winds, disjoint from preregistered 120"))
     view = dict(version="farm_benchmark_v1", seed=42,
-                cases=[dict(c, split="test", path=Path(c["path"]).name) for c in rows])
+                cases=[dict(c, split="test", path=f"../../cases/{c['path']}") for c in rows])
     out = root / "banks" / "test_ext"
     out.mkdir(parents=True, exist_ok=True)
-    for c in rows:
-        for target in (root / "cases" / c["path"], (root / "cases" / c["path"]).with_suffix(".json")):
-            link = out / target.name
-            if not link.exists():
-                link.symlink_to(target.resolve())
+    for stale in out.iterdir():
+        if stale.name != "manifest.json" and (stale.is_symlink() or stale.is_file()):
+            stale.unlink()
     write_json(out / "manifest.json", view)
     return load_cases(out, "test", allow_test=True)
 
@@ -182,10 +180,20 @@ def perturb(root: Path):
         parts = list(pool.map(eval_chunk, tasks))
     rows = [r for part in parts for r in part]
     write_csv(root / "sensitivity_predictions.csv", rows)
-    out = dict(note="6 plant-form sensitivity variants x (10 frozen RL + tuned PI) on 120 preregistered winds",
-               shortcut="perturbations of coupled_integration_mock only; synthetic labels only",
-               variants={v: stats_from_rows([r for r in rows if r["variant"] == v], v)
-                         for v in variants},
+    variants_out = {}
+    for v in variants:
+        entry = stats_from_rows([r for r in rows if r["variant"] == v], v)
+        entry["is_effective_perturbation"] = (v != "yaw_1.5")
+        entry["perturbation_role"] = (
+            "near_null_control_yaw_cmd_fixed_zero" if v == "yaw_1.5"
+            else ("nominal" if v == "nominal" else "effective_perturbation")
+        )
+        variants_out[v] = entry
+    out = dict(note="6 sensitivity variants (5 effective plant-form perturbations + 1 near-null control yaw_1.5) x (10 RL + tuned PI) on 120 preregistered winds",
+               shortcut="perturbations of simplified simulator coupled_integration_mock only; synthetic labels only",
+               effective_variants=[v for v in variants if v != "yaw_1.5"],
+               noop_variants={"yaw_1.5": "近空扰动对照（MASK=(0,1,1) 下偏航指令固定为 0，仅风向微小跟踪残差导致 <0.002 kW 数值差，实质等价于 nominal）"},
+               variants=variants_out,
                elapsed_s=time.perf_counter() - t0)
     write_json(root / "sensitivity_statistics.json", out)
     print(json.dumps({k: dict(pct=round(v["pct_vs_tuned_pi"], 2), p=round(v["p_main"], 6),

@@ -21,17 +21,19 @@ Checks (all stdlib, no network):
    fragments (``build.py --check``);
 8. case-insensitive path collisions (paths differing only in case clobber each
    other on Windows/macOS checkouts — found once in the 2026-10-22 audit);
-9. U+FFFD replacement characters in first-party tracked ``.md``/``.py`` files;
+9. U+FFFD replacement characters and hidden/bidirectional Unicode control
+   characters in first-party tracked text files;
 10. twin/viz FLORIS 3D payloads stay equal (``twin/src/data/floris3dData.mjs``
     vs ``viz/site/assets/data_3d_real.js``, modulo header comment and the
     ``export default`` / ``window.WIND_3D_REAL`` wrappers);
 11. every tracked ``.py`` compiles and every tracked ``.json`` parses
     (tsconfig files are JSONC and excluded by name);
 12. the repository root only holds the entries in ``ROOT_ALLOWED``;
-13. Office/PDF files start with their real file signature (a truncated upload fails).
+13. Office/PDF files start with their real file signature (a truncated upload fails);
+14. no tracked symlinks pointing to absolute paths, escaping the repo, or broken.
 
 With ``--base REF`` (pull requests) it also checks the range ``REF..HEAD``:
-14. no default web-upload commit messages; no changes that the ``FREEZES`` table forbids.
+15. no default web-upload commit messages (``FREEZES`` abolished; replaced by hard quality gates).
 """
 
 from __future__ import annotations
@@ -39,6 +41,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -64,18 +67,20 @@ ROOT_ALLOWED = {
     "CONTRIBUTING.md", "HANDOFF_NEXT.md", "LICENSE", "README.md", "requirements.txt",
 }
 
-# 冻结由门禁执行，不认目录里自拟的豁免（ADR-2026-007 §4）。解冻 = 改这张表并附书面确认。
-# (解除日, 冻结目录, 例外, 拦哪些改动 A=新增 M=修改, 依据)
-FREEZES = (
-    (dt.date(2027, 1, 5), ("skills/", "twin/", "viz/", "docs/"), ("docs/evidence/",), "A",
-     "14 天冻结：不收新文件，证据卡除外"),
-    (dt.date(2027, 6, 19), ("twin/src/", "viz/site/", "optimization_control/maddpg_wind_farm/"), (), "AM",
-     "ADR-2026-007：展示线与 RL 代码冻结"),
-    (dt.date(2027, 6, 19), ("optimization_control/experiments/202",), (), "A",
-     "ADR-2026-007：不新增 RL 训练批次"),
-)
+# 2026-12-23 团队决议：废止目录冻结令（原 ADR-2026-007 冻结表已清空），
+# 改为以硬质量门禁（禁止绝对路径/断链 symlink、禁止隐藏/双向控制字符、单源自动核验等）把关。
+FREEZES = ()
 WEB_UPLOAD_MESSAGE = "Add files via upload"  # GitHub 网页上传的默认提交信息
 OFFICE_SIGNATURES = {".docx": b"PK\x03\x04", ".pptx": b"PK\x03\x04", ".xlsx": b"PK\x03\x04", ".pdf": b"%PDF"}
+WINDOWS_DRIVE_RE = re.compile(r"^[A-Za-z]:")
+HIDDEN_TEXT_SUFFIXES = {".md", ".py", ".json", ".tex", ".yml", ".yaml", ".sh", ".bat", ".ts", ".js", ".mjs"}
+HIDDEN_TEXT_EXCLUDE_PREFIXES = ("skills/", "viz/site/assets/vendor/")
+HIDDEN_CONTROL_CODEPOINTS = (
+    set(range(0x200B, 0x2010))
+    | set(range(0x202A, 0x202F))
+    | set(range(0x2066, 0x206A))
+    | {0x00AD, 0x061C, 0x2028, 0x2029}
+)
 
 REQUIRED_PATHS = [
     "README.md",
@@ -184,6 +189,44 @@ def check_office_integrity(files: list[Path], errors: list[str]) -> None:
         with path.open("rb") as handle:
             if handle.read(len(signature)) != signature:
                 errors.append(f"office/pdf file is damaged or not what it claims ({path.stat().st_size} bytes): {rel(path)}")
+
+
+def check_symlinks(errors: list[str]) -> None:
+    """禁止提交绝对路径快捷方式（在其它机器为空，在 Windows 上退化成纯文本路径文件），同时拦截断链或越界 symlink。"""
+    try:
+        result = subprocess.run(
+            ["git", "ls-files", "-s", "-z"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return
+    root_resolved = ROOT.resolve()
+    for entry in result.stdout.decode("utf-8", "replace").split("\0"):
+        if not entry or "\t" not in entry:
+            continue
+        meta, relative = entry.split("\t", 1)
+        mode = meta.split(" ", 1)[0]
+        if mode != "120000":
+            continue
+        path = ROOT / relative
+        try:
+            target = os.readlink(path) if path.is_symlink() else path.read_text(encoding="utf-8", errors="replace").strip()
+        except OSError as exc:
+            errors.append(f"unreadable tracked symlink: {relative} ({exc})")
+            continue
+        if target.startswith(("/", "\\")) or WINDOWS_DRIVE_RE.match(target):
+            errors.append(f"absolute-path symlink is forbidden (breaks cross-machine/Windows checkouts): {relative} -> {target}")
+            continue
+        resolved = (path.parent / target).resolve()
+        try:
+            resolved.relative_to(root_resolved)
+        except ValueError:
+            errors.append(f"symlink escapes repository: {relative} -> {target}")
+            continue
+        if not resolved.exists():
+            errors.append(f"broken symlink: {relative} -> {target}")
 
 
 def check_pr_range(base: str, errors: list[str], today: dt.date | None = None) -> None:
@@ -404,20 +447,29 @@ def check_case_collisions(files: list[Path], errors: list[str]) -> None:
         seen.setdefault(key, name)
 
 
-def check_text_hygiene(files: list[Path], warnings: list[str]) -> None:
+def check_text_hygiene(files: list[Path], errors: list[str], warnings: list[str]) -> None:
     for path in files:
-        if path.suffix.lower() not in {".md", ".py"}:
+        suffix = path.suffix.lower()
+        relative = rel(path)
+        if suffix not in HIDDEN_TEXT_SUFFIXES:
             continue
         if path.name in {"markitdown_sync.py", "repo_quality.py"}:
-            continue  # these two legitimately contain the U+FFFD literal/escape
-        if rel(path).startswith("skills/") or is_mirror(path):
-            continue  # third-party packs and generated mirrors: extraction artefacts, not authoring damage
+            continue  # these two legitimately contain U+FFFD / codepoint literals
+        if relative.startswith(HIDDEN_TEXT_EXCLUDE_PREFIXES) or is_mirror(path):
+            continue  # third-party packs/vendors and generated mirrors: extraction artefacts, not authoring damage
         try:
             text = path.read_text(encoding="utf-8", errors="ignore")
         except OSError:
             continue
-        if "�" in text:
-            warnings.append(f"{rel(path)}: contains U+FFFD replacement character(s)")
+        if suffix in {".md", ".py"} and "\ufffd" in text:
+            warnings.append(f"{relative}: contains U+FFFD replacement character(s)")
+        for lineno, line in enumerate(text.splitlines(), 1):
+            for col, ch in enumerate(line, 1):
+                cp = ord(ch)
+                is_mid_bom = cp == 0xFEFF and not (lineno == 1 and col == 1)
+                if cp in HIDDEN_CONTROL_CODEPOINTS or is_mid_bom:
+                    errors.append(f"{relative}:{lineno}:{col}: forbidden hidden/bidirectional Unicode U+{cp:04X}")
+                    break
 
 
 def check_floris3d_sync(errors: list[str]) -> None:
@@ -484,6 +536,7 @@ def main(argv: list[str] | None = None) -> int:
     check_visible(files, errors)
     check_root_layout(files, errors)
     check_office_integrity(files, errors)
+    check_symlinks(errors)
     if args.base:
         check_pr_range(args.base, errors)
     check_required(errors)
@@ -495,7 +548,7 @@ def main(argv: list[str] | None = None) -> int:
     check_large_assets(files, errors, warnings)
     check_whitepaper_build(errors)
     check_case_collisions(files, errors)
-    check_text_hygiene(files, warnings)
+    check_text_hygiene(files, errors, warnings)
     check_floris3d_sync(errors)
     check_parseable(files, errors)
 

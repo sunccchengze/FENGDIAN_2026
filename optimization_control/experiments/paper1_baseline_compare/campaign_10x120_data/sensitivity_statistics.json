@@ -1,6 +1,16 @@
 {
-  "note": "6 plant-form sensitivity variants x (10 frozen RL + tuned PI) on 120 preregistered winds",
-  "shortcut": "perturbations of coupled_integration_mock only; synthetic labels only",
+  "note": "6 sensitivity variants (5 effective plant-form perturbations + 1 near-null control yaw_1.5) x (10 RL + tuned PI) on 120 preregistered winds",
+  "shortcut": "perturbations of simplified simulator coupled_integration_mock only; synthetic labels only",
+  "effective_variants": [
+    "nominal",
+    "wake_0.06",
+    "wake_0.18",
+    "pitch_0.17",
+    "pitch_0.26"
+  ],
+  "noop_variants": {
+    "yaw_1.5": "近空扰动对照（MASK=(0,1,1) 下偏航指令固定为 0，仅风向微小跟踪残差导致 <0.002 kW 数值差，实质等价于 nominal）"
+  },
   "variants": {
     "nominal": {
       "label": "nominal",
@@ -35,7 +45,9 @@
         -273.3234916856679,
         -95.11187726104588,
         -257.2497160167461
-      ]
+      ],
+      "is_effective_perturbation": true,
+      "perturbation_role": "nominal"
     },
     "wake_0.06": {
       "label": "wake_0.06",
@@ -70,7 +82,9 @@
         -345.3200097116235,
         -164.8204889372455,
         -337.94084513737175
-      ]
+      ],
+      "is_effective_perturbation": true,
+      "perturbation_role": "effective_perturbation"
     },
     "wake_0.18": {
       "label": "wake_0.18",
@@ -105,7 +119,9 @@
         -206.91433922573523,
         -32.560953900978525,
         -186.87653724137587
-      ]
+      ],
+      "is_effective_perturbation": true,
+      "perturbation_role": "effective_perturbation"
     },
     "pitch_0.17": {
       "label": "pitch_0.17",
@@ -140,7 +156,9 @@
         -215.9814679230868,
         -51.74350465883112,
         -182.8516808213541
-      ]
+      ],
+      "is_effective_perturbation": true,
+      "perturbation_role": "effective_perturbation"
     },
     "pitch_0.26": {
       "label": "pitch_0.26",
@@ -175,7 +193,9 @@
         -339.69815068936634,
         -114.80642937548424,
         -336.0447256780551
-      ]
+      ],
+      "is_effective_perturbation": true,
+      "perturbation_role": "effective_perturbation"
     },
     "yaw_1.5": {
       "label": "yaw_1.5",
@@ -210,7 +230,9 @@
         -273.3245117165613,
         -95.112260218074,
         -257.2511739250545
-      ]
+      ],
+      "is_effective_perturbation": false,
+      "perturbation_role": "near_null_control_yaw_cmd_fixed_zero"
     }
   },
   "elapsed_s": 475.23588970699984

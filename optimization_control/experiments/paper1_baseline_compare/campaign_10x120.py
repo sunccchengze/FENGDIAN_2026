@@ -194,25 +194,20 @@ def verify_manifest(root: Path) -> None:
 
 
 def bank_dir(root: Path, split: str) -> Path:
-    """Build a `benchmark.load_cases`-compatible view without duplicating CSVs."""
+    """Build a `benchmark.load_cases`-compatible view using relative paths (no symlinks)."""
     out = root / "banks" / split
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     subset = [c for c in manifest["cases"] if c["split"] == split]
     if not subset:
         raise ValueError("empty bank " + split)
     out.mkdir(parents=True, exist_ok=True)
-    for case in subset:
-        src = root / "cases" / case["path"]
-        for target in (src, src.with_suffix(".json")):
-            link = out / target.name
-            if link.is_symlink() and not link.exists():
-                link.unlink()
-            if not link.exists():
-                link.symlink_to(target.resolve())
+    for stale in out.iterdir():
+        if stale.name != "manifest.json" and (stale.is_symlink() or stale.is_file()):
+            stale.unlink()
     view = dict(version="farm_benchmark_v1", seed=42,
-                cases=[dict(c, path=Path(c["path"]).name) for c in subset])
+                cases=[dict(c, path=f"../../cases/{c['path']}") for c in subset])
     write_json(out / "manifest.json", view)
-    # load_cases validates checksums of the symlinked CSV/JSON; no copy needed.
+    # load_cases validates checksums via relative path to cases/; no symlinks or copies needed.
     return out
 
 
@@ -532,7 +527,7 @@ def report(root: Path) -> dict:
         adj = min(1.0, max(running, (mtests - rank) * p))
         running = adj
         fam_res[k]["p_main_holm"] = float(adj)
-    # S1-S4 automatic verdict (EVID-2026-009 §6)
+    # S1-S3 scientific criteria (EVID-2026-009 §6); S4 administrative freeze condition removed.
     tuning = json.loads((root / "tuning.json").read_text(encoding="utf-8"))
     controller_summary = {}
     for name in ("rl", "tuned_pi", "tuned_p", "default_pi"):
@@ -546,21 +541,29 @@ def report(root: Path) -> dict:
     s1 = controller_summary["tuned_pi"]["mean_kw"] <= controller_summary["rl"]["mean_kw"]
     s2 = (ci[1] >= 0) or (abs(pct) < 5.0)
     s3 = sum(x < 0 for x in seed_means) < 9
-    s4 = True  # ADR-2026-007 unfreeze deadline 2027-01-31 has not been granted in writing.
-    verdict = dict(S1_tuned_pi_le_rl=bool(s1), S2_ci_upper_ge_zero_or_advantage_lt_5pct=bool(s2),
-                   S3_fewer_than_9_of_10_seeds_better=bool(s3), S4_no_written_unfreeze_by_2027_01_31=bool(s4),
-                   any_trigger=bool(s1 or s2 or s3 or s4),
-                   decision="放弃 RL 作为主创新，保留为次要贡献（默认状态已切换）" if (s1 or s2 or s3 or s4)
-                            else "RL 可作为次要贡献回归",
-                   note="全部为【代理·合成标签·mock 对象】，非物理验证；S4 为 ADR-2026-007 冻结令事实项")
+    any_trigger = bool(s1 or s2 or s3)
+    verdict = dict(
+        S1_tuned_pi_le_rl=bool(s1),
+        S2_ci_upper_ge_zero_or_advantage_lt_5pct=bool(s2),
+        S3_fewer_than_9_of_10_seeds_better=bool(s3),
+        any_trigger=any_trigger,
+        decision=(
+            "S1–S3 至少一项触发：保留为次要贡献，不作主创新"
+            if any_trigger
+            else "S1–S3 在 coupled_integration_mock 简化模拟对象上均未触发；但因 physical_validation=false 且对象形式敏感性不稳健（pitch_decay=0.17 跨 0），仍不作为主创新，保留为次要贡献待真实风场或物理验证"
+        ),
+        note="全部为【代理·合成标签·coupled_integration_mock 简化模拟对象】，非神经网络、非 CFD、非风洞、非物理验证；已移除原 S4 行政冻结硬编码开关",
+    )
     out = dict(protocol="EVID-2026-009 Phase B (10 seeds x 120 winds)",
-               shortcut="Release-only 11-05 PINN replaced by frozen in-repo coupled_integration_mock",
+               shortcut="Release-only 11-05 PINN replaced by in-repo simplified simulator coupled_integration_mock",
                plant_source=json.loads((root / "config.json").read_text(encoding="utf-8"))["cfg"]["plant"]["source"],
+               plant_description="repository-internal simplified quasi-static simulator (coupled_integration_mock; not PINN, not CFD, not wind tunnel)",
                physical_validation=False, seeds=list(SEEDS), n_winds=len(cases),
                tuning=tuning, controllers=controller_summary,
                main_test=dict(rl_mean_kw=rl_mean, tuned_pi_mean_kw=pi_mean, diff_kw=diff_kw,
                               pct_vs_tuned_pi=pct, p_seed_exact=p_seed, p_wind_exact=p_wind,
                               p_main=max(p_seed, p_wind), ci95_two_way_bootstrap_kw=list(ci),
+                              pseudoreplication_note="p_wind_exact treats 120 winds as independent samples (pseudoreplication); primary inference relies on p_seed_exact (n=10 seeds) and two-way cluster bootstrap CI.",
                               variance_components=var, cohen_dz_seeds=dz,
                               seed_diffs_kw=seed_means, wind_means_kw=wind_means,
                               better_seeds=sum(x < 0 for x in seed_means)),

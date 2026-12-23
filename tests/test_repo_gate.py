@@ -81,6 +81,30 @@ class TreeChecks(TempRepo):
         self.assertEqual(len(errors), 1, errors)
         self.assertIn("report.docx", errors[0])
 
+    def test_absolute_and_broken_symlinks_are_rejected(self):
+        self.start("docs/real.csv")
+        abs_link = self.dir / "docs/abs_link.csv"
+        abs_link.symlink_to((self.dir / "docs/real.csv").resolve())
+        broken_link = self.dir / "docs/broken_link.csv"
+        broken_link.symlink_to("missing.csv")
+        ok_link = self.dir / "docs/rel_link.csv"
+        ok_link.symlink_to("real.csv")
+        self.git("add", "-A")
+        errors = []
+        rq.check_symlinks(errors)
+        self.assertEqual(len(errors), 2, errors)
+        self.assertTrue(any("absolute-path symlink" in e for e in errors), errors)
+        self.assertTrue(any("broken symlink" in e for e in errors), errors)
+
+    def test_hidden_and_bidi_unicode_are_rejected(self):
+        bad_py = self.write("tools/bad.py", "x = 'ok\u202ehidden'\n".encode("utf-8"))
+        bad_md = self.write("docs/bad.md", "zero\u200bwidth\n".encode("utf-8"))
+        bad_bom = self.write("docs/midbom.md", "line1\n\ufeffline2\n".encode("utf-8"))
+        good = self.write("docs/good.md", "\ufeffnormal bom at start\n".encode("utf-8"))
+        errors, warnings = [], []
+        rq.check_text_hygiene([bad_py, bad_md, bad_bom, good], errors, warnings)
+        self.assertEqual(len(errors), 3, errors)
+
 
 class PullRequestChecks(TempRepo):
     def test_web_upload_commit_is_rejected(self):  # e110903 等 10 次 "Add files via upload"
@@ -88,36 +112,14 @@ class PullRequestChecks(TempRepo):
         self.write("materials/a.txt")
         self.assertTrue(any("Add files via upload" in e for e in self.pr_errors("Add files via upload")))
 
-    def test_new_files_in_frozen_dirs_are_rejected_until_the_date(self):
-        self.start()
-        for name in ("docs/new.md", "skills/x/SKILL.md", "twin/docs/v3.md", "viz/new.md"):
+    def test_freezes_are_abolished_for_dirs_and_code(self):
+        self.assertEqual(rq.FREEZES, ())
+        self.start("twin/src/a.ts")
+        self.write("twin/src/a.ts", b"updated feature\n")
+        for name in ("docs/new.md", "skills/x/SKILL.md", "twin/docs/v3.md", "viz/new.md",
+                     "optimization_control/experiments/20270101_new_rl_run/config.yaml"):
             self.write(name)
-        self.write("docs/evidence/EVID-2026-999_x.md")
-        self.assertEqual(len(self.pr_errors()), 4)
-        errors = []
-        rq.check_pr_range("base", errors, today=AFTER_14_DAYS)
-        self.assertEqual(errors, [])
-
-    def test_editing_existing_docs_and_moving_files_in_is_allowed(self):
-        self.start("docs/a.md", "HANDOFF.md")
-        self.write("docs/a.md", b"edited\n")
-        self.git("mv", "HANDOFF.md", "docs/HANDOFF_old.md")
         self.assertEqual(self.pr_errors(), [])
-
-    def test_adr007_code_freeze_outlives_the_14_days(self):  # 96ade25 / 8136e81 自拟豁免
-        self.start("twin/src/a.ts")
-        self.write("twin/src/a.ts", b"new feature\n")
-        self.write("optimization_control/experiments/20270101_new_rl_run/config.yaml")
-        self.assertEqual(len(self.pr_errors(today=AFTER_14_DAYS)), 2)
-        errors = []
-        rq.check_pr_range("base", errors, today=AFTER_ADR007)
-        self.assertEqual(errors, [])
-
-    def test_renaming_frozen_code_does_not_hide_an_edit(self):
-        self.start("twin/src/a.ts")
-        self.git("mv", "twin/src/a.ts", "twin/src/b.ts")
-        self.write("twin/src/b.ts", b"x\n" * 45 + b"new feature\n")
-        self.assertEqual(len(self.pr_errors()), 1)
 
     def test_unknown_base_is_an_error_not_a_pass(self):
         self.start()

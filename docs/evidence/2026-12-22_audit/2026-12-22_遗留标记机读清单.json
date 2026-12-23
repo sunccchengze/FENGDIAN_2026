@@ -1,13 +1,13 @@
 {
-  "provenance": "live scan of *.md in repository at 2026-12-22",
-  "total_marker_lines": 73,
+  "provenance": "live scan of *.md in repository at 2026-12-23",
+  "total_marker_lines": 76,
   "by_category": {
-    "CLOSED_BY_TABLE1_AUDIT": 3,
+    "CLOSED_BY_TABLE1_AUDIT": 5,
     "FROZEN_ARCHIVE": 32,
     "HANDOFF_COMPUTE": 19,
-    "HANDOFF_SIGNATURE": 9,
+    "CLOSED_BY_DECISION": 8,
+    "HANDOFF_SIGNATURE": 8,
     "SELF_REFERENCE_AUDIT_LOG": 2,
-    "CLOSED_BY_DECISION": 6,
     "HANDOFF_EXTERNAL": 2
   },
   "closeable_now": [
@@ -17,33 +17,45 @@
       "markers": [
         "待核"
       ],
-      "text": "6. **Table 1 / DOI 已复核**：`10.5194/wes-11-4005-2026` 全文证实 `D_OMEGA_REL=0.002`、额定 46 W / 0.517 N·m / 850 rpm；`D_Q=0.005` 仍标 Table 1 XLSX 待核，不得升 FULL。见 [EVID-2026-012](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)。全仓 73 行遗留标记见 [`2026-12-22_遗留标记机读清单.md`](docs/evidence/2026-12-22",
+      "text": "6. **Table 1 / DOI 已复核**：`10.5194/wes-11-4005-2026` 全文证实 `D_OMEGA_REL=0.002`、额定 46 W / 0.517 N·m / 850 rpm；`D_Q=0.005` 仍标 Table 1 XLSX 待核，不得升 FULL。见 [EVID-2026-012](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)。全仓遗留标记见 [`2026-12-22_遗留标记机读清单.md`](docs/evidence/2026-12-22_audi",
       "category": "CLOSED_BY_TABLE1_AUDIT",
       "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
       "owner": "孙承泽",
       "evidence": "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"
     },
     {
+      "file": "docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md",
+      "line": 12,
+      "markers": [
+        "未验"
+      ],
+      "text": "3. **保留的有效科学边界**：下表 §3/§4 中已核实的统计事实更正（如 10-22 实验为 n=9 条独立风、p=0.50、未经系统整定 PI 对手）以及“禁止未验证前宣称优于传统控制器 / 实时控制”的科学红线**继续有效**，由证据卡与人工审阅把关，而非冻结目录。",
+      "category": "CLOSED_BY_DECISION",
+      "action": "原冻结令已于 2026-12-23 废止，仅保留未验证前禁止过度宣称的科学红线",
+      "owner": "孙承泽",
+      "evidence": "ADR-2026-007 §5"
+    },
+    {
       "file": "docs/evidence/2026-12-22_audit/2026-12-22_DEFAULT_FAIL.md",
-      "line": 30,
+      "line": 26,
       "markers": [
         "待核"
       ],
-      "text": "- [x] DOI / Table 1 审计：全文 `wes.copernicus.org/articles/11/4005/2026/` 逐章核对 → `EVID-2026-012`；`D_OMEGA_REL=0.002` 全文证实、`D_Q=0.005` 明标 XLSX 待核；论文 `main.tex` 升 `FULL_TEXT_VERIFIED (正文；Table 1 XLSX 待核)`；3 条排障（fetch_page / urllib TLS EOF 复现 / XLSX 定位）",
+      "text": "- [x] DOI / Table 1 审计：`EVID-2026-012` 核对 `wes.copernicus.org/articles/11/4005/2026/` 正文；`D_OMEGA_REL=0.002` 全文证实、`D_Q=0.005` 标 XLSX 待核",
       "category": "SELF_REFERENCE_AUDIT_LOG",
-      "action": "台账自身引用「待核」字样的说明行，不是新待办",
+      "action": "台账自身引用「待核/待签」字样的说明行，不是新待办",
       "owner": "—",
-      "evidence": "EVID-2026-012"
+      "evidence": "DEFAULT_FAIL"
     },
     {
       "file": "docs/evidence/2026-12-22_audit/2026-12-22_两阶段敌意审查.md",
-      "line": 18,
+      "line": 17,
       "markers": [
         "待核"
       ],
-      "text": "| Table 1 DOI / D_OMEGA_REL / D_Q | `EVID-2026-012` + `wes.copernicus.org/articles/11/4005/2026/` 全文 | ✅ DOI、0.2% 转速不确定度、额定值全文证实；`D_Q=0.005` 明标 Table 1 XLSX 待核，**未**升 FULL_TEXT_VERIFIED |",
+      "text": "| Table 1 DOI / D_OMEGA_REL / D_Q | `EVID-2026-012` | ✅ 正文证实 DOI 与 0.2% 转速不确定度；`D_Q=0.005` 仍标 Table 1 XLSX 待核，**未**升 `FULL_TEXT_VERIFIED` |",
       "category": "SELF_REFERENCE_AUDIT_LOG",
-      "action": "审查记录引用「待核」字样的说明行，不是新待办",
+      "action": "自动自查记录引用「待核」字样的说明行，不是新待办",
       "owner": "—",
       "evidence": "EVID-2026-012"
     },
@@ -70,6 +82,30 @@
       "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
       "owner": "孙承泽",
       "evidence": "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"
+    },
+    {
+      "file": "docs/evidence/README.md",
+      "line": 39,
+      "markers": [
+        "待核"
+      ],
+      "text": "| EVID-2026-011 CFD 单机偏差拆解与 V&V 批处理 | [`EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md`](EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md) | **真实（既有 CSV/FLORIS）经代理后处理**：单机 −9.80%/−12.21% 为推力偏低与盘面速度偏高（+12.81%/+12.49%）抵消；附 7 例 ASME 批处理脚本；待核时与人工签字 |",
+      "category": "CLOSED_BY_TABLE1_AUDIT",
+      "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-012"
+    },
+    {
+      "file": "docs/evidence/README.md",
+      "line": 40,
+      "markers": [
+        "待核"
+      ],
+      "text": "| EVID-2026-012 Table 1 引用快照与 DOI 复核 | [`EVID-2026-012_论文Table1引用快照与DOI复核.md`](EVID-2026-012_论文Table1引用快照与DOI复核.md) | **真实（公开论文全文）**：`wes-11-4005-2026` DOI 与 `D_OMEGA_REL=0.002` 全文证实；`D_Q=0.005` 标待核 Table 1 XLSX |",
+      "category": "CLOSED_BY_TABLE1_AUDIT",
+      "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-012"
     },
     {
       "file": "docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md",
@@ -142,6 +178,18 @@
       "action": "无需签字：用户 2026-12-19 裁定不走正式变更（R1 台账 L5）",
       "owner": "孙承泽",
       "evidence": "内部底稿降级"
+    },
+    {
+      "file": "twin/FROZEN.md",
+      "line": 47,
+      "markers": [
+        "待签"
+      ],
+      "text": "导师批注栏：`____________`（待签）。",
+      "category": "CLOSED_BY_DECISION",
+      "action": "原 ADR-2026-007 冻结令已于 2026-12-23 废止，历史记录留档",
+      "owner": "孙承泽",
+      "evidence": "ADR-2026-007 §5"
     }
   ],
   "handoffs": [
@@ -153,7 +201,7 @@
       ],
       "text": "本轮之前状态：A1-A7 修复\"已做未验收\"、截图链路阻塞、23 条 lint warning、零测试。",
       "category": "FROZEN_ARCHIVE",
-      "action": "历史合并评审：截图链路阻塞已由 30 项单元测试覆盖",
+      "action": "历史合并评审：截图链路阻塞已由单元测试覆盖",
       "owner": "孙承泽",
       "evidence": "历史档"
     },
@@ -239,7 +287,7 @@
       "category": "FROZEN_ARCHIVE",
       "action": "历史汇报：未验证项一律不写",
       "owner": "孙承泽",
-      "evidence": "冻结机制说明"
+      "evidence": "历史汇报"
     },
     {
       "file": "docs/audits/2026-12-19_R1落实总台账.md",
@@ -363,25 +411,25 @@
     },
     {
       "file": "docs/evidence/2026-12-22_audit/2026-12-22_DEFAULT_FAIL.md",
-      "line": 30,
+      "line": 26,
       "markers": [
         "待核"
       ],
-      "text": "- [x] DOI / Table 1 审计：全文 `wes.copernicus.org/articles/11/4005/2026/` 逐章核对 → `EVID-2026-012`；`D_OMEGA_REL=0.002` 全文证实、`D_Q=0.005` 明标 XLSX 待核；论文 `main.tex` 升 `FULL_TEXT_VERIFIED (正文；Table 1 XLSX 待核)`；3 条排障（fetch_page / urllib TLS EOF 复现 / XLSX 定位）",
+      "text": "- [x] DOI / Table 1 审计：`EVID-2026-012` 核对 `wes.copernicus.org/articles/11/4005/2026/` 正文；`D_OMEGA_REL=0.002` 全文证实、`D_Q=0.005` 标 XLSX 待核",
       "category": "SELF_REFERENCE_AUDIT_LOG",
-      "action": "台账自身引用「待核」字样的说明行，不是新待办",
+      "action": "台账自身引用「待核/待签」字样的说明行，不是新待办",
       "owner": "—",
-      "evidence": "EVID-2026-012"
+      "evidence": "DEFAULT_FAIL"
     },
     {
       "file": "docs/evidence/2026-12-22_audit/2026-12-22_两阶段敌意审查.md",
-      "line": 18,
+      "line": 17,
       "markers": [
         "待核"
       ],
-      "text": "| Table 1 DOI / D_OMEGA_REL / D_Q | `EVID-2026-012` + `wes.copernicus.org/articles/11/4005/2026/` 全文 | ✅ DOI、0.2% 转速不确定度、额定值全文证实；`D_Q=0.005` 明标 Table 1 XLSX 待核，**未**升 FULL_TEXT_VERIFIED |",
+      "text": "| Table 1 DOI / D_OMEGA_REL / D_Q | `EVID-2026-012` | ✅ 正文证实 DOI 与 0.2% 转速不确定度；`D_Q=0.005` 仍标 Table 1 XLSX 待核，**未**升 `FULL_TEXT_VERIFIED` |",
       "category": "SELF_REFERENCE_AUDIT_LOG",
-      "action": "审查记录引用「待核」字样的说明行，不是新待办",
+      "action": "自动自查记录引用「待核」字样的说明行，不是新待办",
       "owner": "—",
       "evidence": "EVID-2026-012"
     },
@@ -575,7 +623,7 @@
       "category": "FROZEN_ARCHIVE",
       "action": "历史快照：策略可靠性与真实精度尚未验收",
       "owner": "厉今飞",
-      "evidence": "冻结不引用"
+      "evidence": "历史快照不引用"
     },
     {
       "file": "materials/厉今飞/三台风机PINN模型交接与训练指南.md",
@@ -621,9 +669,9 @@
       ],
       "text": "当前结果仅属于固定 9 m/s、方向 0、TI 0.1 的合成迁移联调模型。软件流程已验证，多目标可靠性、后期退化与真实精度尚未验收，失败实验保留。以最新报告的限制为准，旧 PPO 优势数字不作为当前结论。",
       "category": "FROZEN_ARCHIVE",
-      "action": "历史交接：真实精度未验收，按 ADR-007 冻结",
+      "action": "历史交接：真实精度未验收（历史档案）",
       "owner": "洪祖名",
-      "evidence": "docs/decisions/ADR-2026-007"
+      "evidence": "docs/decisions/ADR-2026-007（已废止冻结令）"
     },
     {
       "file": "materials/洪祖名/20261007_optimization_handoff/任务说明.md",
@@ -633,9 +681,9 @@
       ],
       "text": "共完成 12 次训练和 245760 个训练步。26 项相关软件测试通过，并审计全部保存训练记录中的固定风况、禁用通道、执行器限速、终止标记和奖励重建。保存了 576 行冻结测试指标与 59904 行测试轨迹。软件流程验证通过，策略可靠性和真实精度尚未验收。",
       "category": "FROZEN_ARCHIVE",
-      "action": "历史交接：真实精度未验收，按 ADR-007 冻结",
+      "action": "历史交接：真实精度未验收（历史档案）",
       "owner": "洪祖名",
-      "evidence": "docs/decisions/ADR-2026-007"
+      "evidence": "docs/decisions/ADR-2026-007（已废止冻结令）"
     },
     {
       "file": "materials/田铭雨/20261219_方法核查与制造解/T-TMY-04_十五次核时排账单.md",
@@ -791,7 +839,7 @@
       "category": "FROZEN_ARCHIVE",
       "action": "历史设计审查：实现待核查，正式迁移对照未执行",
       "owner": "洪祖名",
-      "evidence": "冻结令 ADR-007"
+      "evidence": "历史审查档"
     },
     {
       "file": "optimization_control/experiments/20261106_nrel_speed_transfer/review_at_engineering.md",
@@ -803,7 +851,7 @@
       "category": "FROZEN_ARCHIVE",
       "action": "历史设计审查：实现待核查，正式迁移对照未执行",
       "owner": "洪祖名",
-      "evidence": "冻结令 ADR-007"
+      "evidence": "历史审查档"
     },
     {
       "file": "optimization_control/maddpg_wind_farm/FORECAST_SPEED_FORMAL_PROTOCOL.md",
@@ -815,7 +863,7 @@
       "category": "FROZEN_ARCHIVE",
       "action": "历史协议：36 份检查点预算上限说明",
       "owner": "洪祖名",
-      "evidence": "冻结令 ADR-007"
+      "evidence": "历史协议"
     },
     {
       "file": "optimization_control/maddpg_wind_farm/NREL_SPEED_PERFORMANCE_REVIEW_20261106.md",
@@ -827,7 +875,7 @@
       "category": "FROZEN_ARCHIVE",
       "action": "历史审查：两假设不同，列为待核项",
       "owner": "洪祖名",
-      "evidence": "冻结令 ADR-007"
+      "evidence": "历史审查档"
     },
     {
       "file": "optimization_control/maddpg_wind_farm/NREL_SPEED_TRANSFER_ENGINEERING_20261106.md",
@@ -839,7 +887,7 @@
       "category": "FROZEN_ARCHIVE",
       "action": "历史工程检查：正式迁移性能对照未执行",
       "owner": "洪祖名",
-      "evidence": "冻结令 ADR-007"
+      "evidence": "历史审查档"
     },
     {
       "file": "optimization_control/maddpg_wind_farm/NREL_SPEED_TRANSFER_ENGINEERING_20261106.md",
@@ -851,7 +899,7 @@
       "category": "FROZEN_ARCHIVE",
       "action": "历史工程检查：正式迁移性能对照未执行",
       "owner": "洪祖名",
-      "evidence": "冻结令 ADR-007"
+      "evidence": "历史审查档"
     },
     {
       "file": "optimization_control/maddpg_wind_farm/PITCH_ERROR_MEMORY_CANDIDATE.md",
@@ -861,9 +909,9 @@
       ],
       "text": "## 拟议预算和验收，仍待批准",
       "category": "HANDOFF_SIGNATURE",
-      "action": "拟议预算和验收待批准（冻结令未解冻）",
+      "action": "拟议预算和验收待批准（ADR-2026-007 冻结令已于 2026-12-23 废止，改走正常 PR + 人工签字）",
       "owner": "洪祖名/导师",
-      "evidence": "ADR-2026-007"
+      "evidence": "ADR-2026-007 §5"
     },
     {
       "file": "optimization_control/maddpg_wind_farm/SPEED_MIDGRID_RESULTS.md",
@@ -874,9 +922,9 @@
       ],
       "text": "**后续边界：**本轮只验证了追加这一层中幅，不能穷尽所有控制序列或证明speed无可用作用。现证据不支持自动继续加密或启动示范学习；若另行立项，较值得先检查仅基于历史观测的因果风况预测及其闭环决策误差，固定H/决策间隔/网格/执行器做单因素比较，先在开发数据验证，不释放新test。当前代理仍是合成标签软件模型，未验证的物理响应不能靠更多训练解决；yaw继续沿[响应复核清单](PINN_YAW_RESPONSE_QUESTIONS.md)待核查，不擅自更改队友模型。",
       "category": "FROZEN_ARCHIVE",
-      "action": "冻结历史：ADR-2026-007；数字不得引用",
+      "action": "历史实验记录；数字不得外推引用",
       "owner": "洪祖名",
-      "evidence": "docs/decisions/ADR-2026-007"
+      "evidence": "docs/decisions/ADR-2026-007（已废止冻结令，保留科学红线）"
     },
     {
       "file": "optimization_control/maddpg_wind_farm/SPEED_MIDGRID_RESULTS.md",
@@ -886,21 +934,9 @@
       ],
       "text": "实际合计120785行：正式内部115056、正式外部4644（36reset＋4608transition）、真实预检545、mock540；其中真实代理输入120245。38个scope全部完成，没有恢复/重跑或未验证分片。17点36场外部执行与旧数据复用的8种控制器合计324条指标；本轮新增实际闭环只有4608步，不能把41472行全称为新增仿真或训练。",
       "category": "FROZEN_ARCHIVE",
-      "action": "冻结历史：ADR-2026-007；数字不得引用",
+      "action": "历史实验记录；数字不得外推引用",
       "owner": "洪祖名",
-      "evidence": "docs/decisions/ADR-2026-007"
-    },
-    {
-      "file": "twin/FROZEN.md",
-      "line": 45,
-      "markers": [
-        "待签"
-      ],
-      "text": "导师批注栏：`____________`（待签）。",
-      "category": "HANDOFF_SIGNATURE",
-      "action": "导师批注栏待签（冻结令本身已生效）",
-      "owner": "导师",
-      "evidence": "ADR-2026-007"
+      "evidence": "docs/decisions/ADR-2026-007（已废止冻结令，保留科学红线）"
     },
     {
       "file": "viz/README.md",
@@ -910,9 +946,9 @@
       ],
       "text": "| 模型精度 | `model.html` | XGBoost 图源级佐证（仓内复现资产待补） |",
       "category": "HANDOFF_EXTERNAL",
-      "action": "XGBoost 图源级佐证资产待补（viz 冻结不修改）",
+      "action": "XGBoost 图源级佐证资产待补（viz 科研封板存档）",
       "owner": "孙承泽",
-      "evidence": "冻结线遵守"
+      "evidence": "viz/README.md"
     }
   ]
 }

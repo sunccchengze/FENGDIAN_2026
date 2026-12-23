@@ -1,6 +1,6 @@
 {
   "protocol": "EVID-2026-009 Phase B (10 seeds x 120 winds)",
-  "shortcut": "Release-only 11-05 PINN replaced by frozen in-repo coupled_integration_mock",
+  "shortcut": "Release-only 11-05 PINN replaced by in-repo simplified simulator coupled_integration_mock",
   "plant_source": "coupled_integration_mock",
   "physical_validation": false,
   "seeds": [
@@ -302,7 +302,8 @@
       -284.9647111200092,
       -666.1749395089315
     ],
-    "better_seeds": 9
+    "better_seeds": 9,
+    "pseudoreplication_note": "p_wind_exact treats 120 winds as independent samples (pseudoreplication); primary inference relies on p_seed_exact (n=10 seeds) and two-way cluster bootstrap CI."
   },
   "per_family": {
     "stationary": {
@@ -334,9 +335,9 @@
     "S1_tuned_pi_le_rl": false,
     "S2_ci_upper_ge_zero_or_advantage_lt_5pct": false,
     "S3_fewer_than_9_of_10_seeds_better": false,
-    "S4_no_written_unfreeze_by_2027_01_31": true,
-    "any_trigger": true,
-    "decision": "放弃 RL 作为主创新，保留为次要贡献（默认状态已切换）",
-    "note": "全部为【代理·合成标签·mock 对象】，非物理验证；S4 为 ADR-2026-007 冻结令事实项"
-  }
+    "any_trigger": false,
+    "decision": "S1–S3 在 coupled_integration_mock 简化模拟对象上均未触发；但因 physical_validation=false 且对象形式敏感性不稳健（pitch_decay=0.17 跨 0），仍不作为主创新，保留为次要贡献待真实风场或物理验证",
+    "note": "全部为【代理·合成标签·coupled_integration_mock 简化模拟对象】，非神经网络、非 CFD、非风洞、非物理验证；已移除原 S4 行政冻结硬编码开关"
+  },
+  "plant_description": "repository-internal simplified quasi-static simulator (coupled_integration_mock; not PINN, not CFD, not wind tunnel)"
 }

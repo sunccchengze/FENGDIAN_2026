@@ -100,7 +100,7 @@ def main(root: Path):
     axes[2].spines["top"].set_visible(False)
     axes[2].spines["right"].set_visible(False)
     axes[2].grid(axis="x", alpha=0.22, linewidth=0.7)
-    fig.suptitle("Fair RL vs tuned PI under a frozen synthetic plant | proxy labels, no physical validation",
+    fig.suptitle("Fair RL vs tuned PI on simplified simulator (coupled_integration_mock) | synthetic labels, no physical validation",
                  fontsize=10.5, color=GRAY, y=1.02)
     fig.tight_layout()
     save(fig, root, "fig1_fair_10x120")
@@ -119,32 +119,34 @@ def main(root: Path):
     axes[0].axhline(0, color=INK, linestyle="--", linewidth=1.1)
     axes[0].axhline(-5, color=RED, linestyle=":", linewidth=1.0)
     for i, (v, s) in enumerate(zip(means2, stats2)):
-        axes[0].text(i, 2.2, f"p={s['p_main']:.4f}", ha="center", va="bottom", fontsize=8, color=INK)
+        axes[0].text(i, 1.4, f"p={s['p_main']:.4f}", ha="center", va="bottom", fontsize=8, color=INK)
     axes[0].set_xticks(xs, labels2, fontsize=8.5)
+    axes[0].set_ylim(min(v - lo for v, lo in zip(means2, err_lo)) - 3.0, 6.5)
     axes[0].set_ylabel("RL advantage over tuned PI [%] (95% CI)")
-    axes[0].set_title("(a) Sample-size extension | 10 seeds retained", fontsize=10, loc="left")
+    axes[0].set_title("(a) Sample-size extension | 10 seeds retained", fontsize=10, loc="left", pad=10)
     style(axes[0])
 
     variants = list(sen["variants"])
+    vlabels = ["yaw_1.5 (near-null:\nyaw cmd=0)" if v == "yaw_1.5" else v for v in variants]
     vpct = [sen["variants"][v]["pct_vs_tuned_pi"] for v in variants]
     vlo = [100 * sen["variants"][v]["ci95_kw"][0] / sen["variants"][v]["tuned_pi_mean_kw"] for v in variants]
     vhi = [100 * sen["variants"][v]["ci95_kw"][1] / sen["variants"][v]["tuned_pi_mean_kw"] for v in variants]
     yv = np.arange(len(variants))
-    for i, (v, lo_, hi_, p) in enumerate(zip(vpct, vlo, vhi, [sen["variants"][v]["p_main"] for v in variants])):
-        col = GREEN if p < 0.05 else RED
+    for i, (vname, v, lo_, hi_, p) in enumerate(zip(variants, vpct, vlo, vhi, [sen["variants"][v]["p_main"] for v in variants])):
+        col = GRAY if vname == "yaw_1.5" else (GREEN if p < 0.05 else RED)
         axes[1].plot([lo_, hi_], [i, i], color=col, linewidth=2.0)
         axes[1].plot(v, i, "o", color=col, markersize=6)
         axes[1].text(max(hi_, v) + 1.5, i, f"p={p:.3f}", va="center", fontsize=8, color=INK)
     axes[1].axvline(0, color=INK, linestyle="--", linewidth=1.1)
-    axes[1].set_yticks(yv, variants, fontsize=8.5)
+    axes[1].set_yticks(yv, vlabels, fontsize=8.0)
     axes[1].invert_yaxis()
     axes[1].set_xlim(min(vlo) - 12, max(max(vhi), 0) + 22)
     axes[1].set_xlabel("RL advantage over tuned PI [%] (95% CI)")
-    axes[1].set_title("(b) Plant-form sensitivity | green p<0.05, red p>=0.05", fontsize=10, loc="left")
+    axes[1].set_title("(b) Sensitivity (5 effective + 1 near-null) | green p<0.05", fontsize=10, loc="left", pad=10)
     axes[1].spines["top"].set_visible(False)
     axes[1].spines["right"].set_visible(False)
     axes[1].grid(axis="x", alpha=0.22, linewidth=0.7)
-    fig.suptitle("Robustness of the synthetic-plant RL advantage | proxy labels only",
+    fig.suptitle("Sensitivity & extension on simplified simulator (coupled_integration_mock) | synthetic labels only",
                  fontsize=10.5, color=GRAY, y=1.02)
     fig.tight_layout()
     save(fig, root, "fig2_sensitivity_and_extension")

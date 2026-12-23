@@ -34,3 +34,7 @@ docs/research/softcopy/output/*.docx
 
 # 白皮书 PDF 构建中间切分文件（原 viz/.gitignore 的 pdf/v*.md；白皮书 2026-09-21 迁至 materials/孙承泽/自学白皮书/）
 materials/孙承泽/自学白皮书/pdf/v*.md
+
+# campaign_10x120 运行时生成的视图目录（避免提交快捷方式或重复数据）
+optimization_control/experiments/paper1_baseline_compare/campaign_10x120_data/banks/
+
