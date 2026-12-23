@@ -28,7 +28,7 @@
 
 - [x] `python3 tools/recompute_evid008.py` 退出码 0；`EVID-2026-008_独立复算.json` **28/28 PASS**（3/3、+1.5468 pp、8.78 pp、仪器误差 1.36/1.43/1.32 pp 与最坏 2.69/2.82/2.61 pp）
 - [x] DOI / Table 1 审计：全文 `wes.copernicus.org/articles/11/4005/2026/` 逐章核对 → `EVID-2026-012`；`D_OMEGA_REL=0.002` 全文证实、`D_Q=0.005` 明标 XLSX 待核；论文 `main.tex` 升 `FULL_TEXT_VERIFIED (正文；Table 1 XLSX 待核)`；3 条排障（fetch_page / urllib TLS EOF 复现 / XLSX 定位）
-- [x] `python3 tools/audit_pending_markers.py` 退出码 0；68 行标记分 6 类（32 FROZEN_ARCHIVE / 19 HANDOFF_COMPUTE / 9 HANDOFF_SIGNATURE / 6 CLOSED_BY_DECISION / 2 HANDOFF_EXTERNAL）→ 机读 JSON + MD
+- [x] `python3 tools/audit_pending_markers.py` 退出码 0；73 行标记分 8 类（32 FROZEN_ARCHIVE / 19 HANDOFF_COMPUTE / 9 HANDOFF_SIGNATURE / 6 CLOSED_BY_DECISION / 3 CLOSED_BY_TABLE1_AUDIT / 2 SELF_REFERENCE_AUDIT_LOG / 2 HANDOFF_EXTERNAL；0 未分类）→ 机读 JSON + MD
 - [x] `gh issue view 18` / `gh pr view 19,36,42` / `gh api branches/...` 真实核验：Issue #18 由 PR #19 关闭、主线 #36/#42 吸收；残留分支 HEAD `7675298d` 的父链已合入 `main`；远端关闭/删除列为授权单命令交接
 - [x] `README.md` 与 `HANDOFF_NEXT.md` 刷新；`unittest` 30 OK；`repo_quality` 0/0；`markitdown_sync --check` 0 problems；**原子提交 `229494d`**
 
@@ -36,5 +36,5 @@
 
 - [x] Stage 1 数字溯源逐项核对（见 `docs/evidence/2026-12-22_audit/2026-12-22_两阶段敌意审查.md`）：零捏造、零「优于 PI」、零物理验证通过断言
 - [x] Stage 2 仓库卫生：冻结区 `twin/ viz/ skills/` diff 为空、封存件未改动、无临时垃圾、0 死链、0 未捕异常
-- [ ] 高密度 PR 推送与两阶段 PR 审阅意见核验（待推送后勾选）
-- [ ] 早安战报一屏输出与唯一两分钟决策（最终回复交付）
+- [x] 高密度 PR #44 已推送，`Repository contracts` PASS（GitHub Actions run 51291098477, 1m6s）、`Cloudflare Pages` PASS；两阶段敌意审查结论见 `docs/evidence/2026-12-22_audit/2026-12-22_两阶段敌意审查.md`
+- [x] 早安战报一屏输出与唯一两分钟决策已在最终回复交付
