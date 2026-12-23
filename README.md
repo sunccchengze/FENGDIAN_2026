@@ -116,7 +116,7 @@
 | PINN 训练 | **已训 120 epoch**，测试集 MAE 4%–5% | ⚠️ 只能带"合成标签"说 |
 | PINN 物理精度 | `physical_validation: false` | ❌ **不能说** |
 | 优化控制链路 | 跑通，相对初始策略 +58.5% | ✅ 能说 |
-| 控制优于传统 PI | **已裁决放弃**：10 独立种子 × 120 风公平对照（对手为 `tune_baselines()` 严格整定的 PI/P），RL 比整定 PI 低 **170.96 kW（−24.92%）**，精确 Wilcoxon p_seed 0.009766、95% CI [−259.07, −75.20] kW、9/10 种子 PI 胜；敏感性 `pitch_decay=0.17` 时区间跨 0 | ❌ **不能说“优于 PI”**；作为次要贡献保留（[`EVID-2026-010`](docs/evidence/EVID-2026-010_10种子120风公平对照与放弃RL判据裁决.md)） |
+| 控制与传统 PI 的公平对照 | 10 独立种子 × 120 风（对手为 `tune_baselines()` 严格整定的 PI/P，指标为功率跟踪 **RMSE，越低越好**）：RL 515.14 vs 整定 PI 686.09 kW，RL **误差低 170.96 kW（−24.92%）**，p_seed 0.009766、95% CI [−259.07, −75.20] kW、**9/10 种子 RL 更好**（仅 seed 1003 整定 PI 更好 +102.44 kW）；**S1–S3 均未触发**，即代理对象上 RL 数据上显著更优。不作主创新的原因是 **S4 行政条件**（无书面解冻）+ 合成标签无物理验证 + 敏感性不稳健（`pitch_decay=0.17` CI 跨 0、p=0.105） | ⚠️ 只能说「合成对象上 RL 跟踪误差显著低于整定 PI」，**不得**说真实物理收益或「稳健优于 PI」，也不得说 RL 不如 PI；依 ADR-2026-007 保留为次要贡献（[`EVID-2026-010`](docs/evidence/EVID-2026-010_10种子120风公平对照与放弃RL判据裁决.md)） |
 | 回退规则选对偏航动作 | 风洞 3 对 3/3，平均实得 +1.55 pp，一律对风为 0；独立一键复算 28/28 PASS（[`EVID-2026-008_独立复算.json`](docs/evidence/EVID-2026-008_独立复算.json)）；Table 1 引用与 DOI 已复核（[`EVID-2026-012`](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)） | ⚠️ 必须同句带“3 对、2 个独立工况、1.1 m 风洞模型机组”；`D_Q=0.005` 仍待 Table 1 XLSX 原件核对 |
 | 数字孪生界面演示 | 七步流程可跑，可切换 1×3 / 3×3 | ✅ 能说 |
 | 实时控制 / 毫秒级 | 只是界面内单次求解亚秒级 | ❌ **不能说** |
@@ -176,4 +176,4 @@ Node v22.22.3；`twin` 自检 **277/0**（3×3）、**274/0**（`TWIN_LAYOUT=1x3
 
 答辩（2026-10-24，14 页 / 7 分钟）已完成，大纲与素材转为存档参考；物理瓶颈不变——**CFD 网格与取样口径**，它仍是整条链上唯一的物理卡点。
 
-**2026-12-22 四战线升级完成**：① 公平对照与 sensitivity 已实跑并裁决 S1–S3 false / S4 true（EVID-2026-010）；② CFD 偏差同口径拆解 + 7 次 ASME V&V 零修改批处理/断点续跑/验收门（EVID-2026-011，`tools/asme_vv_batch.{py,bat,sh}`）；③ EVID-2026-008 一键独立复算 + Table 1/DOI 复核（EVID-2026-012）+ 全仓 68 行遗留标记机读清单；④ 两阶段敌意审查与 Default-FAIL 台账。一键核验：`python3 tools/recompute_evid008.py && python3 tools/audit_pending_markers.py && python3 ci/repo_quality.py --base origin/main && python3 -m unittest discover -s tests`。
+**2026-12-22 四战线升级完成**：① 公平对照与 sensitivity 已实跑并裁决 S1–S3 false / S4 true（EVID-2026-010）；② CFD 偏差同口径拆解 + 7 次 ASME V&V 零修改批处理/断点续跑/验收门（EVID-2026-011，`tools/asme_vv_batch.{py,bat,sh}`）；③ EVID-2026-008 一键独立复算 + Table 1/DOI 复核（EVID-2026-012）+ 全仓 73 行遗留标记机读清单；④ 两阶段敌意审查与 Default-FAIL 台账。一键核验：`python3 tools/recompute_evid008.py && python3 tools/audit_pending_markers.py && python3 ci/repo_quality.py --base origin/main && python3 -m unittest discover -s tests`。

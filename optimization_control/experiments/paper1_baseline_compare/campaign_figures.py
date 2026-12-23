@@ -78,7 +78,7 @@ def main(root: Path):
     axes[1].set_yticks(y, [str(s) for s in seeds], fontsize=8)
     axes[1].invert_yaxis()
     axes[1].set_xlabel("RL - tuned PI RMSE [kW] (negative = RL better)")
-    axes[1].set_title(f"(b) Paired by seed | p={m['p_seed_exact']:.4f}; 9/10 better", fontsize=10, loc="left")
+    axes[1].set_title(f"(b) Paired by seed | p={m['p_seed_exact']:.4f}; 9/10 seeds RL better", fontsize=10, loc="left")
     axes[1].legend(frameon=False, fontsize=8, loc="upper right")
     axes[1].grid(axis="x", alpha=0.22, linewidth=0.7)
     axes[1].spines["top"].set_visible(False)
