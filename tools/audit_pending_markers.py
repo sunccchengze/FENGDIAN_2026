@@ -60,11 +60,11 @@ RULES = [
     ("ADR-2026-007_冻结令_MADDPG与twin_viz.md", "CLOSED_BY_DECISION", "原冻结令已于 2026-12-23 废止，仅保留未验证前禁止过度宣称的科学红线", "孙承泽", "ADR-2026-007 §5"),
     ("twin/FROZEN.md", "CLOSED_BY_DECISION", "原 ADR-2026-007 冻结令已于 2026-12-23 废止，历史记录留档", "孙承泽", "ADR-2026-007 §5"),
     ("viz/README.md", "HANDOFF_EXTERNAL", "XGBoost 图源级佐证资产待补（viz 科研封板存档）", "孙承泽", "viz/README.md"),
-    ("EVID-2026-012", "CLOSED_BY_TABLE1_AUDIT", "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行", "孙承泽", "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"),
-    ("HANDOFF_NEXT.md", "CLOSED_BY_TABLE1_AUDIT", "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行", "孙承泽", "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"),
+    ("EVID-2026-012", "CLOSED_BY_TABLE1_AUDIT", "已归档 wes-11-4005-2026-t01.xlsx 并逐格证实 D_OMEGA_REL=0.002 与 D_Q=0.005 N·m", "孙承泽", "EVID-2026-012 + raw/wes-11-4005-2026-t01.xlsx"),
+    ("HANDOFF_NEXT.md", "CLOSED_BY_TABLE1_AUDIT", "已归档 wes-11-4005-2026-t01.xlsx 并证实 D_Q=0.005 N·m", "孙承泽", "EVID-2026-012"),
     ("2026-12-22_DEFAULT_FAIL.md", "SELF_REFERENCE_AUDIT_LOG", "台账自身引用「待核/待签」字样的说明行，不是新待办", "—", "DEFAULT_FAIL"),
     ("2026-12-22_两阶段敌意审查.md", "SELF_REFERENCE_AUDIT_LOG", "自动自查记录引用「待核」字样的说明行，不是新待办", "—", "EVID-2026-012"),
-    ("README.md", "CLOSED_BY_TABLE1_AUDIT", "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行", "孙承泽", "EVID-2026-012"),
+    ("README.md", "CLOSED_BY_TABLE1_AUDIT", "已归档 wes-11-4005-2026-t01.xlsx 并证实 D_Q=0.005 N·m", "孙承泽", "EVID-2026-012"),
 ]
 
 DEFAULT = ("UNCLASSIFIED_HANDOFF", "人工核签或外部数据；Default-FAIL 保持", "责任人见所在文件", "未用本机资源闭合")

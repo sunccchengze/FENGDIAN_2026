@@ -1,28 +1,15 @@
 {
   "provenance": "live scan of *.md in repository at 2026-12-23",
-  "total_marker_lines": 76,
+  "total_marker_lines": 70,
   "by_category": {
-    "CLOSED_BY_TABLE1_AUDIT": 5,
     "FROZEN_ARCHIVE": 32,
     "HANDOFF_COMPUTE": 19,
     "CLOSED_BY_DECISION": 8,
     "HANDOFF_SIGNATURE": 8,
-    "SELF_REFERENCE_AUDIT_LOG": 2,
+    "CLOSED_BY_TABLE1_AUDIT": 1,
     "HANDOFF_EXTERNAL": 2
   },
   "closeable_now": [
-    {
-      "file": "HANDOFF_NEXT.md",
-      "line": 25,
-      "markers": [
-        "待核"
-      ],
-      "text": "6. **Table 1 / DOI 已复核**：`10.5194/wes-11-4005-2026` 全文证实 `D_OMEGA_REL=0.002`、额定 46 W / 0.517 N·m / 850 rpm；`D_Q=0.005` 仍标 Table 1 XLSX 待核，不得升 FULL。见 [EVID-2026-012](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)。全仓遗留标记见 [`2026-12-22_遗留标记机读清单.md`](docs/evidence/2026-12-22_audi",
-      "category": "CLOSED_BY_TABLE1_AUDIT",
-      "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
-      "owner": "孙承泽",
-      "evidence": "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"
-    },
     {
       "file": "docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md",
       "line": 12,
@@ -36,54 +23,6 @@
       "evidence": "ADR-2026-007 §5"
     },
     {
-      "file": "docs/evidence/2026-12-22_audit/2026-12-22_DEFAULT_FAIL.md",
-      "line": 26,
-      "markers": [
-        "待核"
-      ],
-      "text": "- [x] DOI / Table 1 审计：`EVID-2026-012` 核对 `wes.copernicus.org/articles/11/4005/2026/` 正文；`D_OMEGA_REL=0.002` 全文证实、`D_Q=0.005` 标 XLSX 待核",
-      "category": "SELF_REFERENCE_AUDIT_LOG",
-      "action": "台账自身引用「待核/待签」字样的说明行，不是新待办",
-      "owner": "—",
-      "evidence": "DEFAULT_FAIL"
-    },
-    {
-      "file": "docs/evidence/2026-12-22_audit/2026-12-22_两阶段敌意审查.md",
-      "line": 17,
-      "markers": [
-        "待核"
-      ],
-      "text": "| Table 1 DOI / D_OMEGA_REL / D_Q | `EVID-2026-012` | ✅ 正文证实 DOI 与 0.2% 转速不确定度；`D_Q=0.005` 仍标 Table 1 XLSX 待核，**未**升 `FULL_TEXT_VERIFIED` |",
-      "category": "SELF_REFERENCE_AUDIT_LOG",
-      "action": "自动自查记录引用「待核」字样的说明行，不是新待办",
-      "owner": "—",
-      "evidence": "EVID-2026-012"
-    },
-    {
-      "file": "docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md",
-      "line": 45,
-      "markers": [
-        "待核"
-      ],
-      "text": "- 保留 `g1_decision_scorecard.py` 与 `tools/recompute_evid008.py` 现有 `D_Q=0.005` 口径（28/28 PASS），并在证据卡显式标注待核 Table 1 XLSX；不改动开盲前锁定值。",
-      "category": "CLOSED_BY_TABLE1_AUDIT",
-      "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
-      "owner": "孙承泽",
-      "evidence": "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"
-    },
-    {
-      "file": "docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md",
-      "line": 46,
-      "markers": [
-        "待核"
-      ],
-      "text": "- 论文 `main.tex` 的 `TBD_g1` 标 `[FULL_TEXT_VERIFIED (正文；Table 1 XLSX 待核)]`，与四级阶梯纪律一致。",
-      "category": "CLOSED_BY_TABLE1_AUDIT",
-      "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
-      "owner": "孙承泽",
-      "evidence": "EVID-2026-012：D_OMEGA_REL 已全文证实，D_Q 明标待核"
-    },
-    {
       "file": "docs/evidence/README.md",
       "line": 39,
       "markers": [
@@ -91,19 +30,7 @@
       ],
       "text": "| EVID-2026-011 CFD 单机偏差拆解与 V&V 批处理 | [`EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md`](EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md) | **真实（既有 CSV/FLORIS）经代理后处理**：单机 −9.80%/−12.21% 为推力偏低与盘面速度偏高（+12.81%/+12.49%）抵消；附 7 例 ASME 批处理脚本；待核时与人工签字 |",
       "category": "CLOSED_BY_TABLE1_AUDIT",
-      "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
-      "owner": "孙承泽",
-      "evidence": "EVID-2026-012"
-    },
-    {
-      "file": "docs/evidence/README.md",
-      "line": 40,
-      "markers": [
-        "待核"
-      ],
-      "text": "| EVID-2026-012 Table 1 引用快照与 DOI 复核 | [`EVID-2026-012_论文Table1引用快照与DOI复核.md`](EVID-2026-012_论文Table1引用快照与DOI复核.md) | **真实（公开论文全文）**：`wes-11-4005-2026` DOI 与 `D_OMEGA_REL=0.002` 全文证实；`D_Q=0.005` 标待核 Table 1 XLSX |",
-      "category": "CLOSED_BY_TABLE1_AUDIT",
-      "action": "下载并核对 wes-11-4005-2026-t01.xlsx 的 D_Q 行",
+      "action": "已归档 wes-11-4005-2026-t01.xlsx 并证实 D_Q=0.005 N·m",
       "owner": "孙承泽",
       "evidence": "EVID-2026-012"
     },
@@ -408,30 +335,6 @@
       "action": "历史答辩规格：按 EVID-2026-011 更新口径",
       "owner": "孙承泽",
       "evidence": "2026-12-22 控制创新切换注记"
-    },
-    {
-      "file": "docs/evidence/2026-12-22_audit/2026-12-22_DEFAULT_FAIL.md",
-      "line": 26,
-      "markers": [
-        "待核"
-      ],
-      "text": "- [x] DOI / Table 1 审计：`EVID-2026-012` 核对 `wes.copernicus.org/articles/11/4005/2026/` 正文；`D_OMEGA_REL=0.002` 全文证实、`D_Q=0.005` 标 XLSX 待核",
-      "category": "SELF_REFERENCE_AUDIT_LOG",
-      "action": "台账自身引用「待核/待签」字样的说明行，不是新待办",
-      "owner": "—",
-      "evidence": "DEFAULT_FAIL"
-    },
-    {
-      "file": "docs/evidence/2026-12-22_audit/2026-12-22_两阶段敌意审查.md",
-      "line": 17,
-      "markers": [
-        "待核"
-      ],
-      "text": "| Table 1 DOI / D_OMEGA_REL / D_Q | `EVID-2026-012` | ✅ 正文证实 DOI 与 0.2% 转速不确定度；`D_Q=0.005` 仍标 Table 1 XLSX 待核，**未**升 `FULL_TEXT_VERIFIED` |",
-      "category": "SELF_REFERENCE_AUDIT_LOG",
-      "action": "自动自查记录引用「待核」字样的说明行，不是新待办",
-      "owner": "—",
-      "evidence": "EVID-2026-012"
     },
     {
       "file": "docs/evidence/EVID-2026-004_仿真建模数据交接核查.md",

@@ -23,8 +23,7 @@
 ## F3 · 清零 / 自动复算 / 引用审计 / 遗留枚举 / 门禁与冻结废止
 
 - [x] `python3 tools/recompute_evid008.py` 退出码 0；`EVID-2026-008_独立复算.json` **28/28 PASS**（仅代表对既有脚本输入口径的自动复算，人工未逐张重读 `.nc` 原件）
-- [x] DOI / Table 1 审计：`EVID-2026-012` 核对 `wes.copernicus.org/articles/11/4005/2026/` 正文；`D_OMEGA_REL=0.002` 全文证实、`D_Q=0.005` 标 XLSX 待核
-- [ ] **下载并核对 `wes-11-4005-2026-t01.xlsx` 中的 `D_Q` 数值**（外部阻塞：沙箱仅出网 GitHub/PyPI/npm，不能直连 Copernicus 附件）
+- [x] DOI / Table 1 审计：`EVID-2026-012` 核对 `wes.copernicus.org/articles/11/4005/2026/` 正文与原表 `wes-11-4005-2026-t01.xlsx`（已归档 `materials/孙承泽/20261219_G1数据保管/raw/`）；`D_OMEGA_REL=0.002`（F8）、`D_Q=0.005 N·m`（F11）与功率合成公式（F12）全部证实，升档 `FULL_TEXT_VERIFIED`
 - [x] `ADR-2026-007` 全部冻结令于 2026-12-23 **废止**：`ci/repo_quality.py` 中 `FREEZES = ()`，新增禁止绝对路径/越界/断链 symlink 检查与第一方文本隐藏/双向控制字符检查；`tests/test_repo_gate.py` 覆盖两类新门禁
 
 ## F4 · 两阶段自动自查（非人工独立评审）与待办收口
