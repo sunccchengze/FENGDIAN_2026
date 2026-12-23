@@ -11,7 +11,7 @@
 |---|---|---|
 | 记录版本 | Zenodo record 18743973（DoubleWake） | ✅ |
 | 许可 | **CC BY 4.0**（须按 LICENSE 格式引用） | ✅ LICENSE 已入库 |
-| `TestMatrix.xlsx` SHA256 | `670543d91f4ad4f7eea71602fb5bf77d764f0a8d6203e95a1abbaa775f25aa7c`（镜像头注给定） | ⚠️ 待 xlsx 原件复核 |
+| `TestMatrix.xlsx` SHA256 | `670543d91f4ad4f7eea71602fb5bf77d764f0a8d6203e95a1abbaa775f25aa7c`（与 `raw/TestMatrix.xlsx` 实测完全一致） | ✅ 已入库并复核一致（2026-12-23） |
 | 镜像文件 SHA256 | `b53ec5e42ee83ec874dacba3f071091008a8e5db291b7c5d0023b56ddb759aff` | ✅ 已实测 |
 | 结构 | Sheet1，68 数据行 × 29 列；合并格 `AC26:AC37`→出版链接已解析 | ✅ |
 | .nc 标签文件 | `DATA_test_37.nc` / `DATA_test_42.nc` 等 | ❌ **未获取（数据门未过项）** |
