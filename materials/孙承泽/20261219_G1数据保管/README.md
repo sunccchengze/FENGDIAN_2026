@@ -28,10 +28,12 @@ materials/孙承泽/20261219_G1数据保管/
 |---|---|---|
 | `raw/Zenodo18743973_README.md` | Zenodo `doi:10.5281/zenodo.18743973` 数据集 README（用户 2026-12-19 提供） | `90ca73b0e80c1b2c20bb7ed2412e2dddfe5cd0957e6175cbcaade762cc429385` |
 | `raw/Zenodo18743973_LICENSE.txt` | 同上，CC BY 4.0 | `20e04eb730ba649492b07836f1debb7445b65727af0fa7dc0d9fea49344c55f2` |
+| `raw/TestMatrix.xlsx` | `TestMatrix.xlsx` 原件（Zenodo 18743973，2026-12-23 补入仓） | `670543d91f4ad4f7eea71602fb5bf77d764f0a8d6203e95a1abbaa775f25aa7c` |
+| `raw/wes-11-4005-2026-t01.xlsx` | 论文 WES 2026 Table 1 原表（2026-12-23 入仓） | `4ca20ef6b72865a1667a8826c0df6c09e6f8572027ac8a64a7f46246a917c1ff` |
 | `raw/TestMatrix_xlsx_镜像.md` | `TestMatrix.xlsx`（Zenodo 18743973）Markdown 镜像 | `b53ec5e42ee83ec874dacba3f071091008a8e5db291b7c5d0023b56ddb759aff` |
 
-- 原始 `TestMatrix.xlsx` 自身 SHA256（镜像头注）：`670543d91f4ad4f7eea71602fb5bf77d764f0a8d6203e95a1abbaa775f25aa7c`
-  —— **待取得 xlsx 原件后复核**（见准入卡遗留项）。
+- 原始 `TestMatrix.xlsx` 自身 SHA256：`670543d91f4ad4f7eea71602fb5bf77d764f0a8d6203e95a1abbaa775f25aa7c`
+  —— **2026-12-23 已取到原件并实测哈希一致**（见 `raw/TestMatrix.xlsx` 与自动镜像 `raw/TestMatrix.md`）。
 - 许可：**CC BY 4.0**，引用格式见 LICENSE（Campagnolo, F. et al., WES, 2026）。
 - **标签状态（D01 更新 2026-12-19）**：`DATA_test_37.nc`（558 MB）/ `DATA_test_42.nc`（1.66 GB）
   已到**保管人本地** `C:/Users/45120/g1_blind_custodian/`，只读锁定、SHA256 在案

@@ -1,0 +1,19 @@
+{
+  "version": "farm_entrance_v1",
+  "dt_s": 1.0,
+  "seed": 42,
+  "split": "aux_constant",
+  "episode": 700004,
+  "speed_metadata": {
+    "scenario": "constant",
+    "mean_m_s": 8.59090909090909,
+    "ti_requested": 0.08,
+    "source": "shortcut: explicit deterministic constant-wind descriptive bank"
+  },
+  "direction_config": {},
+  "source": "synthetic_entrance_not_full_field",
+  "speed_semantics": "constant entrance speed",
+  "ti_semantics": "constant background TI",
+  "direction_semantics": "fixed flow-to direction",
+  "csv_sha256": "8364c52103ce423121b74eb898dc7821ffcf92dff6d179444765cce5de12c6a5"
+}

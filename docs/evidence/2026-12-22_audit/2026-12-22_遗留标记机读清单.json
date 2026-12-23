@@ -1,0 +1,857 @@
+{
+  "provenance": "live scan of *.md in repository at 2026-12-23",
+  "total_marker_lines": 70,
+  "by_category": {
+    "FROZEN_ARCHIVE": 32,
+    "HANDOFF_COMPUTE": 19,
+    "CLOSED_BY_DECISION": 8,
+    "HANDOFF_SIGNATURE": 8,
+    "CLOSED_BY_TABLE1_AUDIT": 1,
+    "HANDOFF_EXTERNAL": 2
+  },
+  "closeable_now": [
+    {
+      "file": "docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md",
+      "line": 12,
+      "markers": [
+        "未验"
+      ],
+      "text": "3. **保留的有效科学边界**：下表 §3/§4 中已核实的统计事实更正（如 10-22 实验为 n=9 条独立风、p=0.50、未经系统整定 PI 对手）以及“禁止未验证前宣称优于传统控制器 / 实时控制”的科学红线**继续有效**，由证据卡与人工审阅把关，而非冻结目录。",
+      "category": "CLOSED_BY_DECISION",
+      "action": "原冻结令已于 2026-12-23 废止，仅保留未验证前禁止过度宣称的科学红线",
+      "owner": "孙承泽",
+      "evidence": "ADR-2026-007 §5"
+    },
+    {
+      "file": "docs/evidence/README.md",
+      "line": 39,
+      "markers": [
+        "待核"
+      ],
+      "text": "| EVID-2026-011 CFD 单机偏差拆解与 V&V 批处理 | [`EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md`](EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md) | **真实（既有 CSV/FLORIS）经代理后处理**：单机 −9.80%/−12.21% 为推力偏低与盘面速度偏高（+12.81%/+12.49%）抵消；附 7 例 ASME 批处理脚本；待核时与人工签字 |",
+      "category": "CLOSED_BY_TABLE1_AUDIT",
+      "action": "已归档 wes-11-4005-2026-t01.xlsx 并证实 D_Q=0.005 N·m",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-012"
+    },
+    {
+      "file": "docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md",
+      "line": 23,
+      "markers": [
+        "待签"
+      ],
+      "text": "| **审批人** | 导师（待签） |",
+      "category": "CLOSED_BY_DECISION",
+      "action": "无需签字：用户 2026-12-19 裁定不走正式变更（R1 台账 L5）",
+      "owner": "孙承泽",
+      "evidence": "内部底稿降级"
+    },
+    {
+      "file": "docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md",
+      "line": 33,
+      "markers": [
+        "待签"
+      ],
+      "text": "| **审批人** | 导师（待签） |",
+      "category": "CLOSED_BY_DECISION",
+      "action": "无需签字：用户 2026-12-19 裁定不走正式变更（R1 台账 L5）",
+      "owner": "孙承泽",
+      "evidence": "内部底稿降级"
+    },
+    {
+      "file": "docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md",
+      "line": 43,
+      "markers": [
+        "待签"
+      ],
+      "text": "| **审批人** | 导师（待签） |",
+      "category": "CLOSED_BY_DECISION",
+      "action": "无需签字：用户 2026-12-19 裁定不走正式变更（R1 台账 L5）",
+      "owner": "孙承泽",
+      "evidence": "内部底稿降级"
+    },
+    {
+      "file": "docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md",
+      "line": 53,
+      "markers": [
+        "待签"
+      ],
+      "text": "| **审批人** | 导师（待签） |",
+      "category": "CLOSED_BY_DECISION",
+      "action": "无需签字：用户 2026-12-19 裁定不走正式变更（R1 台账 L5）",
+      "owner": "孙承泽",
+      "evidence": "内部底稿降级"
+    },
+    {
+      "file": "docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md",
+      "line": 63,
+      "markers": [
+        "待签"
+      ],
+      "text": "| **审批人** | 导师（待签） |",
+      "category": "CLOSED_BY_DECISION",
+      "action": "无需签字：用户 2026-12-19 裁定不走正式变更（R1 台账 L5）",
+      "owner": "孙承泽",
+      "evidence": "内部底稿降级"
+    },
+    {
+      "file": "docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md",
+      "line": 73,
+      "markers": [
+        "待签"
+      ],
+      "text": "| **审批人** | 导师（待签） |",
+      "category": "CLOSED_BY_DECISION",
+      "action": "无需签字：用户 2026-12-19 裁定不走正式变更（R1 台账 L5）",
+      "owner": "孙承泽",
+      "evidence": "内部底稿降级"
+    },
+    {
+      "file": "twin/FROZEN.md",
+      "line": 47,
+      "markers": [
+        "待签"
+      ],
+      "text": "导师批注栏：`____________`（待签）。",
+      "category": "CLOSED_BY_DECISION",
+      "action": "原 ADR-2026-007 冻结令已于 2026-12-23 废止，历史记录留档",
+      "owner": "孙承泽",
+      "evidence": "ADR-2026-007 §5"
+    }
+  ],
+  "handoffs": [
+    {
+      "file": "docs/08_合并评审_最终清单.md",
+      "line": 4,
+      "markers": [
+        "未验"
+      ],
+      "text": "本轮之前状态：A1-A7 修复\"已做未验收\"、截图链路阻塞、23 条 lint warning、零测试。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史合并评审：截图链路阻塞已由单元测试覆盖",
+      "owner": "孙承泽",
+      "evidence": "历史档"
+    },
+    {
+      "file": "docs/audits/2026-10-05_仓库整理与时间线主干.md",
+      "line": 137,
+      "markers": [
+        "未验"
+      ],
+      "text": "| 11 | **2 个 md 含 U+FFFD 替换字符**，且上次审计的 UTF-8 检查方法漏掉了它 | ① `materials/集体/参考资料/尾流PINN论文2_Gafoor2026_….md` **57 个**（入库 `3445aef`，2026-09-21，**晚于**上次审计）；② `skills/cloudflare-deploy/references/cache-reserve/README.md` **2 个**（入库 `abe318c`，2026-08-28，**早于**上次审计）。均为 markitdown / 转换过程把 `",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史审计记录（含截图待补，2026-10 档）",
+      "owner": "孙承泽",
+      "evidence": "不改历史档"
+    },
+    {
+      "file": "docs/audits/2026-10-05_仓库整理与时间线主干.md",
+      "line": 225,
+      "markers": [
+        "待补"
+      ],
+      "text": "3. **转录**：群聊记录新增 `## 2026-10-04（周日）` 一节（两条文件卡片逐条照录 + 三点坐实 + 截图待补注），截图索引加 1 行「待补」，归属坐实表加 2 行（docx 已归位、zip 未入库）。覆盖范围从 09-20 推进到 **10-04**；文件名不改（规则 4），以节内注记说明。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史审计记录（含截图待补，2026-10 档）",
+      "owner": "孙承泽",
+      "evidence": "不改历史档"
+    },
+    {
+      "file": "docs/audits/2026-10-21_分支吸收与合并审计.md",
+      "line": 124,
+      "markers": [
+        "未验"
+      ],
+      "text": "## 6. 未验证、不能声称、以及没做成的事",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史审计：未验证/不能声称清单",
+      "owner": "孙承泽",
+      "evidence": "历史档"
+    },
+    {
+      "file": "docs/audits/2026-10-22_交付收取台账.md",
+      "line": 115,
+      "markers": [
+        "待签"
+      ],
+      "text": "| 大二进制（`.keras` 权重、历史归档） | **留在 Release**，仓库只留清单 + sha256 + 下载命令 | `ADR-2026-003`（待签字） |",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史台账（ADR-2026-003 待签字）",
+      "owner": "孙承泽",
+      "evidence": "不改历史档"
+    },
+    {
+      "file": "docs/audits/2026-10-22_全仓完整审计_问题清单.md",
+      "line": 233,
+      "markers": [
+        "待批"
+      ],
+      "text": "- **AUD-14**：立 ADR-2026-004《转公开与整包外发前置清单》（提议待批准）；所有隐私/版权材料依既有裁定**原样保留、未删未移**。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史审计记录（AUD-14 提议待批准）",
+      "owner": "孙承泽",
+      "evidence": "不改历史档"
+    },
+    {
+      "file": "docs/audits/2026-12-17_全量清零验收清单.md",
+      "line": 62,
+      "markers": [
+        "待算"
+      ],
+      "text": "2. 袁 DOE 的 Fluent 侧消费（`doe_cases.csv` 待算例执行）；",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat（袁 DOE Fluent 侧）",
+      "owner": "田铭雨",
+      "evidence": "EVID-2026-011"
+    },
+    {
+      "file": "docs/audits/2026-12-17_工作汇报_全量清零批次.md",
+      "line": 275,
+      "markers": [
+        "未验"
+      ],
+      "text": "4. **论文 Draft v1**（提交 967a28f）：LaTeX 骨架（elsarticle 双栏）+ 引言/方法/结果框架 + 图表管线 + `\\missing` 冻结机制（未验证项一律不写）。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史汇报：未验证项一律不写",
+      "owner": "孙承泽",
+      "evidence": "历史汇报"
+    },
+    {
+      "file": "docs/audits/2026-12-19_R1落实总台账.md",
+      "line": 67,
+      "markers": [
+        "待核"
+      ],
+      "text": "| T-TMY-04 15 次核时排账单 | ⚠️ 排账就绪·待核时 | `materials/田铭雨/20261219_方法核查与制造解/T-TMY-04_十五次核时排账单.md`（Q1 通道→Q2 单机→Q3 GCI×3→Q4 ±20°×2→Q5 TI×4→Q6 风向偏×4；门禁与停队列规则；30 次扩展不排） |",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat（L3/L4）",
+      "owner": "田铭雨",
+      "evidence": "L3 核时/L4 补列；L1/L2/L7 见台账"
+    },
+    {
+      "file": "docs/decisions/README.md",
+      "line": 18,
+      "markers": [
+        "待批"
+      ],
+      "text": "- [`ADR-2026-004-转公开与整包外发前置清单.md`](ADR-2026-004-转公开与整包外发前置清单.md)：**提议（待批准）**——仓库转公开/整包外发前，隐私与版权暴露面须逐项裁定的前置清单（2026-10-22 审计 AUD-14）；批准前所有材料按既有裁定原样保留；",
+      "category": "HANDOFF_SIGNATURE",
+      "action": "签 ADR-2026-004 转公开与整包外发前置清单",
+      "owner": "导师/孙承泽",
+      "evidence": "隐私与版权暴露面裁定"
+    },
+    {
+      "file": "docs/defense/2026-10-22_中期答辩评估与突击方案.md",
+      "line": 92,
+      "markers": [
+        "未验"
+      ],
+      "text": "| 5 | 写 **10 个必问题的标准答法**（Agent 起草，你改） | Agent + 你 | `docs/defense/问答备忘.md` | 每条 ≤3 句，不含未验证断言 |",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史答辩计划：不含未验证断言",
+      "owner": "孙承泽",
+      "evidence": "历史档"
+    },
+    {
+      "file": "docs/defense/2026-10-24_初版大纲内容替换表.md",
+      "line": 76,
+      "markers": [
+        "待补"
+      ],
+      "text": "| 02 PINN | 已迁移；物理校验待补 | ✅ 保留（准确） |",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史替换表：物理校验仍 false",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-011"
+    },
+    {
+      "file": "docs/defense/2026-10-24_初版大纲内容替换表.md",
+      "line": 144,
+      "markers": [
+        "待补"
+      ],
+      "text": "| 待补 | 方程实现、损失权重与残差曲线 | ✅ 保留 |",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史替换表：物理校验仍 false",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-011"
+    },
+    {
+      "file": "docs/defense/2026-10-24_制作大纲v3_主线版.md",
+      "line": 146,
+      "markers": [
+        "待补"
+      ],
+      "text": "PINN 主干复用 / 接口检查 / 合成拟合 ✔　物理校验待补",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史答辩大纲：物理校验仍 false，不可回填",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-011"
+    },
+    {
+      "file": "docs/defense/2026-10-24_制作大纲v3_主线版.md",
+      "line": 500,
+      "markers": [
+        "未验"
+      ],
+      "text": "**一句话界定**：链路通、精度未建立、收益未验证。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史答辩大纲：物理校验仍 false，不可回填",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-011"
+    },
+    {
+      "file": "docs/defense/2026-10-24_逐页制作规格_14页.md",
+      "line": 126,
+      "markers": [
+        "待补"
+      ],
+      "text": "02 PINN 模型      架构复用 / 接口适配            已迁移并完成训练；物理校验待补",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史答辩规格：按 EVID-2026-011 更新口径",
+      "owner": "孙承泽",
+      "evidence": "2026-12-22 控制创新切换注记"
+    },
+    {
+      "file": "docs/defense/2026-10-24_逐页制作规格_14页.md",
+      "line": 132,
+      "markers": [
+        "待补"
+      ],
+      "text": "> ⚠️ 两处措辞按当前进度改：01 原为「质量仍待验证」→「网格与盘面平均口径待修」；02 原为「已迁移；物理校验待补」→ 加「**并完成训练**」。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史答辩规格：按 EVID-2026-011 更新口径",
+      "owner": "孙承泽",
+      "evidence": "2026-12-22 控制创新切换注记"
+    },
+    {
+      "file": "docs/defense/2026-10-24_逐页制作规格_14页.md",
+      "line": 253,
+      "markers": [
+        "待补"
+      ],
+      "text": "待补：方程实现、损失权重与残差曲线。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史答辩规格：按 EVID-2026-011 更新口径",
+      "owner": "孙承泽",
+      "evidence": "2026-12-22 控制创新切换注记"
+    },
+    {
+      "file": "docs/evidence/EVID-2026-004_仿真建模数据交接核查.md",
+      "line": 71,
+      "markers": [
+        "待补"
+      ],
+      "text": "- `model/config_used.json` 自述：\"标签源为 FLORIS 解析尾流模型；独立物理校验（Fluent 或实测）仍待补充。\"",
+      "category": "HANDOFF_COMPUTE",
+      "action": "独立物理校验需 Fluent 或实测（physical_validation=false）",
+      "owner": "田铭雨/孙承泽",
+      "evidence": "EVID-2026-011"
+    },
+    {
+      "file": "docs/evidence/G1_D01_数据门通过与封存证据包.md",
+      "line": 21,
+      "markers": [
+        "待补"
+      ],
+      "text": "- **待补元数据（不阻断封存，但开盲前须逐项签字闭合）**：见第六节 `[MISSING-EVIDENCE]` 清单。",
+      "category": "HANDOFF_SIGNATURE",
+      "action": "签封存表 D16–D30（封存预测与开盲报告已在库）",
+      "owner": "孙承泽/袁夫达/厉今飞",
+      "evidence": "g1_prediction_sealed.json + G1_R2_开盲报告_*.json"
+    },
+    {
+      "file": "docs/evidence/G1_D01_数据门通过与封存证据包.md",
+      "line": 103,
+      "markers": [
+        "待签"
+      ],
+      "text": "| D01 数据下载与只读锁定 | `2026-12-19` | 孙承泽 | `37`: `c0a35745...c66f0` / `42`: `db824f0f...0510c` | 待签 |",
+      "category": "HANDOFF_SIGNATURE",
+      "action": "签封存表 D16–D30（封存预测与开盲报告已在库）",
+      "owner": "孙承泽/袁夫达/厉今飞",
+      "evidence": "g1_prediction_sealed.json + G1_R2_开盲报告_*.json"
+    },
+    {
+      "file": "docs/evidence/G1_D01_数据门通过与封存证据包.md",
+      "line": 104,
+      "markers": [
+        "待签"
+      ],
+      "text": "| D11–D17 建模组提交封存预测 | `[待填]` | 厉今飞、袁夫达 | `[待填 SHA256]` | 待签 |",
+      "category": "HANDOFF_SIGNATURE",
+      "action": "签封存表 D16–D30（封存预测与开盲报告已在库）",
+      "owner": "孙承泽/袁夫达/厉今飞",
+      "evidence": "g1_prediction_sealed.json + G1_R2_开盲报告_*.json"
+    },
+    {
+      "file": "docs/evidence/G1_D01_数据门通过与封存证据包.md",
+      "line": 105,
+      "markers": [
+        "待签"
+      ],
+      "text": "| D18–D25 一次性开盲执行 | `[待填]` | 孙承泽 | `[待填开盲脚本 Commit]` | 待签 |",
+      "category": "HANDOFF_SIGNATURE",
+      "action": "签封存表 D16–D30（封存预测与开盲报告已在库）",
+      "owner": "孙承泽/袁夫达/厉今飞",
+      "evidence": "g1_prediction_sealed.json + G1_R2_开盲报告_*.json"
+    },
+    {
+      "file": "docs/evidence/G1_D01_数据门通过与封存证据包.md",
+      "line": 106,
+      "markers": [
+        "待签"
+      ],
+      "text": "| D26–D30 `GO / HOLD / NO-GO` 裁决 | `[待填]` | 全员 | `[待填裁决结论]` | 待签 |",
+      "category": "HANDOFF_SIGNATURE",
+      "action": "签封存表 D16–D30（封存预测与开盲报告已在库）",
+      "owner": "孙承泽/袁夫达/厉今飞",
+      "evidence": "g1_prediction_sealed.json + G1_R2_开盲报告_*.json"
+    },
+    {
+      "file": "docs/meetings/2026-10-11_风机控制与仿真技术研讨.md",
+      "line": 118,
+      "markers": [
+        "未验"
+      ],
+      "text": "1. **优化控制侧的真实状态需要澄清。** 会上说\"结果已发群里、GitHub 也传了\"，但 `main` 上**没有**对应内容；完整交付在未合并分支。任何材料引用\"优化已跑完\"时必须同时说明分支/未验收状态。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史会议记录",
+      "owner": "—",
+      "evidence": "不改历史档"
+    },
+    {
+      "file": "docs/project/TIMELINE.md",
+      "line": 139,
+      "markers": [
+        "未验"
+      ],
+      "text": "| 2026-10-03 | 交 | 厉今飞完成**三台风机 PINN 模型改造并打包**：原预训练模型加载、隐藏层冻结、9 个控制输入 + 6 个目标输出的结构改造，项目运行检查通过。**交付阶段 = 待数据训练**，新增部分尚未学习，预测准确性**尚未验证** | [`materials/厉今飞/三台风机PINN模型交接与训练指南.docx`](../../materials/厉今飞/三台风机PINN模型交接与训练指南.docx)（docx 自述「交接日期 2026年10月3日」） |",
+      "category": "HANDOFF_COMPUTE",
+      "action": "3 项：微信群截图 PNG 字节待补 / 交付阶段待数据训练 / 17 节时间戳",
+      "owner": "孙承泽/厉今飞",
+      "evidence": "不可凭空补图"
+    },
+    {
+      "file": "docs/project/TIMELINE.md",
+      "line": 140,
+      "markers": [
+        "待补"
+      ],
+      "text": "| **2026-10-04 00:06（周日）** | 群 交 | 厉今飞在微信群**同一条消息时段**发出两样东西：`三台风机PINN模型交接与训练指南.docx`（微信显示 45.2K，与仓库件 46,329 B 吻合）+ `PINNs_multi_turbine_wake_simul…ange.zip`（**603.8 MB**）。这是两份文档归属的第一手依据，也是交付包**存在性**的唯一证据 | [`../集体/聊天记录/群聊记录_2026-07-26至09-20.md`](../../materials/集体/聊天记录/群聊记录_2026-",
+      "category": "HANDOFF_COMPUTE",
+      "action": "3 项：微信群截图 PNG 字节待补 / 交付阶段待数据训练 / 17 节时间戳",
+      "owner": "孙承泽/厉今飞",
+      "evidence": "不可凭空补图"
+    },
+    {
+      "file": "docs/project/TIMELINE.md",
+      "line": 235,
+      "markers": [
+        "待补"
+      ],
+      "text": "| **群聊** | [`materials/集体/聊天记录/群聊记录_2026-07-26至09-20.md`](../../materials/集体/聊天记录/群聊记录_2026-07-26至09-20.md) | 微信群逐条转录（**17 个日期节** + 17 张截图索引 + 1 张待补 + 归属坐实） | 2026-07-26 → **10-04** |",
+      "category": "HANDOFF_COMPUTE",
+      "action": "3 项：微信群截图 PNG 字节待补 / 交付阶段待数据训练 / 17 节时间戳",
+      "owner": "孙承泽/厉今飞",
+      "evidence": "不可凭空补图"
+    },
+    {
+      "file": "docs/project/TIMELINE.md",
+      "line": 258,
+      "markers": [
+        "未验"
+      ],
+      "text": "| 11 | **2 个 md 含 U+FFFD 替换字符** | 尾流 PINN 论文 2 镜像 57 个（`3445aef`）、`skills/cloudflare-deploy/references/cache-reserve/README.md` 2 个（`abe318c`）。上次审计的 UTF-8 检查只验「能否解码」，未验「是否含 U+FFFD」，故对后者是假阴性 | 外观问题，不影响门禁；建议给 `ci/repo_quality.py` 加一条 U+FFFD 的 warning 级检查 |",
+      "category": "HANDOFF_COMPUTE",
+      "action": "3 项：微信群截图 PNG 字节待补 / 交付阶段待数据训练 / 17 节时间戳",
+      "owner": "孙承泽/厉今飞",
+      "evidence": "不可凭空补图"
+    },
+    {
+      "file": "docs/research/2026-12-17_论文写作现状.md",
+      "line": 36,
+      "markers": [
+        "未验"
+      ],
+      "text": "1. 结果章一个未验证数字不写（oracle 基线与判否事实除外，且必须带四标签口径）；",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat（RANS 账）",
+      "owner": "田铭雨/孙承泽",
+      "evidence": "EVID-2026-011 已量化代理层；RANS 层待实算"
+    },
+    {
+      "file": "docs/research/2026-12-17_论文写作现状.md",
+      "line": 78,
+      "markers": [
+        "待算"
+      ],
+      "text": "| Results 3.5 Break-even | 真实训练/推理计时（依赖第 3 条） | ✅ **已回填**（代理链口径，RANS 账注明待算、不落数） |",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat（RANS 账）",
+      "owner": "田铭雨/孙承泽",
+      "evidence": "EVID-2026-011 已量化代理层；RANS 层待实算"
+    },
+    {
+      "file": "docs/research/round44_演示界面_七步流程.md",
+      "line": 48,
+      "markers": [
+        "未验"
+      ],
+      "text": "① 基准/优化流场并排（33×33 轮毂高度平面 u 场，`uColor` 蓝→青→白 12 级）；② 逐台功率柱状（优化后含 uEff 标注）；③ 参考值-预测值散点 + 误差（log）双联；④ 推理/优化耗时对照（FLORIS 每工况 ~5–8 ms vs 内核 ~0.1–1 ms，log 轴，P95 标注）。**全部 SVG**，色标为常量不随数据自动变（§2.2 图表纪律）；演示数据源 = GCH 内核（代理）+ FLORIS oracle（参考），不接 PINN（红线：PINN 未验证不得进演示数字）。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "设计红线：PINN 未验证不得进演示数字",
+      "owner": "孙承泽",
+      "evidence": "已守红线"
+    },
+    {
+      "file": "docs/research/round45_软著材料清单与截图计划.md",
+      "line": 21,
+      "markers": [
+        "未验"
+      ],
+      "text": "- **默认：申报对象 = 本仓库自足的软件**（GCH 尾流内核 + 贪心航向优化器 + `?demo=1` 七步演示 + 3D 可视化平台），软著名取**申请书原句**「**多机协同智能功率控制与数字孪生演示平台 V1.0**」。理由：① 代码全在仓库、可复现（lint/build/selftest 三闸绿）、截图齐（§2）；② PINN 代码（603.8 MB zip）**未入库**、模型「待数据训练」、准确性未验证（TIMELINE §5 缺口 #1），当前不能做申报主体代码；③ 名字与申请书阶段五成果一一对应，结题口径闭环。",
+      "category": "HANDOFF_SIGNATURE",
+      "action": "PINN 未验证不得作软著申报主体（需真实训练与许可）",
+      "owner": "孙承泽/厉今飞",
+      "evidence": "TIMELINE §5 缺口 #1"
+    },
+    {
+      "file": "materials/厉今飞/20261217_三风机PINN项目快照/01_源稿与素材/任务说明.md",
+      "line": 49,
+      "markers": [
+        "未验"
+      ],
+      "text": "共完成 12 次训练和 245760 个训练步。26 项相关软件测试通过，并审计全部保存训练记录中的固定风况、禁用通道、执行器限速、终止标记和奖励重建。保存了 576 行冻结测试指标与 59904 行测试轨迹。软件流程验证通过，策略可靠性和真实精度尚未验收。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史快照：策略可靠性与真实精度尚未验收",
+      "owner": "厉今飞",
+      "evidence": "历史快照不引用"
+    },
+    {
+      "file": "materials/厉今飞/三台风机PINN模型交接与训练指南.md",
+      "line": 10,
+      "markers": [
+        "未验"
+      ],
+      "text": "**当前交付阶段为待数据训练。**新增部分尚未学习真实工况与功率、有效风速之间的关系，预测准确性尚未验证。完成训练和独立测试后，再将模型用于优化。",
+      "category": "HANDOFF_COMPUTE",
+      "action": "待数据训练/准确性未验证：需真实工况数据+TF 环境",
+      "owner": "厉今飞",
+      "evidence": "EVID-2026-010 同步结论：模型误差未建立"
+    },
+    {
+      "file": "materials/孙承泽/20261217_论文图件规范与模板/overleaf_elsarticle/README.md",
+      "line": 11,
+      "markers": [
+        "未验"
+      ],
+      "text": "- **三条开写纪律**（见现状文件 §2）：① 结果章不写未验证数字；② 每个数字走",
+      "category": "FROZEN_ARCHIVE",
+      "action": "写作纪律：结果章不写未验证数字（非遗留项）",
+      "owner": "孙承泽",
+      "evidence": "纪律声明"
+    },
+    {
+      "file": "materials/孙承泽/20261219_G1数据保管/数据准入卡_G1_DoubleWakes_TestMatrix.md",
+      "line": 46,
+      "markers": [
+        "待补"
+      ],
+      "text": "| 阻塞比 / 实验室 | 未在 TestMatrix 记录（风洞截面与阻塞比待论文 SI） | ❌ 待补 |",
+      "category": "HANDOFF_EXTERNAL",
+      "action": "风洞截面与阻塞比从 wes-11-4005-2026 §2.1/§3.6 补卡（35.6×13.84×3.84 m）",
+      "owner": "孙承泽",
+      "evidence": "DOI 10.5194/wes-11-4005-2026 已复核"
+    },
+    {
+      "file": "materials/洪祖名/20261007_optimization_handoff/README.md",
+      "line": 18,
+      "markers": [
+        "未验"
+      ],
+      "text": "当前结果仅属于固定 9 m/s、方向 0、TI 0.1 的合成迁移联调模型。软件流程已验证，多目标可靠性、后期退化与真实精度尚未验收，失败实验保留。以最新报告的限制为准，旧 PPO 优势数字不作为当前结论。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史交接：真实精度未验收（历史档案）",
+      "owner": "洪祖名",
+      "evidence": "docs/decisions/ADR-2026-007（已废止冻结令）"
+    },
+    {
+      "file": "materials/洪祖名/20261007_optimization_handoff/任务说明.md",
+      "line": 49,
+      "markers": [
+        "未验"
+      ],
+      "text": "共完成 12 次训练和 245760 个训练步。26 项相关软件测试通过，并审计全部保存训练记录中的固定风况、禁用通道、执行器限速、终止标记和奖励重建。保存了 576 行冻结测试指标与 59904 行测试轨迹。软件流程验证通过，策略可靠性和真实精度尚未验收。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史交接：真实精度未验收（历史档案）",
+      "owner": "洪祖名",
+      "evidence": "docs/decisions/ADR-2026-007（已废止冻结令）"
+    },
+    {
+      "file": "materials/田铭雨/20261219_方法核查与制造解/T-TMY-04_十五次核时排账单.md",
+      "line": 1,
+      "markers": [
+        "待核"
+      ],
+      "text": "# T-TMY-04 · 15 次核时优先级排账单（待核时到位后按序执行 · 2026-12-19）",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat",
+      "owner": "田铭雨",
+      "evidence": "tools/asme_vv_batch.py 7 例断点续跑+验收门（本机 selftest PASS）"
+    },
+    {
+      "file": "materials/田铭雨/20261219_方法核查与制造解/T-TMY-04_十五次核时排账单.md",
+      "line": 3,
+      "markers": [
+        "待核"
+      ],
+      "text": "> 状态：**排账单就绪，执行待核时**（不阻塞 G1 盲测主线；首期严格限 15 次）。",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat",
+      "owner": "田铭雨",
+      "evidence": "tools/asme_vv_batch.py 7 例断点续跑+验收门（本机 selftest PASS）"
+    },
+    {
+      "file": "materials/田铭雨/20261219_方法核查与制造解/T-TMY-04_十五次核时排账单.md",
+      "line": 11,
+      "markers": [
+        "待核"
+      ],
+      "text": "| Q1 | 1 | **无机组空域通道**：三机位 `U(z), TI(z), k` + 壁面摩擦/压力，查 ABL 漂移 | 通道本身没漂，后面一切才有意义 | 无（最先） | 待核时 |",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat",
+      "owner": "田铭雨",
+      "evidence": "tools/asme_vv_batch.py 7 例断点续跑+验收门（本机 selftest PASS）"
+    },
+    {
+      "file": "materials/田铭雨/20261219_方法核查与制造解/T-TMY-04_十五次核时排账单.md",
+      "line": 12,
+      "markers": [
+        "待核"
+      ],
+      "text": "| Q2 | 1 | **单机核验**：对照推力/功率曲线 + 动量亏损 | 单机对了，串列才有参照 | Q1 过 | 待核时 |",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat",
+      "owner": "田铭雨",
+      "evidence": "tools/asme_vv_batch.py 7 例断点续跑+验收门（本机 selftest PASS）"
+    },
+    {
+      "file": "materials/田铭雨/20261219_方法核查与制造解/T-TMY-04_十五次核时排账单.md",
+      "line": 13,
+      "markers": [
+        "待核"
+      ],
+      "text": "| Q3 | 3 | **三档网格 GCI**（`3D=378 m` 对齐基准；中网格基准 `9 m/s, TI 10%, 上游 0°`；**禁半域对称面**；Celik 2008 报单调性/观测阶/渐近区） | 网格无关性 = 数值误差上界 | Q2 过 | 待核时 |",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat",
+      "owner": "田铭雨",
+      "evidence": "tools/asme_vv_batch.py 7 例断点续跑+验收门（本机 selftest PASS）"
+    },
+    {
+      "file": "materials/田铭雨/20261219_方法核查与制造解/T-TMY-04_十五次核时排账单.md",
+      "line": 14,
+      "markers": [
+        "待核"
+      ],
+      "text": "| Q4 | 2 | 同条件 `±20°` 偏航 | 偏航响应线性/非线性 | Q3 过 | 待核时 |",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat",
+      "owner": "田铭雨",
+      "evidence": "tools/asme_vv_batch.py 7 例断点续跑+验收门（本机 selftest PASS）"
+    },
+    {
+      "file": "materials/田铭雨/20261219_方法核查与制造解/T-TMY-04_十五次核时排账单.md",
+      "line": 15,
+      "markers": [
+        "待核"
+      ],
+      "text": "| Q5 | 4 | `TI 6%/14%` × `0°/+20°` | TI 敏感性（G1 High-TI 对照的前置） | Q3 过 | 待核时 |",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat",
+      "owner": "田铭雨",
+      "evidence": "tools/asme_vv_batch.py 7 例断点续跑+验收门（本机 selftest PASS）"
+    },
+    {
+      "file": "materials/田铭雨/20261219_方法核查与制造解/T-TMY-04_十五次核时排账单.md",
+      "line": 16,
+      "markers": [
+        "待核"
+      ],
+      "text": "| Q6 | 4 | 风向偏 `±6°` × `0°/+20°`（**锁作压力测试**） | 对风偏差鲁棒性 | Q3 过 | 待核时 |",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat",
+      "owner": "田铭雨",
+      "evidence": "tools/asme_vv_batch.py 7 例断点续跑+验收门（本机 selftest PASS）"
+    },
+    {
+      "file": "materials/田铭雨/20261219_方法核查与制造解/T-TMY-04_十五次核时排账单.md",
+      "line": 31,
+      "markers": [
+        "待核"
+      ],
+      "text": "- [ ] 执行与 GCI 报告（待核时，Default-FAIL 保持）",
+      "category": "HANDOFF_COMPUTE",
+      "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat",
+      "owner": "田铭雨",
+      "evidence": "tools/asme_vv_batch.py 7 例断点续跑+验收门（本机 selftest PASS）"
+    },
+    {
+      "file": "materials/袁夫达/20261025_仿真建模数据交接/仿真建模数据交接说明.md",
+      "line": 263,
+      "markers": [
+        "未验"
+      ],
+      "text": "2. **随机划分不等于外推。** 风向覆盖 345°、风速 5–12 m/s，超出该区间不作任何保证；换随机种子或换工况区间均未验证。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史交接：随机划分≠外推、桨距维度未验证",
+      "owner": "袁夫达",
+      "evidence": "不越边界引用"
+    },
+    {
+      "file": "materials/袁夫达/20261025_仿真建模数据交接/仿真建模数据交接说明.md",
+      "line": 323,
+      "markers": [
+        "未验"
+      ],
+      "text": "| 桨距维度 | $C\\_{P}$ 随 $β$ 的形状 | 未验证 | 无 |",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史交接：随机划分≠外推、桨距维度未验证",
+      "owner": "袁夫达",
+      "evidence": "不越边界引用"
+    },
+    {
+      "file": "materials/袁夫达/20261025_仿真建模数据交接/建模与仿真工作总结.md",
+      "line": 263,
+      "markers": [
+        "未验"
+      ],
+      "text": "| 桨距维度 | 功率系数随桨距的变化形状 | 未验证 | 无 |",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史交接：随机划分≠外推、桨距维度未验证",
+      "owner": "袁夫达",
+      "evidence": "不越边界引用"
+    },
+    {
+      "file": "optimization_control/experiments/20261106_nrel_speed_transfer/review_at_engineering.md",
+      "line": 3,
+      "markers": [
+        "待核"
+      ],
+      "text": "2026-11-06。**设计审查完成，已有旧代码直接改低限存在归一化和动作尺度不一致风险，新适配实现待核查。** 本轮已获批范围为基础转速曲线与正常运行上下限的映射／配置适配。旧 Y selected 的2048／0／2048、原 C selected、pitch／yaw网络及forecast来源继续作为固定迁移对象。迁移后的物理轨迹可以改变，旧设置路径的兼容复现才使用旧轨迹等价检查。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史设计审查：实现待核查，正式迁移对照未执行",
+      "owner": "洪祖名",
+      "evidence": "历史审查档"
+    },
+    {
+      "file": "optimization_control/experiments/20261106_nrel_speed_transfer/review_at_engineering.md",
+      "line": 52,
+      "markers": [
+        "待核"
+      ],
+      "text": "本轮只读源代码、冻结元数据和官方PDF，执行上述纯算术。模型／mock查询、环境推进、训练、新风均为0，写入仅本报告，低于16MiB。设计在上述合同下可行，当前状态为“设计审查完成、实现待核查”；实际适配通过后可进行已定7740行对照，无需为本轮获批范围重复请示。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史设计审查：实现待核查，正式迁移对照未执行",
+      "owner": "洪祖名",
+      "evidence": "历史审查档"
+    },
+    {
+      "file": "optimization_control/maddpg_wind_farm/FORECAST_SPEED_FORMAL_PROTOCOL.md",
+      "line": 27,
+      "markers": [
+        "待核"
+      ],
+      "text": "每 job 在 2048/4096/6144/8192 保存完整状态，共 36 份。A 单份 28 MiB，B/C 单份 3 MiB。初态引用或只保存推理权重。五个评估点保留指标和推理快照。新产物硬上限 512 MiB，预估 457.25 MiB。并行 worker 独占 job 目录和预算分片。A 每目录 116 MiB，B/C 每目录 16 MiB，共享证据及分析 68 MiB。实际序列化字节在写入前检查。run 0 三臂在 2048 保存并退出进程，新进程校验完整状态及下一 episode，接着执行 2049 步。完整状态之外的中断保留已占预算，待",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史协议：36 份检查点预算上限说明",
+      "owner": "洪祖名",
+      "evidence": "历史协议"
+    },
+    {
+      "file": "optimization_control/maddpg_wind_farm/NREL_SPEED_PERFORMANCE_REVIEW_20261106.md",
+      "line": 91,
+      "markers": [
+        "待核"
+      ],
+      "text": "[当前软件标签函数（交付范围说明）](../../materials/洪祖名/20261106_optimization_final/README.md)使用入口风形成 `clip(U_inlet/11.4*1.267,.6,1.267)`，其extraction还通过上游尾流影响下游Ueff和功率。新控制基础参考使用各机Ueff。两者假设不同，可以作为待核查的模型内机制，标签函数仍只是未标定的软件假设，不能作真实风机、真实Cp或代理误差的真值。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史审查：两假设不同，列为待核项",
+      "owner": "洪祖名",
+      "evidence": "历史审查档"
+    },
+    {
+      "file": "optimization_control/maddpg_wind_farm/NREL_SPEED_TRANSFER_ENGINEERING_20261106.md",
+      "line": 3,
+      "markers": [
+        "待核"
+      ],
+      "text": "**工程检查通过，正式迁移性能对照尚未执行。** 本轮新增120行PINN输入与40行mock输入，含reset共160行；训练步数、优化器更新、新风生成均为0。独立审查当前仅完成设计审查，仍为“实现待核查”，因此按冻结协议交接工程产物，停在正式对比之前。不能据这些短前缀判断新曲线改善或损害完整回合精度，也不能据此判断是否需要重训。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史工程检查：正式迁移性能对照未执行",
+      "owner": "洪祖名",
+      "evidence": "历史审查档"
+    },
+    {
+      "file": "optimization_control/maddpg_wind_farm/NREL_SPEED_TRANSFER_ENGINEERING_20261106.md",
+      "line": 63,
+      "markers": [
+        "待核"
+      ],
+      "text": "**唯一后续建议：完成这三个私有实现文件及工程证据的独立代码审查，再执行既定六风况冻结迁移对照。** 当前审查路径为 `./optimization_control/maddpg_wind_farm/NREL_SPEED_REVIEW_20261106.md`，仍写“设计审查完成、实现待核查”。依据[冻结协议](NREL_SPEED_TRANSFER_PROTOCOL.md)“正式性能对照须读取当前实现无实质阻断结论”，没有创建允许正式评估的`review_admission.json`。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史工程检查：正式迁移性能对照未执行",
+      "owner": "洪祖名",
+      "evidence": "历史审查档"
+    },
+    {
+      "file": "optimization_control/maddpg_wind_farm/PITCH_ERROR_MEMORY_CANDIDATE.md",
+      "line": 31,
+      "markers": [
+        "待批"
+      ],
+      "text": "## 拟议预算和验收，仍待批准",
+      "category": "HANDOFF_SIGNATURE",
+      "action": "拟议预算和验收待批准（ADR-2026-007 冻结令已于 2026-12-23 废止，改走正常 PR + 人工签字）",
+      "owner": "洪祖名/导师",
+      "evidence": "ADR-2026-007 §5"
+    },
+    {
+      "file": "optimization_control/maddpg_wind_farm/SPEED_MIDGRID_RESULTS.md",
+      "line": 92,
+      "markers": [
+        "待核",
+        "未验"
+      ],
+      "text": "**后续边界：**本轮只验证了追加这一层中幅，不能穷尽所有控制序列或证明speed无可用作用。现证据不支持自动继续加密或启动示范学习；若另行立项，较值得先检查仅基于历史观测的因果风况预测及其闭环决策误差，固定H/决策间隔/网格/执行器做单因素比较，先在开发数据验证，不释放新test。当前代理仍是合成标签软件模型，未验证的物理响应不能靠更多训练解决；yaw继续沿[响应复核清单](PINN_YAW_RESPONSE_QUESTIONS.md)待核查，不擅自更改队友模型。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史实验记录；数字不得外推引用",
+      "owner": "洪祖名",
+      "evidence": "docs/decisions/ADR-2026-007（已废止冻结令，保留科学红线）"
+    },
+    {
+      "file": "optimization_control/maddpg_wind_farm/SPEED_MIDGRID_RESULTS.md",
+      "line": 114,
+      "markers": [
+        "未验"
+      ],
+      "text": "实际合计120785行：正式内部115056、正式外部4644（36reset＋4608transition）、真实预检545、mock540；其中真实代理输入120245。38个scope全部完成，没有恢复/重跑或未验证分片。17点36场外部执行与旧数据复用的8种控制器合计324条指标；本轮新增实际闭环只有4608步，不能把41472行全称为新增仿真或训练。",
+      "category": "FROZEN_ARCHIVE",
+      "action": "历史实验记录；数字不得外推引用",
+      "owner": "洪祖名",
+      "evidence": "docs/decisions/ADR-2026-007（已废止冻结令，保留科学红线）"
+    },
+    {
+      "file": "viz/README.md",
+      "line": 55,
+      "markers": [
+        "待补"
+      ],
+      "text": "| 模型精度 | `model.html` | XGBoost 图源级佐证（仓内复现资产待补） |",
+      "category": "HANDOFF_EXTERNAL",
+      "action": "XGBoost 图源级佐证资产待补（viz 科研封板存档）",
+      "owner": "孙承泽",
+      "evidence": "viz/README.md"
+    }
+  ]
+}

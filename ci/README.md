@@ -14,13 +14,14 @@ python3 ci/repo_quality.py --base origin/main      # 提交前；不带 --base �
 | 根目录只允许 `ROOT_ALLOWED` 里的条目 | `c468ca2` 把 `my-17-skills-complete.zip` 传进根目录 |
 | Office / PDF 文件头必须是真的 | `65fb46f` 网页改名把 2.6 MB 的 docx 截成 2 字节 |
 | PR 里不许有默认提交信息 “Add files via upload” | `main` 上已有 10 次，最近一次 `e110903` |
-| 冻结目录不收新文件、冻结代码不许改（`FREEZES` 表） | `96ade25`、`8136e81` 靠目录内自拟豁免绕过冻结 |
+| 禁止提交绝对路径、越界或断链的 symlink | PR #44 误提交 996 条指向本地绝对路径的 `banks/` 快捷方式，跨机为空、Windows 退化成纯文本 |
+| 禁止第一方文本含隐藏或双向控制字符 | 防范零宽空格、双向覆盖等隐形字符污染代码/JSON/文档/表格（`.csv`）/纯文本（`.txt`）/网页（`.html`/`.css`）等第一方文本 |
 | 读不到文件列表或比对基准时报错 | 旧版 git 一出错就按 0 个文件放行 |
 | 死链、镜像、SHA256、大文件、JSON/Python 语法等 11 项 | 原有规则，未改 |
 
 **已知边界**：有写权限的人仍能在同一个 PR 里改门禁本身。它会出现在 `ci/` 的 diff 里，合并前要看；仓库只有一名 CODEOWNER，暂时没法强制第二人批准。
 
-**解冻**：改 `FREEZES` 表，并在 PR 里附书面确认（[ADR-2026-007 §4](../docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md)）。不认目录里的 `FROZEN.md` 豁免。
+**关于原冻结表（2026-12-23 已废止）**：`FREEZES` 已清空，原 `ADR-2026-007` 冻结令同步废止，改由上述硬质量门禁与固定人工复核签字把关。
 
 ## 激活（一次性，必须由仓库所有者操作）
 
@@ -52,5 +53,5 @@ gh api -X POST repos/sunccchengze/FENGDIAN_2026/rulesets --input ci/ruleset-main
 | `repo_quality.py` | 门禁本体 |
 | `ruleset-main.json` | `main` 的分支保护，可直接导入 |
 | `workflow-drafts/ci.yml` | 门禁工作流，激活后以 `.github/workflows/ci.yml` 为准 |
-| `workflow-drafts/{twin,viz,optimization}-quality.yml` | 三个模块的检查草案，**未激活**；冻结期内代码不改，暂不需要 |
+| `workflow-drafts/{twin,viz,optimization}-quality.yml` | 三个模块的检查草案，**未激活**；按模块需要独立启用 |
 | `qa-gates.yml` | R38 以来的历史草案，不要与 `twin-quality.yml` 同时激活 |

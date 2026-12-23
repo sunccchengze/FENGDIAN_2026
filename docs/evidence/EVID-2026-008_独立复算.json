@@ -1,0 +1,330 @@
+{
+  "provenance": "independent recomputation from sealed predictions and unblind reports",
+  "shortcut": "NONE",
+  "thresholds_pp": {
+    "delta": 1.0,
+    "eps": 2.0
+  },
+  "pairs": [
+    {
+      "pair": "37/42",
+      "g_meas_pp": -2.3015,
+      "g_hat_pp": {
+        "主模型": -0.948251,
+        "cc+gauss": 0.533598,
+        "gauss+jimenez": 6.382908
+      },
+      "prediction_error_pp": 1.353249,
+      "instrument_95pp": {
+        "independent": 1.356662,
+        "worst_case": 2.694969,
+        "fixed_offset": 0.127776
+      },
+      "P_W": [
+        39.435,
+        15.144,
+        28.631,
+        24.674
+      ]
+    },
+    {
+      "pair": "29/34",
+      "g_meas_pp": 4.6404,
+      "g_hat_pp": {
+        "主模型": 13.4233,
+        "pywake_fixed_ti01": 3.755318,
+        "pywake_explicit_ti": 2.825949
+      },
+      "prediction_error_pp": 8.7829,
+      "instrument_95pp": {
+        "independent": 1.430471,
+        "worst_case": 2.82375,
+        "fixed_offset": 0.183916
+      },
+      "P_W": [
+        42.631992148234886,
+        11.047420120571001,
+        30.91083379499824,
+        25.259511179031602
+      ]
+    },
+    {
+      "pair": "52/57",
+      "g_meas_pp": -2.9102,
+      "g_hat_pp": {
+        "主模型": 0.129541,
+        "pywake_fixed_ti01": 4.630187,
+        "pywake_explicit_ti": -3.202033
+      },
+      "prediction_error_pp": 3.039741,
+      "instrument_95pp": {
+        "independent": 1.316187,
+        "worst_case": 2.611536,
+        "fixed_offset": 0.120378
+      },
+      "P_W": [
+        41.72286392737574,
+        15.044154528523697,
+        30.83282091788591,
+        24.282181814435198
+      ]
+    }
+  ],
+  "rules": {
+    "always_0": {
+      "right": "2/3",
+      "mean_gain": 0.0,
+      "acts": {
+        "37/42": "0°",
+        "29/34": "0°",
+        "52/57": "0°"
+      }
+    },
+    "always_30": {
+      "right": "1/3",
+      "mean_gain": -0.190433,
+      "acts": {
+        "37/42": "30°",
+        "29/34": "30°",
+        "52/57": "30°"
+      }
+    },
+    "trust_primary_gain": {
+      "right": "2/3",
+      "mean_gain": 0.576733,
+      "acts": {
+        "37/42": "0°",
+        "29/34": "30°",
+        "52/57": "30°"
+      }
+    },
+    "any_model_gain": {
+      "right": "1/3",
+      "mean_gain": -0.190433,
+      "acts": {
+        "37/42": "30°",
+        "29/34": "30°",
+        "52/57": "30°"
+      }
+    },
+    "disagreement_fallback": {
+      "right": "2/3",
+      "mean_gain": 0.0,
+      "acts": {
+        "37/42": "0°",
+        "29/34": "0°",
+        "52/57": "0°"
+      }
+    },
+    "locked_consensus": {
+      "right": "3/3",
+      "mean_gain": 1.5468,
+      "acts": {
+        "37/42": "0°",
+        "29/34": "30°",
+        "52/57": "0°"
+      }
+    }
+  },
+  "checks": [
+    {
+      "item": "rule always_0 correct",
+      "independently_recomputed": 2.0,
+      "evidence_card": 2.0,
+      "tol": 0,
+      "PASS": true
+    },
+    {
+      "item": "rule always_0 mean realized pp",
+      "independently_recomputed": 0.0,
+      "evidence_card": 0.0,
+      "tol": 0.005,
+      "PASS": true
+    },
+    {
+      "item": "rule always_30 correct",
+      "independently_recomputed": 1.0,
+      "evidence_card": 1.0,
+      "tol": 0,
+      "PASS": true
+    },
+    {
+      "item": "rule always_30 mean realized pp",
+      "independently_recomputed": -0.190433,
+      "evidence_card": -0.19,
+      "tol": 0.005,
+      "PASS": true
+    },
+    {
+      "item": "rule trust_primary_gain correct",
+      "independently_recomputed": 2.0,
+      "evidence_card": 2.0,
+      "tol": 0,
+      "PASS": true
+    },
+    {
+      "item": "rule trust_primary_gain mean realized pp",
+      "independently_recomputed": 0.576733,
+      "evidence_card": 0.58,
+      "tol": 0.005,
+      "PASS": true
+    },
+    {
+      "item": "rule any_model_gain correct",
+      "independently_recomputed": 1.0,
+      "evidence_card": 1.0,
+      "tol": 0,
+      "PASS": true
+    },
+    {
+      "item": "rule any_model_gain mean realized pp",
+      "independently_recomputed": -0.190433,
+      "evidence_card": -0.19,
+      "tol": 0.005,
+      "PASS": true
+    },
+    {
+      "item": "rule disagreement_fallback correct",
+      "independently_recomputed": 2.0,
+      "evidence_card": 2.0,
+      "tol": 0,
+      "PASS": true
+    },
+    {
+      "item": "rule disagreement_fallback mean realized pp",
+      "independently_recomputed": 0.0,
+      "evidence_card": 0.0,
+      "tol": 0.005,
+      "PASS": true
+    },
+    {
+      "item": "rule locked_consensus correct",
+      "independently_recomputed": 3.0,
+      "evidence_card": 3.0,
+      "tol": 0,
+      "PASS": true
+    },
+    {
+      "item": "rule locked_consensus mean realized pp",
+      "independently_recomputed": 1.5468,
+      "evidence_card": 1.55,
+      "tol": 0.005,
+      "PASS": true
+    },
+    {
+      "item": "37/42 g_meas_pp",
+      "independently_recomputed": -2.3015,
+      "evidence_card": -2.3,
+      "tol": 0.005,
+      "PASS": true
+    },
+    {
+      "item": "37/42 instrument independent 95pp",
+      "independently_recomputed": 1.356662,
+      "evidence_card": 1.36,
+      "tol": 0.01,
+      "PASS": true
+    },
+    {
+      "item": "37/42 instrument worst 95pp",
+      "independently_recomputed": 2.694969,
+      "evidence_card": 2.69,
+      "tol": 0.01,
+      "PASS": true
+    },
+    {
+      "item": "37/42 instrument fixed offset 95pp",
+      "independently_recomputed": 0.127776,
+      "evidence_card": 0.13,
+      "tol": 0.01,
+      "PASS": true
+    },
+    {
+      "item": "29/34 g_meas_pp",
+      "independently_recomputed": 4.6404,
+      "evidence_card": 4.64,
+      "tol": 0.005,
+      "PASS": true
+    },
+    {
+      "item": "29/34 instrument independent 95pp",
+      "independently_recomputed": 1.430471,
+      "evidence_card": 1.43,
+      "tol": 0.01,
+      "PASS": true
+    },
+    {
+      "item": "29/34 instrument worst 95pp",
+      "independently_recomputed": 2.82375,
+      "evidence_card": 2.82,
+      "tol": 0.01,
+      "PASS": true
+    },
+    {
+      "item": "29/34 instrument fixed offset 95pp",
+      "independently_recomputed": 0.183916,
+      "evidence_card": 0.18,
+      "tol": 0.01,
+      "PASS": true
+    },
+    {
+      "item": "52/57 g_meas_pp",
+      "independently_recomputed": -2.9102,
+      "evidence_card": -2.91,
+      "tol": 0.005,
+      "PASS": true
+    },
+    {
+      "item": "52/57 instrument independent 95pp",
+      "independently_recomputed": 1.316187,
+      "evidence_card": 1.32,
+      "tol": 0.01,
+      "PASS": true
+    },
+    {
+      "item": "52/57 instrument worst 95pp",
+      "independently_recomputed": 2.611536,
+      "evidence_card": 2.61,
+      "tol": 0.01,
+      "PASS": true
+    },
+    {
+      "item": "52/57 instrument fixed offset 95pp",
+      "independently_recomputed": 0.120378,
+      "evidence_card": 0.12,
+      "tol": 0.01,
+      "PASS": true
+    },
+    {
+      "item": "max |g_hat - g_meas| pp",
+      "independently_recomputed": 8.7829,
+      "evidence_card": 8.78,
+      "tol": 0.005,
+      "PASS": true
+    },
+    {
+      "item": "threshold DELTA",
+      "independently_recomputed": 1.0,
+      "evidence_card": 1.0,
+      "tol": 0,
+      "PASS": true
+    },
+    {
+      "item": "threshold EPS",
+      "independently_recomputed": 2.0,
+      "evidence_card": 2.0,
+      "tol": 0,
+      "PASS": true
+    },
+    {
+      "item": "card states 3/3 locked rule",
+      "independently_recomputed": 1.0,
+      "evidence_card": 1.0,
+      "tol": 0,
+      "PASS": true
+    }
+  ],
+  "all_pass": true,
+  "verdict": "PASS",
+  "boundary": "Instrument error is computed from WES Table 1 D_Q/D_OMEGA; ±2.00 pp envelope is a pre-registered sensitivity scenario, not a Table 1 value."
+}

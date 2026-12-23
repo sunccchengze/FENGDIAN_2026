@@ -1,0 +1,183 @@
+{
+  "probe": {
+    "executables": {
+      "fluent": null,
+      "fluent2d": null,
+      "ansys": null,
+      "blockMesh": null,
+      "simpleFoam": null,
+      "pimpleFoam": null,
+      "snappyHexMesh": null,
+      "gmsh": null,
+      "elmerSolver": null,
+      "code_saturne": null,
+      "mpirun": null,
+      "gcc": "/usr/bin/gcc",
+      "g++": "/usr/bin/g++"
+    },
+    "python_libraries": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "torch": "2.13.0+cu130",
+      "floris": "4.6.6",
+      "py_wake": "2.6.20",
+      "netCDF4": "1.7.6",
+      "h5py": "ABSENT (ModuleNotFoundError)",
+      "openpyxl": "3.1.5",
+      "tensorflow": "ABSENT (ModuleNotFoundError)"
+    },
+    "openfoam_dirs": [],
+    "conclusion": "无商业 Fluent 授权、无 OpenFOAM / gmsh / SU2 / Code_Saturne 求解器；本机可跑 FLORIS 4.6.6、py_wake 2.6.20、GCI 制造解校验与误差传播模型。"
+  },
+  "provenance": {
+    "cfd": "materials/田铭雨/20261024_三机串列双模型对比/{k-omega,k-epsilon}_data/power_thrust.csv",
+    "floris": "docs/research/oracle/floris_baseline_3d_v1.csv (FLORIS 4.6.6, 9 m/s, TI 10%, 3D=378 m)",
+    "thrust_reference": "NREL_Reference_5MW_126.csv @9 m/s: 485.21 kN, Ct 0.7858"
+  },
+  "anchors": {
+    "floris_P1_electrical_kW": 2496.43,
+    "eta_gen": 0.944,
+    "floris_P1_mechanical_kW": 2644.5233050847455,
+    "T_ref_kN": 485.21,
+    "Ct_ref": 0.7859,
+    "one_d_momentum_u_disk_m_s": 6.582192354226669,
+    "one_d_momentum_T_times_u_kW": 3193.7455521943225,
+    "power_proxy_overestimate_pct": 20.768289167789234,
+    "mechanical_equiv_u_disk_m_s": 5.450265462551773,
+    "blockage_ratio": 0.10823768439321084,
+    "domain_m": [
+      384,
+      300
+    ],
+    "rotor_area_m2": 12468.981242097889
+  },
+  "decomposition": [
+    {
+      "model": "SST k-omega",
+      "thrust_kN": 387.9621681395945,
+      "u_disk_m_s": 6.148623236964745,
+      "power_proxy_kW": 2385.433202086334,
+      "ti_rotor_pct": 4.636393111221157,
+      "old_power_gap_pct": -4.446221120306437,
+      "same_caliber_power_gap_pct": -9.797232737569272,
+      "thrust_gap_pct": -20.042421190908165,
+      "thrust_ratio": 0.7995757880909183,
+      "u_disk_ratio_vs_mech_equiv": 1.1281327999913617,
+      "log_power_decomp": {
+        "thrust": -0.22367395684070657,
+        "disk_speed": 0.12056387663497291
+      },
+      "power_proxy_identity_residual_W": 0.0,
+      "power_proxy_vs_mech_1d_pct": -25.309228205503796
+    },
+    {
+      "model": "Realizable k-epsilon",
+      "thrust_kN": 378.6597204001066,
+      "u_disk_m_s": 6.131153205480259,
+      "power_proxy_kW": 2321.6207585173725,
+      "ti_rotor_pct": 3.549579780457256,
+      "old_power_gap_pct": -7.002369042297496,
+      "same_caliber_power_gap_pct": -12.21023637592883,
+      "thrust_gap_pct": -21.959621524678674,
+      "thrust_ratio": 0.7804037847532133,
+      "u_disk_ratio_vs_mech_equiv": 1.124927445755954,
+      "log_power_decomp": {
+        "thrust": -0.2479438204842884,
+        "disk_speed": 0.11771854091526807
+      },
+      "power_proxy_identity_residual_W": 0.0,
+      "power_proxy_vs_mech_1d_pct": -27.307272274015084
+    }
+  ],
+  "floris_TI_sensitivity": {
+    "TI=3.55%": {
+      "T1_kN": 486.1573850512104,
+      "Ct1": 0.7858774075708563,
+      "P1_kW": 2496.4278618357675
+    },
+    "TI=4.64%": {
+      "T1_kN": 486.1573850512104,
+      "Ct1": 0.7858774075708563,
+      "P1_kW": 2496.4278618357675
+    },
+    "TI=10.00%": {
+      "T1_kN": 486.1573850512104,
+      "Ct1": 0.7858774075708563,
+      "P1_kW": 2496.4278618357675
+    }
+  },
+  "floris_U_sensitivity": {
+    "U=8.00": {
+      "T1_kN": 384.7470855364921,
+      "Ct1": 0.7871514505701454,
+      "P1_kW": 1753.954459179171
+    },
+    "U=8.25": {
+      "T1_kN": 409.0080121135121,
+      "Ct1": 0.7868407683566183,
+      "P1_kW": 1937.7312663462922
+    },
+    "U=8.50": {
+      "T1_kN": 433.9947663681224,
+      "Ct1": 0.7865196480946977,
+      "P1_kW": 2123.963464842784
+    },
+    "U=8.75": {
+      "T1_kN": 459.71153057352745,
+      "Ct1": 0.786198527832777,
+      "P1_kW": 2310.1956633392765
+    },
+    "U=9.00": {
+      "T1_kN": 486.1573850512104,
+      "Ct1": 0.7858774075708563,
+      "P1_kW": 2496.4278618357675
+    }
+  },
+  "floris_U_reproducing_CFD_thrust_m_s": {
+    "k_omega": 8.03,
+    "k_epsilon": 7.9399999999999995
+  },
+  "disk_plane": {
+    "k_omega": {
+      "points": 648,
+      "r_min_m": 10.0,
+      "r_max_m": 61.0,
+      "u_min_m_s": -28.253824827277352,
+      "u_median_m_s": 8.085460017306522,
+      "u_max_m_s": 44.630894206180685,
+      "fraction_r_gt_63m": 0.0,
+      "fraction_u_negative": 0.21604938271604937,
+      "ti_mean": 0.046363931112211564
+    },
+    "k_epsilon": {
+      "points": 648,
+      "r_min_m": 10.0,
+      "r_max_m": 61.0,
+      "u_min_m_s": -28.22288418555139,
+      "u_median_m_s": 8.11541612040924,
+      "u_max_m_s": 44.45787758618996,
+      "fraction_r_gt_63m": 0.0,
+      "fraction_u_negative": 0.21450617283950618,
+      "ti_mean": 0.035495797804572564
+    }
+  },
+  "gci_manufactured_selftest": {
+    "r21": 1.3971494255411432,
+    "r32": 1.3005914468513868,
+    "p": 1.9999999999996867,
+    "phi_ext": 99.99999999999959,
+    "gci_fine": 2.269246706810616,
+    "R": 0.7052566866589053,
+    "kind": "单调",
+    "verdict": "PASS(严格 <3%)"
+  },
+  "asme_uncertainty_budget": {
+    "u_num": "不可用：本机无 3 档网格实算；协议要求 GCI_fine，未算不得填数",
+    "u_input": "FLORIS 敏感度：U ±1% → T 约 ±3%；TI 从 10% 降到转子面 4.6%/3.5% 使 FLORIS T1 仅变化 <1%（见 floris_TI_sensitivity）",
+    "u_D": "NREL-5MW 为虚拟机组，无实测 D；确认需公开风洞实测（NTNU Blind Test 2）",
+    "comparison_error": "E = S − D 不可计算（D 缺失），当前只能做模型间比较"
+  },
+  "limits": "全部拆解为后处理/SURROGATE 分析；未运行任何新的 CFD 算例，不改 physical_validation: false。"
+}

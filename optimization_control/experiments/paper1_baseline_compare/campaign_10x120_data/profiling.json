@@ -1,0 +1,13 @@
+{
+  "cases": 120,
+  "reference_evaluate_cases_s": 11.11752986800002,
+  "fast_evaluate_s": 9.920889404999798,
+  "speedup": 1.1206182645678073,
+  "max_abs_rmse_diff_w": 0.0,
+  "profile_hotspots": {
+    "MADDPG.update": "73.1% cumtime",
+    "MADDPGFarmEnv.step": "19.2% cumtime",
+    "cProfile_source": "/tmp/prof2.py 1024-step sample"
+  },
+  "note": "fast_evaluate reuses one env + one controller and computes identical metrics"
+}
