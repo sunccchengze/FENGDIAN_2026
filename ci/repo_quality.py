@@ -73,7 +73,10 @@ FREEZES = ()
 WEB_UPLOAD_MESSAGE = "Add files via upload"  # GitHub 网页上传的默认提交信息
 OFFICE_SIGNATURES = {".docx": b"PK\x03\x04", ".pptx": b"PK\x03\x04", ".xlsx": b"PK\x03\x04", ".pdf": b"%PDF"}
 WINDOWS_DRIVE_RE = re.compile(r"^[A-Za-z]:")
-HIDDEN_TEXT_SUFFIXES = {".md", ".py", ".json", ".tex", ".yml", ".yaml", ".sh", ".bat", ".ts", ".js", ".mjs"}
+HIDDEN_TEXT_SUFFIXES = {
+    ".md", ".py", ".json", ".tex", ".yml", ".yaml", ".sh", ".bat",
+    ".ts", ".js", ".mjs", ".mts", ".tsx", ".csv", ".txt", ".html", ".css", ".toml", ".cfg", ".ini",
+}
 HIDDEN_TEXT_EXCLUDE_PREFIXES = ("skills/", "viz/site/assets/vendor/")
 HIDDEN_CONTROL_CODEPOINTS = (
     set(range(0x200B, 0x2010))
@@ -81,6 +84,7 @@ HIDDEN_CONTROL_CODEPOINTS = (
     | set(range(0x2066, 0x206A))
     | {0x00AD, 0x061C, 0x2028, 0x2029}
 )
+HIDDEN_FAST_RE = re.compile(r"[\u00ad\u061c\u200b-\u200f\u2028\u2029\u202a-\u202e\u2066-\u206a\ufeff]")
 
 REQUIRED_PATHS = [
     "README.md",
@@ -463,10 +467,19 @@ def check_text_hygiene(files: list[Path], errors: list[str], warnings: list[str]
             continue
         if suffix in {".md", ".py"} and "\ufffd" in text:
             warnings.append(f"{relative}: contains U+FFFD replacement character(s)")
+        if not HIDDEN_FAST_RE.search(text):
+            continue
         for lineno, line in enumerate(text.splitlines(), 1):
+            if not HIDDEN_FAST_RE.search(line):
+                continue
             for col, ch in enumerate(line, 1):
                 cp = ord(ch)
                 is_mid_bom = cp == 0xFEFF and not (lineno == 1 and col == 1)
+                if cp == 0x200D and suffix == ".html":
+                    prev_cp = ord(line[col - 2]) if col >= 2 else 0
+                    next_cp = ord(line[col]) if col < len(line) else 0
+                    if prev_cp >= 0x1F000 or next_cp >= 0x1F000:
+                        continue
                 if cp in HIDDEN_CONTROL_CODEPOINTS or is_mid_bom:
                     errors.append(f"{relative}:{lineno}:{col}: forbidden hidden/bidirectional Unicode U+{cp:04X}")
                     break

@@ -7,7 +7,7 @@
 
 ---
 
-## 一句话现状（2026-12-22）
+## 一句话现状（2026-12-23）
 
 > **G1 风洞盲测三对全部开盲：模型幅值不准（2 个 HOLD、1 个 NO-GO），但开盲前锁定的回退规则 3 次都选对。主创新定为“什么时候信模型、什么时候退回安全动作”。物理精度仍未建立。**
 
@@ -20,7 +20,7 @@
 | **R1 六条口径撤回（R-1..R-6）** | ✅ 内部底稿固化、**不送签**；对外一律改用「发现了新的X/更好在Y」演进表述，绝不说原申报书错 | [`docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md`](docs/project/2026-12-19_申报书变更申请草稿_六条口径撤回.md) + [`docs/defense/2026-12-19_答辩口径_较申报书演进框架.md`](docs/defense/2026-12-19_答辩口径_较申报书演进框架.md) |
 | **ADR-2026-007 冻结令（已废止）** | 2026-12-23 **已废止全部冻结条款**（`FREEZES = ()`），改为硬质量门禁（禁绝对路径/断链 symlink、禁隐藏/双向控制字符）+ 固定人工复核签字窗口；既有统计口径更正与禁止过度宣称红线保留 | [`docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md`](docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md) |
 | **py_wake `ti_consumed: false`** | ⚠ 限制：site TI 三档场功率**完全不变**（TI 不进模型）——跨 TI 对照必须走 wake 模型参数/显式 TI 通道，禁止拿 site TI 当结论 | [`materials/袁夫达/20261219_G1同开关对照/T-YFD-01_GCH同开关对照与pywake_TI核查报告.md`](materials/袁夫达/20261219_G1同开关对照/T-YFD-01_GCH同开关对照与pywake_TI核查报告.md) |
-| **G1 风洞盲测** | ✅ 数据门 I1 已 **PASS**（单位与标定已用论文 Table 1 逐项核对）。三对已开盲：37/42 **HOLD**、29/34 **NO-GO**、52/57 **HOLD**；裁决针对幅值，不翻案。锁定的回退规则 3/3 选对，但只有 2 个独立工况。原始 `.nc` **永不入 Git，不用 LFS**；封存件注明 FLORIS 4.7 不含名为 GCH 的模型，不得称为 GCH 结果。 | [`EVID-2026-008`](docs/evidence/EVID-2026-008_G1盲测_回退规则决策记分卡.md) + [`三对合拢审计`](docs/audits/2026_12_20_g1_r2_3pair_summary.md) + [`g1_data_gate.json`](materials/袁夫达/20261219_G1模型/g1_data_gate.json) |
+| **G1 风洞盲测** | ✅ 数据门 I1 已 **PASS**（单位与部分标定已核对论文正文：`D_OMEGA_REL=0.002` 全文证实，`D_Q=0.005` 仍待 Table 1 XLSX 原件核对）。三对已开盲：37/42 **HOLD**、29/34 **NO-GO**、52/57 **HOLD**；裁决针对幅值，不翻案。锁定的回退规则 3/3 选对，但只有 2 个独立工况。原始 `.nc` **永不入 Git，不用 LFS**；封存件注明 FLORIS 4.7 不含名为 GCH 的模型，不得称为 GCH 结果。 | [`EVID-2026-008`](docs/evidence/EVID-2026-008_G1盲测_回退规则决策记分卡.md) + [`三对合拢审计`](docs/audits/2026_12_20_g1_r2_3pair_summary.md) + [`g1_data_gate.json`](materials/袁夫达/20261219_G1模型/g1_data_gate.json) |
 
 **当前主线：五人清零验收清单**（[`docs/audits/2026-12-17_全量清零验收清单.md`](docs/audits/2026-12-17_全量清零验收清单.md)，Default-FAIL、逐项证据）；答辩材料按 [`ADR-2026-006`](docs/decisions/ADR-2026-006-统一基准间距3D与主线口径.md) 转为存档参考。统一基准间距：**3D = 378 m**（全项目所有 Fluent/FLORIS/PINN/图件一律同口径）。
 
@@ -147,7 +147,7 @@
 
 **本项目当前没有一条"实测"级别的风场数据。** 所有功率与尾流结论的最上游都是 FLORIS（工程尾流模型），再往上一层的 Fluent 结果尚未达到可用精度。
 
-**审查提交（2026-12-20）**：`96ade25`（分支 `arena/c0d54a97-fengdian-2026`，基线 `3538813`）。
+**`twin/` 历史审查基线（2026-12-20）**：`96ade25`（分支 `arena/c0d54a97-fengdian-2026`，基线 `3538813`）。
 Node v22.22.3；`twin` 自检 **277/0**（3×3）、**274/0**（`TWIN_LAYOUT=1x3`）；`oxlint` **0 警告 0 错误**；`vite build` 通过。
 16 条审查的逐条处置与证据见 `twin/ACCEPTANCE_TWIN_V2.md`，八张验收截图见 `twin/docs/evidence_v2/`。
 **没有实测数据这一条没有变**：截图里的功率仍是浏览器端 GCH 代理模型输出，`physical_validation: false`。

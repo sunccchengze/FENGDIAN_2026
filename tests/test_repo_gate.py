@@ -99,11 +99,14 @@ class TreeChecks(TempRepo):
     def test_hidden_and_bidi_unicode_are_rejected(self):
         bad_py = self.write("tools/bad.py", "x = 'ok\u202ehidden'\n".encode("utf-8"))
         bad_md = self.write("docs/bad.md", "zero\u200bwidth\n".encode("utf-8"))
+        bad_csv = self.write("docs/bad.csv", "a,b\n1,\u2066bad\n".encode("utf-8"))
+        bad_html = self.write("docs/bad.html", "<p>text\u202ehidden</p>\n".encode("utf-8"))
         bad_bom = self.write("docs/midbom.md", "line1\n\ufeffline2\n".encode("utf-8"))
         good = self.write("docs/good.md", "\ufeffnormal bom at start\n".encode("utf-8"))
+        good_html_emoji = self.write("docs/emoji.html", "<p>\U0001f468\u200d\U0001f52c</p>\n".encode("utf-8"))
         errors, warnings = [], []
-        rq.check_text_hygiene([bad_py, bad_md, bad_bom, good], errors, warnings)
-        self.assertEqual(len(errors), 3, errors)
+        rq.check_text_hygiene([bad_py, bad_md, bad_csv, bad_html, bad_bom, good, good_html_emoji], errors, warnings)
+        self.assertEqual(len(errors), 5, errors)
 
 
 class PullRequestChecks(TempRepo):
