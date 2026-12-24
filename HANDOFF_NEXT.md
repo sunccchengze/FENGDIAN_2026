@@ -15,6 +15,15 @@
 
 > **新接手的 agent：先读 §0「30 分钟上手路径」与 §1「现状快照」，再读本页顶部的 ⚠ 声明，然后才往下看技术交接。** 本文件下半部分（R39/R40 技术交接、红线、九条门槛）**仍然有效、未废止**，但里面的实测数字是 2026-09-17 的，动 `twin/` 之前必须重跑 `npm run verify` 取当前值。
 
+## ★ 2026-12-24 · 今晚新增：共形回退理论核 + FLORIS 后端（最新，与下文冲突时以本段为准）
+
+按用户“先搬最轻、最提创新点的两个库（MAPIE + wfcrl-env 模式）”指令连夜完成，**全部代理层、两张证据卡均待人工复核签字，签字前不得进对外材料**：
+
+1. **回退规则获得分布无关理论核**（[EVID-2026-013](docs/evidence/EVID-2026-013_共形预测回退规则理论升级.md)）：纯标准库 split conformal 实现 `optimization_control/trust/conformal_fallback.py`，与 **MAPIE 1.6.0 同数据区间端点差 0 kW**；样本量定律 α ≥ 1/(n+1) ⇒ **G1 三对最高 75% 置信、90% 需 ≥9 对**（“3 对太薄”从此可计算）；33 来流决策表上共形下界规则 11/11 覆盖、假信任 0（点规则同 0）；OOD 漂移两道闸（带标签残差 KS + 无标签特征 KS）回退 **12/12**、ID 不误报；诚实阴性结果同报：A 组 ID 覆盖 0.80（二项 p=0.133 相容；行级 KS 0.017 是同来流聚类假象，聚类后 0.319）、B 组学习代理区间宽 7776/10607 kW 覆盖系虚高，**小样本学习代理不如直接用 GCH（q=566 vs ≥3888 kW）**。复现：`python3 docs/research/scripts/conformal_fallback_demo.py && python3 -m unittest tests.test_conformal_fallback`。
+2. **控制栈拿到 FLORIS 4.6.6 后端**（[EVID-2026-014](docs/evidence/EVID-2026-014_FLORIS后端Plant与mock缺口量化.md)）：`optimization_control/environments/floris_quasi_static_plant.py` 同时注入 PPO 栈（`PlantModel`）与 MADDPG 栈（`make_floris_predictor`，走 `plant.kind: pinn` factory 通道），权威 oracle 15 点回归最大差 **0.004468 kW**、两栈同工况 **0 W** 同数、版本守卫拒绝非 4.6.6；偏航通道语义正确（T01−30°@9m/s 场 +88.19 kW/+2.47%）；**mock 缺口量化：同工况 +91.12%（5 风速最优口径）、PPO 单机 −63.02%、MADDPG 三机 +16.88%，方向不固定**——“只在 mock 上验证”的偏离第一次有带口径的数字。配置草案 `optimization_control/maddpg_wind_farm/configs/floris_gch_466.yaml`（8 项 workflow 防误配检查全过）。**注意：本卡不复核 EVID-2026-010（10×120 仍只在 mock 上），FLORIS 后端是复核的前置**；`yaw_only` 边界（pitch/转速不进模型）；完整训练需 floris 与冻结 torch 栈同环境——三环境互斥口径未改，合并与否待评审。复现：`python3 docs/research/scripts/floris_backend_check.py && python3 -m unittest tests.test_floris_plant`。
+3. **开源资源对接清单与上游坑位**（PyWake→GitLab、NREL→NatLabRockies、4.7 禁混）见 [`docs/research/2026-12-24_开源资源对接_短板补齐进展.md`](docs/research/2026-12-24_开源资源对接_短板补齐进展.md)；OpenWindSCADA/OpenOA/ROSCO/OFF/WindGym/DeepXDE/AMR-Wind 排队待办与分工建议在该文 §2。
+4. 新增测试 28 例（共形 20 纯 stdlib、FLORIS 8 在 CI 裸环境自动 skip），全仓 `python3 -m unittest discover -s tests` 58/58 OK、`python3 ci/repo_quality.py --base origin/main` 0 error / 0 warning（本批提交时点）。
+
 ## ★ 2026-12-22 / 12-23 · 最新状态（先读这段，与下文冲突时以本段为准）
 
 1. **G1 盲测已全部开盲**，不再是“数据门 FAIL、禁止开盲”。裁决 HOLD / NO-GO / HOLD，不翻案；锁定的回退规则 3/3、平均实得 +1.55 pp；`python3 tools/recompute_evid008.py` 自动复算 **28/28 PASS**（`docs/evidence/EVID-2026-008_独立复算.json`）。见 [EVID-2026-008](docs/evidence/EVID-2026-008_G1盲测_回退规则决策记分卡.md)。

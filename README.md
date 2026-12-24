@@ -7,9 +7,11 @@
 
 ---
 
-## 一句话现状（2026-12-23）
+## 一句话现状（2026-12-24）
 
 > **G1 风洞盲测三对全部开盲：模型幅值不准（2 个 HOLD、1 个 NO-GO），但开盲前锁定的回退规则 3 次都选对。主创新定为“什么时候信模型、什么时候退回安全动作”。物理精度仍未建立。**
+>
+> **2026-12-24 增量（均待人工复核签字）**：回退规则有了**共形预测理论核**——纯标准库实现与 MAPIE 1.6.0 同数据区间端点差 0 kW、样本量定律给出“G1 三对最高 75% 置信、90% 需 ≥9 对”（[EVID-2026-013](docs/evidence/EVID-2026-013_共形预测回退规则理论升级.md)）；控制栈有了 **FLORIS 4.6.6 后端**——权威 oracle 15 点回归最大差 0.004468 kW、mock 同工况缺口 +91.12%（方向不固定）（[EVID-2026-014](docs/evidence/EVID-2026-014_FLORIS后端Plant与mock缺口量化.md)）。开源资源对接清单见 [`docs/research/2026-12-24_开源资源对接_短板补齐进展.md`](docs/research/2026-12-24_开源资源对接_短板补齐进展.md)。
 
 五个模块都能跑、能对上接口、能演示；但作为训练标签的高保真流场还不够准（CFD 网格解析不了串列尾流，且 2026-11-15 过期包的盘面取样口径已被判否，见 [`EVID-2026-006`](docs/evidence/EVID-2026-006_盘面取样双法复核.md)），所以所有精度类结论**只能叫"合成标签下的工程近似"**，不能叫物理验证。
 
@@ -117,7 +119,9 @@
 | PINN 物理精度 | `physical_validation: false` | ❌ **不能说** |
 | 优化控制链路 | 跑通，相对初始策略 +58.5% | ✅ 能说 |
 | 控制与传统 PI 的公平对照 | **仅在仓库内置简化准静态模拟程序 `coupled_integration_mock` 上**跑通 10 独立种子 × 120 风（非 PINN、非 CFD、非风洞；对手为 `tune_baselines()` **预注册网格整定**的 PI `kp=1.0, ki=0.32` / P `kp=3.0`；指标为功率跟踪 **RMSE，越低越好**）：RL 515.14 vs 整定 PI 686.09 kW，在该简化模拟对象上跟踪误差低 170.96 kW（**−24.92%**），按 10 种子配对 `p_seed = 0.009766`、双因素重抽样 95% CI [−259.07, −75.20] kW、**9/10 种子 RL 更好**（仅 seed 1003 PI 更好 +102.44 kW；严禁把 120 条风当独立样本引用按风 p 值）。S1–S3 未触发、已移除 S4 硬编码开关并记入偏离记录；敏感性为 1 组基准 + 4 组有效扰动 + 1 组近空对照 `yaw_1.5`，其中 `pitch_decay=0.17` CI 跨 0（p=0.1055）；人工审稿人/签字栏仍为空（[`EVID-2026-010`](docs/evidence/EVID-2026-010_10种子120风公平对照与放弃RL判据裁决.md)） | ⚠ 只能表述为「在这个简化模拟对象（`coupled_integration_mock`）上，跟踪误差低了 24.92%」，**不得**宣称“RL 优于传统控制器”或推广到真实风场 |
+| 控制对象 FLORIS 4.6.6 后端 | PPO/MADDPG 两套栈均可注入 FLORIS 后端（`yaw_only` 边界）：权威 oracle 15 点回归最大差 **0.004468 kW**、两栈同工况 0 W 同数、10 步冒烟全有限；**mock 缺口量化：同工况 +91.12%（5 风速最优口径）、PPO 单机 −63.02%、MADDPG 三机 +16.88%，方向不固定 −63%~+91%**（[`EVID-2026-014`](docs/evidence/EVID-2026-014_FLORIS后端Plant与mock缺口量化.md)，**待人工复核签字**） | ⚠ 能说“控制回路已具备与权威基线一致的 FLORIS 后端”；❌ **不能说“控制已在 FLORIS 上完成复核”**（EVID-2026-010 的 10×120 仍在 mock 上），yaw_only 后端下的变桨/转速收益一律不能说 |
 | 回退规则选对偏航动作 | 风洞 3 对 3/3，平均实得 +1.55 pp，一律对风为 0；自动复算 28/28 PASS（[`EVID-2026-008_独立复算.json`](docs/evidence/EVID-2026-008_独立复算.json)）；Table 1 原表 `wes-11-4005-2026-t01.xlsx` 与 DOI 已逐项核实（[`EVID-2026-012`](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)） | ⚠ 必须同句带“3 对、2 个独立工况、1.1 m 风洞模型机组” |
+| 回退规则理论核（共形预测） | 纯标准库 split conformal 实现与 **MAPIE 1.6.0 同数据区间端点差 0 kW**；样本量定律 α ≥ 1/(n+1) ⇒ 90% 区间 ≥9 对、**G1 三对最高 75% 置信**；33 来流决策表共形下界 11/11 覆盖、假信任 0；OOD 漂移两道闸回退 12/12、ID 不误报；阴性结果同报（A 组 ID 覆盖 0.80 二项 p=0.133；B 组学习代理区间宽 7776/10607 kW 覆盖系虚高）（[`EVID-2026-013`](docs/evidence/EVID-2026-013_共形预测回退规则理论升级.md)，**待人工复核签字**） | ⚠ 只能说“回退规则有了分布无关理论核与可复算实现”，必须同句带“代理层、待签字、三对盲测最高 75% 置信” |
 | 数字孪生界面演示 | 七步流程可跑，可切换 1×3 / 3×3 | ✅ 能说 |
 | 实时控制 / 毫秒级 | 只是界面内单次求解亚秒级 | ❌ **不能说** |
 
@@ -177,3 +181,5 @@ Node v22.22.3；`twin` 自检 **277/0**（3×3）、**274/0**（`TWIN_LAYOUT=1x3
 答辩（2026-10-24，14 页 / 7 分钟）已完成，大纲与素材转为存档参考；物理瓶颈不变——**CFD 网格与取样口径**，它仍是整条链上唯一的物理卡点。
 
 **2026-12-22 / 12-23 四战线升级与治理更新**：① `coupled_integration_mock` 简化模拟对象 10×120 公平对照与敏感性（1 基准 + 4 有效扰动 + `yaw_1.5` 近空对照）已完成并移除 S4 硬编码开关（EVID-2026-010，待人工复核签字）；② CFD 偏差同口径拆解（k-ω +12.81% / k-ε +12.49% 区分，`485.21` vs `486.157 kN` 分列）+ 7 次 ASME V&V 批处理脚本（EVID-2026-011，`tools/asme_vv_batch.{py,bat,sh}`）；③ EVID-2026-008 自动复算 + Table 1/DOI 复核（EVID-2026-012）+ 全仓遗留标记机读清单；④ 废止 `ADR-2026-007` 冻结令并上线 symlink 与控制字符硬门禁、两阶段自动自查与 Default-FAIL 台账。一键核验：`python3 tools/recompute_evid008.py && python3 tools/audit_pending_markers.py && python3 ci/repo_quality.py --base origin/main && python3 -m unittest discover -s tests`。
+
+**2026-12-24 开源对接批次（两张证据卡均待人工复核签字）**：① MAPIE 共形回退理论核——`optimization_control/trust/conformal_fallback.py` + `docs/research/scripts/conformal_fallback_demo.py`（EVID-2026-013）；② wfcrl-env 模式 FLORIS 4.6.6 后端——`optimization_control/environments/floris_quasi_static_plant.py` + `configs/floris_gch_466.yaml` + `docs/research/scripts/floris_backend_check.py`（EVID-2026-014）。其余资源（OpenWindSCADA/OpenOA/ROSCO/OFF/WindGym/DeepXDE/AMR-Wind）排队与分工见 [`docs/research/2026-12-24_开源资源对接_短板补齐进展.md`](docs/research/2026-12-24_开源资源对接_短板补齐进展.md)。追加核验：`python3 docs/research/scripts/conformal_fallback_demo.py && python3 docs/research/scripts/floris_backend_check.py`。
