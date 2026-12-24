@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "title": "EVID-2026-014 FLORIS 后端 Plant 复算",
+    "floris_version": "4.6.6",
+    "numpy": "2.4.6",
+    "inputs": {
+      "oracle_csv": "docs/research/oracle/floris_baseline_3d_v1.csv",
+      "v0_yaml": "optimization_control/ppo_single_turbine/configs/quasi_static_v0.yaml",
+      "floris_cfg": "optimization_control/maddpg_wind_farm/configs/floris_gch_466.yaml",
+      "default_cfg": "optimization_control/maddpg_wind_farm/configs/default.yaml"
+    },
+    "data_label": "代理（FLORIS 4.6.6 GCH；无实测风场数据）",
+    "boundary": "yaw_only：pitch/转速通道不进 FLORIS 功率计算；单机与三机均为准静态"
+  },
+  "oracle_regression": {
+    "n": 5,
+    "max_abs_diff_kW": 0.004467773437454525,
+    "tolerance_kW": 0.011,
+    "pass_": true,
+    "detail": [
+      {
+        "case_id": "floris3d_7ms_TI10",
+        "got_kW": [
+          1176.8257,
+          200.8712,
+          224.2924
+        ],
+        "want_kW": [
+          1176.83,
+          200.87,
+          224.29
+        ],
+        "max_abs_diff_kW": 0.004316
+      },
+      {
+        "case_id": "floris3d_8ms_TI10",
+        "got_kW": [
+          1753.9545,
+          367.037,
+          340.6766
+        ],
+        "want_kW": [
+          1753.95,
+          367.04,
+          340.68
+        ],
+        "max_abs_diff_kW": 0.004468
+      },
+      {
+        "case_id": "floris3d_8.5ms_TI10",
+        "got_kW": [
+          2123.9634,
+          451.4985,
+          411.916
+        ],
+        "want_kW": [
+          2123.96,
+          451.5,
+          411.92
+        ],
+        "max_abs_diff_kW": 0.004045
+      },
+      {
+        "case_id": "floris3d_9ms_TI10",
+        "got_kW": [
+          2496.4277,
+          553.6163,
+          514.9873
+        ],
+        "want_kW": [
+          2496.43,
+          553.62,
+          514.99
+        ],
+        "max_abs_diff_kW": 0.003728
+      },
+      {
+        "case_id": "floris3d_10ms_TI10",
+        "got_kW": [
+          3417.7971,
+          767.3543,
+          726.7734
+        ],
+        "want_kW": [
+          3417.8,
+          767.35,
+          726.77
+        ],
+        "max_abs_diff_kW": 0.004309
+      }
+    ]
+  },
+  "mock_gap": {
+    "note": "mock 在其自身最优转速、桨距 0、yaw 0 下的读数——对 mock 最有利的口径",
+    "table": [
+      {
+        "wind_speed_m_s": 7.0,
+        "floris_kW": 1601.99,
+        "mock_kW": 3063.23,
+        "mock_vs_floris_pct": 91.21,
+        "mock_speed_used_rad_s": 0.777982
+      },
+      {
+        "wind_speed_m_s": 8.0,
+        "floris_kW": 2461.67,
+        "mock_kW": 4701.47,
+        "mock_vs_floris_pct": 90.99,
+        "mock_speed_used_rad_s": 0.889123
+      },
+      {
+        "wind_speed_m_s": 8.5,
+        "floris_kW": 2987.38,
+        "mock_kW": 5691.45,
+        "mock_vs_floris_pct": 90.52,
+        "mock_speed_used_rad_s": 0.944693
+      },
+      {
+        "wind_speed_m_s": 9.0,
+        "floris_kW": 3565.03,
+        "mock_kW": 6805.02,
+        "mock_vs_floris_pct": 90.88,
+        "mock_speed_used_rad_s": 1.000263
+      },
+      {
+        "wind_speed_m_s": 10.0,
+        "floris_kW": 4911.92,
+        "mock_kW": 9432.03,
+        "mock_vs_floris_pct": 92.02,
+        "mock_speed_used_rad_s": 1.111404
+      }
+    ],
+    "mean_abs_gap_pct": 91.12
+  },
+  "yaw_response": {
+    "yaw_applied_deg": [
+      -30.0,
+      0.0,
+      0.0
+    ],
+    "power_kW_yaw0": [
+      2496.43,
+      553.62,
+      514.99
+    ],
+    "power_kW_yaw30": [
+      1918.53,
+      1065.65,
+      669.04
+    ],
+    "delta_kW": [
+      -577.9,
+      512.03,
+      154.05
+    ],
+    "farm_delta_kW": 88.19,
+    "farm_delta_pct": 2.47,
+    "expect": "上游机组让电、下游机组回收：P1 降、P2/P3 升（GCH 偏航增益口径）"
+  },
+  "cross_stack": {
+    "n": 3,
+    "max_abs_delta_power_W": 0.0,
+    "max_abs_delta_ueff_m_s": 0.0,
+    "detail": [
+      {
+        "case": "9ms_yaw0",
+        "max_abs_delta_power_W": 0.0,
+        "max_abs_delta_ueff_m_s": 0.0
+      },
+      {
+        "case": "9ms_yaw_T01_m30",
+        "max_abs_delta_power_W": 0.0,
+        "max_abs_delta_ueff_m_s": 0.0
+      },
+      {
+        "case": "doe_row0",
+        "max_abs_delta_power_W": 0.0,
+        "max_abs_delta_ueff_m_s": 0.0
+      }
+    ],
+    "pass_": true
+  },
+  "ppo_env_smoke": {
+    "floris": {
+      "model_kind": "floris_4.6.6_gch_quasi_static_yaw_only",
+      "mean_farm_power_kW": 1961.41,
+      "min_farm_power_kW": 1780.64,
+      "mean_reward": -0.10461148266881766,
+      "all_finite": true,
+      "steps": 10
+    },
+    "mock": {
+      "model_kind": "mock_quasi_static_integration_only",
+      "mean_farm_power_kW": 725.25,
+      "min_farm_power_kW": 611.19,
+      "mean_reward": -0.1696821228057233,
+      "all_finite": true,
+      "steps": 10
+    },
+    "mock_vs_floris_mean_pct": -63.02,
+    "note": "v0 单机 yaml、零动作、seed=0；wd=0 对单机功率无影响"
+  },
+  "maddpg_env_smoke": {
+    "workflow_pinn_branch_checks": {
+      "schema_ready_model_version": true,
+      "layout_spacing_positive": true,
+      "features_are_default_12": true,
+      "input_mean_identity": true,
+      "input_scale_identity": true,
+      "output_mean_identity": true,
+      "output_scale_identity": true,
+      "spacing_matches_predictor": true
+    },
+    "floris": {
+      "source": "floris_4.6.6_gch_defaults",
+      "mean_farm_power_kW": 2446.47,
+      "min_farm_power_kW": 2347.44,
+      "mean_reward": -0.0014042019320186228,
+      "all_finite": true,
+      "steps": 10
+    },
+    "coupled_integration_mock": {
+      "source": "coupled_integration_mock",
+      "mean_farm_power_kW": 2859.66,
+      "min_farm_power_kW": 2467.41,
+      "mean_reward": -0.00041653690423117953,
+      "all_finite": true,
+      "steps": 10
+    },
+    "note": "default.yaml 的 environment 段（两组同参）、零动作、seed=42、10 步"
+  }
+}
