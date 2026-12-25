@@ -256,6 +256,7 @@ def render(fig_data: dict) -> dict:
            edgecolor="black", linewidth=0.6, capsize=3)
     ax.set_ylabel("IQM 场功率（kW）")
     ax.set_title(f6["title"], fontsize=9)
+    plt.setp(ax.get_xticklabels(), rotation=20, ha="right")
     fig.tight_layout()
     fig.savefig(OUT_DIR / "fig6_rliable_iqm.png", dpi=600)
     plt.close(fig)
