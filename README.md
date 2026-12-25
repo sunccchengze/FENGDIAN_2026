@@ -7,15 +7,17 @@
 
 ---
 
-## 一句话现状（2026-12-24）
+## 一句话现状（2026-12-25）
 
 > **G1 风洞盲测三对全部开盲：模型幅值不准（2 个 HOLD、1 个 NO-GO），但开盲前锁定的回退规则 3 次都选对。主创新定为“什么时候信模型、什么时候退回安全动作”。物理精度仍未建立。**
 >
 > **2026-12-24 增量（均待人工复核签字）**：回退规则有了**共形预测理论核**——纯标准库实现与 MAPIE 1.6.0 同数据区间端点差 0 kW、样本量定律给出“G1 三对最高 75% 置信、90% 需 ≥9 对”（[EVID-2026-013](docs/evidence/EVID-2026-013_共形预测回退规则理论升级.md)）；控制栈有了 **FLORIS 4.6.6 后端**——权威 oracle 15 点回归最大差 0.004468 kW、mock 同工况缺口 +91.12%（方向不固定）（[EVID-2026-014](docs/evidence/EVID-2026-014_FLORIS后端Plant与mock缺口量化.md)）。开源资源对接清单见 [`docs/research/2026-12-24_开源资源对接_短板补齐进展.md`](docs/research/2026-12-24_开源资源对接_短板补齐进展.md)。
+>
+> **2026-12-25 增量（PR #48 已合并入 `main`，均待人工复核签字）**：共形回退升级到 v2——局部自适应在分布内把 B 组均宽 7776→5310 kW，但陌生工况覆盖塌到 0.50，必须与在线漂移鞅闸门联动；鞅在 32 步短流上未告警，是证据不足而非无漂移（[`EVID-2026-015`](docs/evidence/EVID-2026-015_共形回退v2_局部自适应与在线漂移闸门.md)）；FLORIS 4.6.6 公平重跑管线与 rliable 统计冒烟跑通，正式 10×120 训练仍卡环境（[`EVID-2026-016`](docs/evidence/EVID-2026-016_FLORIS重跑管线与RL统计.md)）；偏航指数 p 贝叶斯标定骨架在合成数据恢复真值（[`EVID-2026-017`](docs/evidence/EVID-2026-017_偏航p贝叶斯标定骨架.md)，示意）；ASME 网格审计加固五项检查（[`EVID-2026-018`](docs/evidence/EVID-2026-018_ASME三档GCI审计加固.md)）。论文底座（图件规格、参考文献 30 行四级核验、数据质量标签模板、Round 3 预注册 ≥9 对/目标 12 对/去 H5）与统一台账见 [`docs/research/paper_v0/`](docs/research/paper_v0/) 与 [`docs/project/2026-12-25_统一待办台账.md`](docs/project/2026-12-25_统一待办台账.md)；快照两棵大网格树（367 文件、约 9.0M 行）已移出 git，Release 登记仍未完成。
 
 五个模块都能跑、能对上接口、能演示；但作为训练标签的高保真流场还不够准（CFD 网格解析不了串列尾流，且 2026-11-15 过期包的盘面取样口径已被判否，见 [`EVID-2026-006`](docs/evidence/EVID-2026-006_盘面取样双法复核.md)），所以所有精度类结论**只能叫"合成标签下的工程近似"**，不能叫物理验证。
 
-**状态速览（写材料/对外说话前先看这四条）**：
+**状态速览（写材料/对外说话前先看这五条）**：
 
 | 事项 | 状态 | 落点 |
 |---|---|---|
@@ -23,8 +25,9 @@
 | **ADR-2026-007 冻结令（已废止）** | 2026-12-23 **已废止全部冻结条款**（`FREEZES = ()`），改为硬质量门禁（禁绝对路径/断链 symlink、禁隐藏/双向控制字符）+ 固定人工复核签字窗口；既有统计口径更正与禁止过度宣称红线保留 | [`docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md`](docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md) |
 | **py_wake `ti_consumed: false`** | ⚠ 限制：site TI 三档场功率**完全不变**（TI 不进模型）——跨 TI 对照必须走 wake 模型参数/显式 TI 通道，禁止拿 site TI 当结论 | [`materials/袁夫达/20261219_G1同开关对照/T-YFD-01_GCH同开关对照与pywake_TI核查报告.md`](materials/袁夫达/20261219_G1同开关对照/T-YFD-01_GCH同开关对照与pywake_TI核查报告.md) |
 | **G1 风洞盲测** | ✅ 数据门 I1 已 **PASS**（单位与标定已对照论文正文及 Table 1 原表 `wes-11-4005-2026-t01.xlsx` 逐格核实：`D_OMEGA_REL=0.002`、`D_Q=0.005 N·m`）。三对已开盲：37/42 **HOLD**、29/34 **NO-GO**、52/57 **HOLD**；裁决针对幅值，不翻案。锁定的回退规则 3/3 选对，但只有 2 个独立工况。原始 `.nc` **永不入 Git，不用 LFS**；封存件注明 FLORIS 4.7 不含名为 GCH 的模型，不得称为 GCH 结果。 | [`EVID-2026-008`](docs/evidence/EVID-2026-008_G1盲测_回退规则决策记分卡.md) + [`三对合拢审计`](docs/audits/2026_12_20_g1_r2_3pair_summary.md) + [`g1_data_gate.json`](materials/袁夫达/20261219_G1模型/g1_data_gate.json) |
+| **快照外置、统一台账与投稿倒排** | 两棵大网格树已移出 git（367 文件，原位留零字节标记）；Release 打包登记、历史瘦身评审、Round 3 预注册签字均未完成，全部登记在统一台账，未完成前不得宣称外置闭环；中文核心投稿门禁 2027-03-31（主攻《太阳能学报》）见台账 §5 | [`docs/project/2026-12-25_统一待办台账.md`](docs/project/2026-12-25_统一待办台账.md) |
 
-**当前主线：五人清零验收清单**（[`docs/audits/2026-12-17_全量清零验收清单.md`](docs/audits/2026-12-17_全量清零验收清单.md)，Default-FAIL、逐项证据）；答辩材料按 [`ADR-2026-006`](docs/decisions/ADR-2026-006-统一基准间距3D与主线口径.md) 转为存档参考。统一基准间距：**3D = 378 m**（全项目所有 Fluent/FLORIS/PINN/图件一律同口径）。
+**当前主线：五人清零验收清单**（[`docs/audits/2026-12-17_全量清零验收清单.md`](docs/audits/2026-12-17_全量清零验收清单.md)，Default-FAIL、逐项证据）与统一台账的投稿倒排并行（新增门禁与签字事项登记在统一台账，其余待办仍以 [`docs/project/WORKLIST.md`](docs/project/WORKLIST.md) 为准）；答辩材料按 [`ADR-2026-006`](docs/decisions/ADR-2026-006-统一基准间距3D与主线口径.md) 转为存档参考。统一基准间距：**3D = 378 m**（全项目所有 Fluent/FLORIS/PINN/图件一律同口径）。
 
 ---
 
@@ -71,9 +74,9 @@
 
 | 目录 | 是什么 | 状态 |
 |---|---|---|
-| [`docs/`](docs/README.md) | 研究过程、决策、会议、证据、审计 | 持续维护 |
+| [`docs/`](docs/README.md) | 研究过程、决策、会议、证据、审计、论文底座（`research/paper_v0/`） | 持续维护 |
 | [`materials/`](materials/README.md) | **按人归档**的五人交付件与材料（含答辩素材） | 持续维护 |
-| [`optimization_control/`](optimization_control/WORK_INDEX.md) | 优化控制：代理模型、PPO、MADDPG、准静态风场环境、**以及 PINN 的集成实验与训练记录** | 可用 |
+| [`optimization_control/`](optimization_control/WORK_INDEX.md) | 优化控制：代理模型、PPO、MADDPG、准静态风场环境、**以及 PINN 的集成实验与训练记录**；共形回退（`trust/`）、评估统计（`evaluation/`）、偏航标定（`calibration/`） | 可用 |
 | [`viz/`](viz/README.md) | 科研可视化平台（15 页科研台） | 正常维护（历史封板见 `viz/FROZEN.md`） |
 | [`twin/`](twin/README.md) | AEOLUS TWIN 数字孪生（3D 大屏，支持 1×3 / 3×3 切换） | 正常维护（原冻结令已于 2026-12-23 废止） |
 | [`tools/`](tools/README.md) | 维护脚本：出图、镜像同步、打包 | 持续维护 |
@@ -120,8 +123,12 @@
 | 优化控制链路 | 跑通，相对初始策略 +58.5% | ✅ 能说 |
 | 控制与传统 PI 的公平对照 | **仅在仓库内置简化准静态模拟程序 `coupled_integration_mock` 上**跑通 10 独立种子 × 120 风（非 PINN、非 CFD、非风洞；对手为 `tune_baselines()` **预注册网格整定**的 PI `kp=1.0, ki=0.32` / P `kp=3.0`；指标为功率跟踪 **RMSE，越低越好**）：RL 515.14 vs 整定 PI 686.09 kW，在该简化模拟对象上跟踪误差低 170.96 kW（**−24.92%**），按 10 种子配对 `p_seed = 0.009766`、双因素重抽样 95% CI [−259.07, −75.20] kW、**9/10 种子 RL 更好**（仅 seed 1003 PI 更好 +102.44 kW；严禁把 120 条风当独立样本引用按风 p 值）。S1–S3 未触发、已移除 S4 硬编码开关并记入偏离记录；敏感性为 1 组基准 + 4 组有效扰动 + 1 组近空对照 `yaw_1.5`，其中 `pitch_decay=0.17` CI 跨 0（p=0.1055）；人工审稿人/签字栏仍为空（[`EVID-2026-010`](docs/evidence/EVID-2026-010_10种子120风公平对照与放弃RL判据裁决.md)） | ⚠ 只能表述为「在这个简化模拟对象（`coupled_integration_mock`）上，跟踪误差低了 24.92%」，**不得**宣称“RL 优于传统控制器”或推广到真实风场 |
 | 控制对象 FLORIS 4.6.6 后端 | PPO/MADDPG 两套栈均可注入 FLORIS 后端（`yaw_only` 边界）：权威 oracle 15 点回归最大差 **0.004468 kW**、两栈同工况 0 W 同数、10 步冒烟全有限；**mock 缺口量化：同工况 +91.12%（5 风速最优口径）、PPO 单机 −63.02%、MADDPG 三机 +16.88%，方向不固定 −63%~+91%**（[`EVID-2026-014`](docs/evidence/EVID-2026-014_FLORIS后端Plant与mock缺口量化.md)，**待人工复核签字**） | ⚠ 能说“控制回路已具备与权威基线一致的 FLORIS 后端”；❌ **不能说“控制已在 FLORIS 上完成复核”**（EVID-2026-010 的 10×120 仍在 mock 上），yaw_only 后端下的变桨/转速收益一律不能说 |
+| FLORIS 4.6.6 公平重跑与统计口径 | 管线就绪并冒烟通过：版本守卫、TI−15% 的 40 例 DOE 设计（未运行）、rliable 同口径统计（存档口径 PoI≈0.51 如实打平）；10×120 训练本身卡环境未跑（[`EVID-2026-016`](docs/evidence/EVID-2026-016_FLORIS重跑管线与RL统计.md)，**待人工复核签字**） | ⚠ 能说“管线就绪、统计口径已对齐”；❌ **不能说**已在 FLORIS 上完成 RL vs PI 公平对照，EVID-2026-010 的 mock 数字禁止迁移入论文 |
 | 回退规则选对偏航动作 | 风洞 3 对 3/3，平均实得 +1.55 pp，一律对风为 0；自动复算 28/28 PASS（[`EVID-2026-008_独立复算.json`](docs/evidence/EVID-2026-008_独立复算.json)）；Table 1 原表 `wes-11-4005-2026-t01.xlsx` 与 DOI 已逐项核实（[`EVID-2026-012`](docs/evidence/EVID-2026-012_论文Table1引用快照与DOI复核.md)） | ⚠ 必须同句带“3 对、2 个独立工况、1.1 m 风洞模型机组” |
 | 回退规则理论核（共形预测） | 纯标准库 split conformal 实现与 **MAPIE 1.6.0 同数据区间端点差 0 kW**；样本量定律 α ≥ 1/(n+1) ⇒ 90% 区间 ≥9 对、**G1 三对最高 75% 置信**；33 来流决策表共形下界 11/11 覆盖、假信任 0；OOD 漂移两道闸回退 12/12、ID 不误报；阴性结果同报（A 组 ID 覆盖 0.80 二项 p=0.133；B 组学习代理区间宽 7776/10607 kW 覆盖系虚高）（[`EVID-2026-013`](docs/evidence/EVID-2026-013_共形预测回退规则理论升级.md)，**待人工复核签字**） | ⚠ 只能说“回退规则有了分布无关理论核与可复算实现”，必须同句带“代理层、待签字、三对盲测最高 75% 置信” |
+| 回退规则 v2（局部自适应 + 在线漂移闸门） | 同数据对照：LACP 在 ID test 把 B 组均宽 7776→5310 kW（−32%）且覆盖达标，但 OOD 覆盖从 0.92 塌到 0.50；决策级与 v1 打平（信任 2/11、假信 0）；Ville 鞅闸门在 32 步 ID+OOD 流上未告警（合成持续漂移的报警延迟实测 32 步）（[`EVID-2026-015`](docs/evidence/EVID-2026-015_共形回退v2_局部自适应与在线漂移闸门.md)，**待人工复核签字**） | ⚠ 只能说“分布内可压宽、分布外必须联动闸门”并双报 ID/OOD；❌ **不能**单独启用局部自适应，也不能拿短流未告警当“无漂移”的证据 |
+| 偏航指数 p 贝叶斯标定 | 骨架完成：合成数据恢复真值 p=2.7（主档 τ=0.05，90%CI 盖住、PPC 居中）；τ 过松时 δ 吸收 cos^p 形状致不可辨识，该失败情形已如实登记（[`EVID-2026-017`](docs/evidence/EVID-2026-017_偏航p贝叶斯标定骨架.md)，示意，**待人工复核签字**） | ⚠ 只能说“标定框架已验证可恢复”；❌ **不能**把合成后验数字当真实标定结论，报 p 必须三档 τ 同报 |
+| ASME 三档 GCI 审计 | 计算器与批处理验收逻辑已加固五项检查（加密比地板、振荡/发散阻断、渐近比、等比退化、阶匹配；多档均阶），协议网格 1.5/3.3/7.3M；真实三档网格 Fluent 数据仍等工作站（[`EVID-2026-018`](docs/evidence/EVID-2026-018_ASME三档GCI审计加固.md)，**待人工复核签字**） | ⚠ 能说“审计规矩与程序就绪”；❌ **不能说**网格无关性已验证 |
 | 数字孪生界面演示 | 七步流程可跑，可切换 1×3 / 3×3 | ✅ 能说 |
 | 实时控制 / 毫秒级 | 只是界面内单次求解亚秒级 | ❌ **不能说** |
 
@@ -183,3 +190,6 @@ Node v22.22.3；`twin` 自检 **277/0**（3×3）、**274/0**（`TWIN_LAYOUT=1x3
 **2026-12-22 / 12-23 四战线升级与治理更新**：① `coupled_integration_mock` 简化模拟对象 10×120 公平对照与敏感性（1 基准 + 4 有效扰动 + `yaw_1.5` 近空对照）已完成并移除 S4 硬编码开关（EVID-2026-010，待人工复核签字）；② CFD 偏差同口径拆解（k-ω +12.81% / k-ε +12.49% 区分，`485.21` vs `486.157 kN` 分列）+ 7 次 ASME V&V 批处理脚本（EVID-2026-011，`tools/asme_vv_batch.{py,bat,sh}`）；③ EVID-2026-008 自动复算 + Table 1/DOI 复核（EVID-2026-012）+ 全仓遗留标记机读清单；④ 废止 `ADR-2026-007` 冻结令并上线 symlink 与控制字符硬门禁、两阶段自动自查与 Default-FAIL 台账。一键核验：`python3 tools/recompute_evid008.py && python3 tools/audit_pending_markers.py && python3 ci/repo_quality.py --base origin/main && python3 -m unittest discover -s tests`。
 
 **2026-12-24 开源对接批次（两张证据卡均待人工复核签字）**：① MAPIE 共形回退理论核——`optimization_control/trust/conformal_fallback.py` + `docs/research/scripts/conformal_fallback_demo.py`（EVID-2026-013）；② wfcrl-env 模式 FLORIS 4.6.6 后端——`optimization_control/environments/floris_quasi_static_plant.py` + `configs/floris_gch_466.yaml` + `docs/research/scripts/floris_backend_check.py`（EVID-2026-014）。其余资源（OpenWindSCADA/OpenOA/ROSCO/OFF/WindGym/DeepXDE/AMR-Wind）排队与分工见 [`docs/research/2026-12-24_开源资源对接_短板补齐进展.md`](docs/research/2026-12-24_开源资源对接_短板补齐进展.md)。追加核验：`python3 docs/research/scripts/conformal_fallback_demo.py && python3 docs/research/scripts/floris_backend_check.py`。
+
+**2026-12-25 L3 总攻与合并（PR #48，merge commit `96a1cb9`）**：共形 v2 / FLORIS 重跑管线 / 偏航 p 骨架 / GCI 加固四张新卡（EVID-2026-015～018，均待人工复核签字）、论文 v0 底座（图件规格 7 主图位/8 数据键、参考文献 30 行四级核验、数据质量标签模板、Round 3 预注册封存清单）、统一台账（误引永久剔除、快照两棵大网格树已移出 git、全部签字清单）；main 的 Repository quality 绿灯已覆盖合并提交。当前硬门禁倒排：2027-01-15 快照 Release 登记收尾、01-20 图件在科研环境渲染、01-31 三档真实网格数据回填、03-31 中文核心投稿（主攻《太阳能学报》）；逐项状态、阻塞与签字栏在 [`docs/project/2026-12-25_统一待办台账.md`](docs/project/2026-12-25_统一待办台账.md)，未完成前不得宣称闭环。追加核验：`python3 docs/research/scripts/conformal_v2_benchmark.py && python3 docs/research/scripts/floris466_rerun_pipeline.py && python3 docs/research/scripts/yaw_p_bayes_run.py && python3 docs/research/scripts/gci_calculator.py --selftest`。
+search/scripts/gci_calculator.py --selftest`。
