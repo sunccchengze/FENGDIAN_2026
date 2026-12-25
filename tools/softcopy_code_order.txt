@@ -68,5 +68,24 @@ twin/src/data/rng.ts
 twin/src/data/debug.ts
 twin/src/data/oracle/florisGchOracle.ts
 
+# ── 2026-12-25 补录（round46 后新增、此前未入顺序表；置于验证体系之前不改变末文件） ──
+twin/src/core/physics/bench.ts
+twin/src/data/faults.ts
+twin/src/data/provenance.ts
+twin/src/data/replay.ts
+twin/src/data/telemetryContract.ts
+twin/src/data/telemetryDictionary.ts
+twin/src/data/ti.ts
+twin/src/data/urlParams.ts
+twin/src/debug/DebugProbe.tsx
+twin/src/debug/perfProbe.ts
+twin/src/demo/DirectorCut.tsx
+twin/src/demo/directorClock.ts
+twin/src/demo/directorTimeline.ts
+twin/src/hud/DebugPanel.tsx
+twin/src/hud/LinkChip.tsx
+twin/src/hud/ReplayPanel.tsx
+twin/src/hud/SourceBadge.tsx
+
 # ── 验证体系（原创；末文件 = 程序结束页） ──
 twin/scripts/selftest.mts
