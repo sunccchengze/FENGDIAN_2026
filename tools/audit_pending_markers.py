@@ -70,6 +70,7 @@ RULES = [
     ("EVID-2026-015_共形回退v2_局部自适应与在线漂移闸门.md", "HANDOFF_SIGNATURE", "与 013 一并填写签字栏；另需长流（SCADA级）回放标定鞅告警延迟", "孙承泽", "本卡后续动作 + 统一台账 §3"),
     ("EVID-2026-017_偏航p贝叶斯标定骨架.md", "HANDOFF_EXTERNAL", "核验 wes-2025-196 与 arXiv:2302.07334 的正式发表状态后升 B", "孙承泽", "本卡关联行 + references_checklist #18/#19"),
     ("references_checklist.md", "HANDOFF_EXTERNAL", "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）", "孙承泽", "docs/research/paper_v0/references_checklist.md"),
+    ("references_pdf/README.md", "HANDOFF_EXTERNAL", "原文 PDF 补入 references_pdf/ 并在本表登记（#24、高晓霞条目已补入存档）", "孙承泽", "docs/research/paper_v0/references_pdf/README.md + references_checklist.md 相关行"),
     ("flag_table_template.md", "SELF_REFERENCE_AUDIT_LOG", "模板定义的 flag 语义说明行（人工复核标记的定义），不是新待办", "孙承泽", "本模板 bit7 定义"),
     ("round3_preregistration.md", "HANDOFF_SIGNATURE", "采集/封存/开盲三角色责任人签字（签字栏现留空），签字后方可采集", "三角色责任人待确认", "Round 3 预注册清单 + 统一台账 §5"),
     ("2026-12-25_统一待办台账.md", "SELF_REFERENCE_AUDIT_LOG", "台账自身的状态说明行，不是新待办；各条目责任见 §3/§5 表", "孙承泽", "本台账 §3/§4"),
