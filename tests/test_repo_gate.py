@@ -1,6 +1,7 @@
 """ci/repo_quality.py 的回归测试。每条对应一次真实事故；只用标准库。"""
 
 import datetime as dt
+import hashlib
 import importlib.util
 import json
 import re
@@ -130,6 +131,58 @@ class PullRequestChecks(TempRepo):
         errors = []
         rq.check_pr_range("origin/does-not-exist", errors, today=IN_FREEZE)
         self.assertTrue(errors)
+
+
+class ChecksumManifests(TempRepo):
+    def _manifest(self, text, extra_files=()):
+        d = self.dir / "pkg"
+        d.mkdir(parents=True, exist_ok=True)
+        manifest = d / "SHA256SUMS.txt"
+        manifest.write_text(text, encoding="utf-8")
+        files = [manifest]
+        for name, data in extra_files:
+            p = d / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data)
+            files.append(p)
+        return files
+
+    def test_external_manifest_tolerates_absent_release_assets(self):
+        # ADR-2026-003: 条目是仓外 Release 资产，仓内缺失不报错，未列同级文件不告警
+        text = "# external-release-assets: tag 1225\n" + "0" * 64 + "  Diamond_grid.zip\n"
+        files = self._manifest(text, [("notes.md", b"hello\n" * 10)])
+        errors, warnings = [], []
+        self.assertEqual(rq.check_checksums(files, errors, warnings), 1)
+        self.assertEqual(errors, [])
+        self.assertEqual(warnings, [])
+
+    def test_external_manifest_still_verifies_present_files(self):
+        data = b"payload\n" * 20
+        good = hashlib.sha256(data).hexdigest()
+        files = self._manifest(
+            f"# external-release-assets\n{good}  Diamond_grid.zip\n",
+            [("Diamond_grid.zip", data)],
+        )
+        errors, warnings = [], []
+        rq.check_checksums(files, errors, warnings)
+        self.assertEqual(errors, [])
+        bad = self._manifest(
+            f"# external-release-assets\n{'0' * 64}  Diamond_grid.zip\n",
+            [("Diamond_grid.zip", data)],
+        )
+        errors2 = []
+        rq.check_checksums(bad, errors2, [])
+        self.assertTrue(any("checksum mismatch" in e for e in errors2))
+
+    def test_plain_manifest_still_requires_listed_files(self):
+        # 默认口径不放宽：缺失条目报错，未列文件告警
+        files = self._manifest(
+            "0" * 64 + "  missing.zip\n", [("notes.md", b"hello\n" * 10)]
+        )
+        errors, warnings = [], []
+        rq.check_checksums(files, errors, warnings)
+        self.assertTrue(any("checksummed file missing" in e for e in errors))
+        self.assertTrue(any("not listed" in w for w in warnings))
 
 
 class Wiring(unittest.TestCase):

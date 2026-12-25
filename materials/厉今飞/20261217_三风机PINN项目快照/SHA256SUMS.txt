@@ -1,0 +1,6 @@
+# External Release assets per ADR-2026-003: tag 1225 "File Storage", 2026-12-25.
+# external-release-assets
+# Download these two zips into this directory (see 下载与校验说明.md), then:
+#   sha256sum -c SHA256SUMS.txt
+d4ef43319d99a34e2d3c59a02f772afdd115dea4a92891dc83ff55713e17226b  Diamond_grid.zip
+62ba69e37608b2cf8357b0c94eceee26d44faacb26a3d1966a849aa674120935  Rectangular_grid.zip

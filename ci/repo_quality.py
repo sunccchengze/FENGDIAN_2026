@@ -16,7 +16,10 @@ Checks (all stdlib, no network):
    ``materials/`` has a sibling ``.md`` mirror whose recorded sha256 matches the source,
    and no mirror has lost its source;
 6. ``SHA256SUMS.txt`` manifests (ADR-2026-001 "manifest + SHA-256"): every listed file
-   exists and hashes as recorded; files in the same tree that are not listed are warned;
+   exists and hashes as recorded; files in the same tree that are not listed are warned.
+   Manifests declaring ``# external-release-assets`` (ADR-2026-003) register Release
+   assets held outside the repo instead: missing entries are not errors and unlisted
+   siblings are not warned, but entries that do exist must still hash correctly;
 7. the self-study whitepaper assembles byte-identically from its ``whitepaper_src/``
    fragments (``build.py --check``);
 8. case-insensitive path collisions (paths differing only in case clobber each
@@ -129,6 +132,10 @@ MIRROR_RE = re.compile(r'^<!-- markitdown-mirror: source="(?P<src>[^"]+)" sha256
 WHITEPAPER_BUILD = "materials/孙承泽/自学白皮书/whitepaper_src/build.py"
 CHECKSUM_FILENAME = "SHA256SUMS.txt"
 CHECKSUM_LINE_RE = re.compile(r"^(?P<sha>[0-9a-f]{64})\s+\*?(?P<name>.+)$")
+# ADR-2026-003 external-asset manifests: a `#` comment carrying this marker declares
+# that entries point at Release assets held outside git. Missing entries are not
+# errors and unlisted siblings are not warned; entries that do exist must still verify.
+EXTERNAL_MANIFEST_MARKER = "external-release-assets"
 
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 TEMP_NAME_RE = re.compile(r"(?:final[_-]?v\d+|really[_-]?final|latest[_-]?new)", re.I)
@@ -375,11 +382,21 @@ def check_mirrors(files: list[Path], errors: list[str], warnings: list[str]) -> 
 
 
 def check_checksums(files: list[Path], errors: list[str], warnings: list[str]) -> int:
-    """SHA256SUMS.txt (sha256sum -c format) next to imported deliverables must still verify."""
+    """SHA256SUMS.txt (sha256sum -c format) next to imported deliverables must still verify.
+
+    A manifest with a `#` comment carrying EXTERNAL_MANIFEST_MARKER registers
+    ADR-2026-003 Release assets held outside git: absent entries are expected
+    (they live in the Release, not the tree), so they neither error nor make
+    unlisted siblings warn — but an entry whose file IS present must verify.
+    """
     manifests = [path for path in files if path.name == CHECKSUM_FILENAME and path.is_file()]
     for manifest in manifests:
+        lines = manifest.read_text(encoding="utf-8").splitlines()
+        external = any(
+            EXTERNAL_MANIFEST_MARKER in line for line in lines if line.strip().startswith("#")
+        )
         listed: set[Path] = set()
-        for lineno, line in enumerate(manifest.read_text(encoding="utf-8").splitlines(), 1):
+        for lineno, line in enumerate(lines, 1):
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
@@ -390,9 +407,12 @@ def check_checksums(files: list[Path], errors: list[str], warnings: list[str]) -
             target = manifest.parent / match.group("name")
             listed.add(target.resolve())
             if not target.is_file():
-                errors.append(f"checksummed file missing: {rel(manifest)} -> {match.group('name')}")
+                if not external:
+                    errors.append(f"checksummed file missing: {rel(manifest)} -> {match.group('name')}")
             elif sha256_of(target) != match.group("sha"):
                 errors.append(f"checksum mismatch: {rel(manifest)} -> {match.group('name')}")
+        if external:
+            continue
         for path in files:
             if path.is_file() and manifest.parent in path.parents and path != manifest:
                 if path.resolve() not in listed and not is_mirror(path):
