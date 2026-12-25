@@ -387,7 +387,8 @@ def build() -> Document:
     bullet(doc, "功率合成式恒等核验（power_W = T·u_disk）逐点残差 **0.0 W**；"
                 "阻塞比 10.82%、FLORIS 反解 8.03 / 7.94 m/s 对 9 m/s 来流只作诊断，不作结论。")
     bullet(doc, "ASME V&V 10/20 批处理程序本机闭环：7 例真实算例输入、断点续跑、"
-                "GCI 栅格收敛、acceptance.json（对齐 WES 6/616 §2.1.5），"
+                "GCI 栅格收敛、acceptance.json 收尾（验收阈值的文献出处待核，"
+                "原引 WES 6/616 §2.1.5 未查到），"
                 "本机无 Fluent/OpenFOAM，**待工作站设 FLUENT_EXE 后核时**。")
     para(doc, "**EVID-2026-012（真实，已发表文献核对）**：DOI 10.5194/wes-11-4005-2026 页面与"
               "wes-11-4005-2026-t01.xlsx 逐格一致——D_OMEGA_REL=0.002、D_Q=0.005 N·m、"
@@ -486,7 +487,7 @@ def build() -> Document:
     bullet(doc, "12-19 撤回的重做实验与 T-LJF-02 正对照排队（厉今飞方向）。")
     h2(doc, "2027 年 1 月")
     bullet(doc, "ASME 7 例在工作站跑（FLUENT_EXE 环境变量），GCI 与 acceptance.json "
-                "对齐 WES 6/616 §2.1.5。")
+                "先把验收阈值的文献出处核清（原引 WES 6/616 §2.1.5 未查到）。")
     bullet(doc, "中文论文初稿框架；DeepXDE 多保真评估；对照七项硬指标逐条复评一次。")
     h2(doc, "2027 年 2 月")
     bullet(doc, "定稿图表与软著（目前仍无实质进展）；波动率指标的 FLORIS 实验设计。")

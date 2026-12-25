@@ -41,12 +41,13 @@ def fig_mock_gap() -> None:
     w = 0.38
     b1 = ax.bar(x - w / 2, fl, w, label="FLORIS 4.6.6 (reference)", color="#2c6e9b")
     b2 = ax.bar(x + w / 2, mk, w, label="coupled_integration_mock", color="#d4a017")
-    ax.bar_label(b1, fmt="%.1f", fontsize=8, padding=2)
-    ax.bar_label(b2, fmt="%.1f", fontsize=8, padding=2)
+    # 数值标签放进柱内，柱顶上方只留红色百分比，避免任何重叠
+    ax.bar_label(b1, fmt="%.1f", fontsize=8, padding=-6, color="white")
+    ax.bar_label(b2, fmt="%.1f", fontsize=8, padding=-6, color="#1c1c1c")
     for i, p in enumerate(pct):
         ax.annotate(
             f"+{p:.1f}%",
-            xy=(i, max(fl[i], mk[i]) * 1.06),
+            xy=(i, max(fl[i], mk[i]) * 1.07),
             ha="center",
             fontsize=9,
             color="#b03a2e",
@@ -61,7 +62,7 @@ def fig_mock_gap() -> None:
         fontsize=10,
     )
     ax.legend(loc="upper left", fontsize=9)
-    ax.set_ylim(0, max(fl.max(), mk.max()) * 1.18)
+    ax.set_ylim(0, max(fl.max(), mk.max()) * 1.20)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(OUT / "mock_gap_vs_floris.png", dpi=160)
