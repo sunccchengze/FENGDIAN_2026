@@ -22,7 +22,7 @@ RULES = [
     ("EVID-2026-008_G1盲测_回退规则决策记分卡.md", "CLOSED_BY_AUTOMATED_RECOMPUTE", "python3 tools/recompute_evid008.py", "孙承泽", "EVID-2026-008_独立复算.json: 28/28 PASS"),
     ("EVID-2026-010_10种子120风公平对照与放弃RL判据裁决.md", "HANDOFF_SIGNATURE", "由洪祖名/厉今飞换机人工复核并填写签字栏（合并代码不等于领域签字）", "洪祖名/厉今飞", "EVID-2026-010 §8"),
     ("EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md", "HANDOFF_SIGNATURE", "工作站 Fluent 实算补全 + 田铭雨人工复核签字栏", "田铭雨", "EVID-2026-011 §5"),
-    ("G1_D01_数据门通过与封存证据包.md", "HANDOFF_SIGNATURE", "签封存表 D16–D30（封存预测与开盲报告已在库）", "孙承泽/袁夫达/厉今飞", "g1_prediction_sealed.json + G1_R2_开盲报告_*.json"),
+    ("G1_D01_数据门通过与封存证据包.md", "HANDOFF_SIGNATURE", "§七导师确认列已取消（2026-12-25）；封存预测与开盲报告已在库", "孙承泽/袁夫达/厉今飞", "g1_prediction_sealed.json + G1_R2_开盲报告_*.json"),
     ("T-TMY-04_十五次核时排账单.md", "HANDOFF_COMPUTE", "set FLUENT_EXE=... && tools\\asme_vv_batch.bat", "田铭雨", "tools/asme_vv_batch.py 7 例断点续跑+验收门（本机 selftest PASS）"),
     ("2026-12-19_申报书变更申请草稿_六条口径撤回.md", "CLOSED_BY_DECISION", "无需签字：用户 2026-12-19 裁定不走正式变更（R1 台账 L5）", "孙承泽", "内部底稿降级"),
     ("2026-12-17_论文写作现状.md", "HANDOFF_COMPUTE", "set FLUENT_EXE=... && tools\\asme_vv_batch.bat（RANS 账）", "田铭雨/孙承泽", "EVID-2026-011 已量化代理层；RANS 层待实算"),
