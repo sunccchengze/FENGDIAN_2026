@@ -13,6 +13,13 @@
   F5 三档 GCI 审计（制造解 p=2 示意）             （本脚本内 gci 计算器复算）  示意
   F6 rliable 管线冒烟：IQM 与 95%CI（存档 oracle） （EVID-2026-016 复算 JSON）  代理
   F7 FLORIS 4.6.6 上 10×120 公平重跑正式结果     —— 数据未出炉，断言拒绝出图  待补
+  F5b 图5附：偏航指数 p 后验（τ=0.05 合成恢复）   （EVID-2026-017 复算 JSON）  示意（F5 子图）
+
+计数口径：主图位共 7 个（F1–F7，F7 拒绝出图）；per_figure 数据键共 8 个
+（F1、F2、F3、F4、F5、F5b、F6、F7），其中 F5b 是 F5 的附属子图（附属面板，
+只有数据规格、无独立 PNG 文件），与 F5 同属一个主图位。故 8 键 − 1 子图
+= 7 主图位；manifest 顶层同时给出主图位数、键数与子图归属，main() 内断言
+保证 docstring、本口径与 JSON 三处一致。
 
 运行环境：
   - 装有 matplotlib（+ 可选 SciencePlots/mplfonts）：渲染 PNG 到 paper_v0/figures/；
@@ -262,26 +269,45 @@ def render(fig_data: dict) -> dict:
 def main() -> int:
     fig_data = build_figure_data()
     DATA_JSON.write_text(json.dumps(fig_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # 计数口径（与 docstring 一致）：7 个主图位（F1–F7）＋ F5b 为 F5 子图，
+    # 故 per_figure 共 8 键。顶层同时写主图位数与键数，下方断言保证三处一致。
+    main_slots = ["F1", "F2", "F3", "F4", "F5", "F6", "F7"]
+    subfigure_of = {"F5b": "F5"}
+    expected_keys = ["F1", "F2", "F3", "F4", "F5", "F5b", "F6", "F7"]
+    assert set(fig_data) == set(expected_keys), f"figure_data keys drifted: {sorted(fig_data)}"
+    assert len(main_slots) == 7 and len(expected_keys) == 8
+    assert all(parent in main_slots for parent in subfigure_of.values())
+    assert set(expected_keys) - set(subfigure_of) == set(main_slots)
     manifest = dict(
         generated_from="docs/evidence EVID-2026-008/014/015/016/017 复算 JSON（脚本逐项读取，无硬编码数字）",
-        figures_requested=7,
+        main_figure_slots=len(main_slots),
+        main_figure_ids=main_slots,
+        subfigure_of=subfigure_of,
+        data_keys=len(expected_keys),
+        per_figure_keys=expected_keys,
+        figures_requested=len(main_slots),  # 兼容旧字段：指主图位数（F1–F7），不含子图 F5b
+        counting_note="7 个主图位（F1–F7）+ F5b 为 F5 子图 = per_figure 8 键（8−1 子图=7 主图位）；"
+                      "F5b 仅数据规格、无独立 PNG 文件。",
         color_palette="Okabe-Ito (colorblind-safe)",
         target="单栏约 8.5cm、600 DPI、中文图题与物理量纲",
     )
     try:
         import matplotlib  # noqa: F401
     except ImportError:
+        per_figure = {k: ("REFUSED_PLACEHOLDER" if k == "F7" else "DATA_READY") for k in fig_data}
+        assert set(per_figure) == set(expected_keys) and len(per_figure) == 8
         manifest["render_status"] = dict(
             overall="BLOCKED_RENDER",
             reason="matplotlib 未安装（CI 裸环境）；figure_data.json 已生成完整绘图数值规格，"
                    "科研环境执行 pip install matplotlib（+SciencePlots/mplfonts 可选）后重跑本脚本即渲染 PNG。",
-            per_figure={k: ("REFUSED_PLACEHOLDER" if k == "F7" else "DATA_READY") for k in fig_data},
+            per_figure=per_figure,
         )
         MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print("render: BLOCKED_RENDER（无 matplotlib；figure_data.json 已写，F7 按红线拒绝出图）")
         print(f"written: {DATA_JSON.relative_to(ROOT)} , {MANIFEST.relative_to(ROOT)}")
         return 0
     result = render(fig_data)
+    assert set(result["status"]) == set(expected_keys) and len(result["status"]) == 8
     manifest["render_status"] = dict(overall="READY_FOR_SIGNOFF", **result)
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"render: READY_FOR_SIGNOFF {result['status']}")

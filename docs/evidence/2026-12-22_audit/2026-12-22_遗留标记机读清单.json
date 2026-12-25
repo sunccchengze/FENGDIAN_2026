@@ -616,11 +616,11 @@
     },
     {
       "file": "docs/project/2026-12-25_风电场尾流协同控制_近期进展同步（工作记录二）.md",
-      "line": 138,
+      "line": 140,
       "markers": [
         "待核"
       ],
-      "text": "（全文在库的、卡里核对过的、只有题录待核的、还没填的占位行）。",
+      "text": "（全文在库的 1 行、卡里核对过的 8 行、只有题录待核的 16 行、还没填的占位行 5 行，5 行对应着要补≥8 条）。",
       "category": "UNCLASSIFIED_HANDOFF",
       "action": "人工核签或外部数据；Default-FAIL 保持",
       "owner": "责任人见所在文件",
@@ -628,7 +628,7 @@
     },
     {
       "file": "docs/project/2026-12-25_风电场尾流协同控制_近期进展同步（工作记录二）.md",
-      "line": 195,
+      "line": 197,
       "markers": [
         "待补"
       ],
@@ -748,7 +748,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 28,
+      "line": 46,
       "markers": [
         "待核"
       ],
@@ -760,7 +760,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 29,
+      "line": 47,
       "markers": [
         "待核"
       ],
@@ -772,7 +772,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 30,
+      "line": 48,
       "markers": [
         "待核"
       ],
@@ -784,7 +784,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 31,
+      "line": 49,
       "markers": [
         "待核"
       ],
@@ -796,7 +796,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 32,
+      "line": 50,
       "markers": [
         "待核"
       ],
@@ -808,7 +808,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 35,
+      "line": 53,
       "markers": [
         "待核"
       ],
@@ -820,7 +820,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 36,
+      "line": 54,
       "markers": [
         "待核"
       ],
@@ -832,7 +832,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 44,
+      "line": 62,
       "markers": [
         "待核"
       ],
@@ -844,7 +844,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 47,
+      "line": 65,
       "markers": [
         "待核"
       ],
@@ -856,7 +856,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 48,
+      "line": 66,
       "markers": [
         "待核"
       ],
@@ -868,7 +868,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 49,
+      "line": 67,
       "markers": [
         "待核"
       ],
@@ -880,7 +880,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 50,
+      "line": 68,
       "markers": [
         "待核"
       ],
@@ -892,7 +892,7 @@
     },
     {
       "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 51,
+      "line": 69,
       "markers": [
         "待核"
       ],
