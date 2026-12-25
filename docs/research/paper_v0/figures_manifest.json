@@ -29,17 +29,21 @@
   "color_palette": "Okabe-Ito (colorblind-safe)",
   "target": "单栏约 8.5cm、600 DPI、中文图题与物理量纲",
   "render_status": {
-    "overall": "BLOCKED_RENDER",
-    "reason": "matplotlib 未安装（CI 裸环境）；figure_data.json 已生成完整绘图数值规格，科研环境执行 pip install matplotlib（+SciencePlots/mplfonts 可选）后重跑本脚本即渲染 PNG。",
-    "per_figure": {
-      "F1": "DATA_READY",
-      "F2": "DATA_READY",
-      "F3": "DATA_READY",
-      "F4": "DATA_READY",
-      "F5": "DATA_READY",
-      "F5b": "DATA_READY",
-      "F6": "DATA_READY",
-      "F7": "REFUSED_PLACEHOLDER"
-    }
+    "overall": "READY_FOR_SIGNOFF",
+    "status": {
+      "F1": "RENDERED",
+      "F2": "RENDERED",
+      "F3": "RENDERED",
+      "F4": "RENDERED",
+      "F5": "RENDERED",
+      "F6": "RENDERED",
+      "F7": "REFUSED_PLACEHOLDER",
+      "F5b": "DATA_ONLY"
+    },
+    "style_notes": [
+      "SciencePlots science style applied",
+      "mplFonts CJK enabled"
+    ],
+    "dpi": 600
   }
 }

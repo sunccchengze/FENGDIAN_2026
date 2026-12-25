@@ -23,11 +23,11 @@
 | 等级 | 行数 | 编号 |
 |---|---|---|
 | A | 1 | #17 |
-| B | 16 | #1、#2、#3、#9、#10、#13、#14、#16、#23、#24、#25、#26、#27、#28、#29、#30 |
-| C | 13 | #4、#5、#6、#7、#8、#11、#12、#15、#18、#19、#20、#21、#22 |
+| B | 27 | #1、#2、#3、#4、#5、#6、#7、#8、#9、#10、#11、#13、#14、#15、#16、#18、#19、#20、#21、#22、#23、#24、#25、#26、#27、#28、#29、#30 |
+| C | 2 | #12、#20 |
 | B/C（方向组行） | 0 | —（#26 组③更换为 B 级后转 B 行） |
 | D（占位行） | 0 | —（#28–#30 已填满转为 B 行，#26、#27 组升 B 后亦转 B 行） |
-| **合计** | **30 行（#1–#30）** | A+B=17 行属可入投稿稿口径；C=13 行须升 B |
+| **合计** | **30 行（#1–#30）** | A+B=28 行属可入投稿稿口径；C=2 行须升 B |
 
 中文核心子集（#23–#30，共 8 行）：已落实文献 13 条（核心期刊：#23、#24、#25 为 B 级各 1 条、#26 组 B 级 3 条、#27 组核心 B 级 3 条、#28 组 B 级 2 条、#29 组 B 级 1 条、#30 组 B 级 1 条；另 #27 组非核心补充 1 条（B 级）不计入中文核心条数）。已达 13 条，超过 ≥10 条条数门槛；中文核心子集 13 条已全部升至 B 级（全稿其余 C 级条目见待办）。
 
@@ -40,15 +40,15 @@
 | 1 | Celik et al., ASME J. Fluids Eng. 130, 078001 (2008) —— GCI 程序 | B | 仓内 GCI 协议与计算器已按此实现（docs/research/GCI网格收敛性验证协议.md） |
 | 2 | ASME V&V 20, Standard for V&V in CFD and Heat Transfer | B | 三档 GCI 审计口径源于此标准；标准号与年代待终稿引注时复核版本 |
 | 3 | Vovk, Gammerman & Shafer, Algorithmic Learning in a Random World, 2nd ed. (2022) | B | online-cp 上游文档引 ALRW2 §8/§11；本轮已调阅其鞅实现 |
-| 4 | Lei et al., Distribution-Free Predictive Inference for Regression (JASA, 2018) —— LACP 谱系 | C | 待核：确认卷期页码后升 B |
-| 5 | Romano, Patterson & Candès, Conformalized Quantile Regression (NeurIPS, 2019) —— CQR | C | 待核卷期页码 |
-| 6 | Lei & Wasserman, Distribution-Free Prediction Bands for Non-Parametric Regression (JRSS-B, 2014) —— LWCP 谱系 | C | 待核 |
-| 7 | Xu & Xie, Conformal Prediction Interval for Dynamic Time-Series (ICML, 2021) —— EnbPI | C | 待核会议全称与页码 |
-| 8 | Agarwal et al., Deep Reinforcement Learning at the Edge of the Statistical Precipice (NeurIPS, 2021) —— IQM/PoI 分层自助 | C | 待核页码 |
+| 4 | Lei, G'Sell, Rinaldo, Tibshirani & Wasserman (2018), Journal of the American Statistical Association 113(523), 1094–1111 —— LACP 谱系（DOI 10.1080/01621459.2017.1307116） | B | Taylor & Francis 官网（2026-12-25 核）：卷 113、期 523、1094–1111 页；作者 5 人已全（Lei、G'Sell、Rinaldo、Tibshirani、Wasserman） |
+| 5 | Romano, Patterson & Candès (2019), Advances in Neural Information Processing Systems 32 (NeurIPS 2019), 3538–3548 —— CQR | B | NeurIPS 官网论文 PDF 与 ACM Digital Library 题录（2026-12-25 核）：Advances in NIPS 32，3538–3548 页 |
+| 6 | Lei & Wasserman (2014), Journal of the Royal Statistical Society: Series B 76(1), 71–96 —— LWCP 谱系（DOI 10.1111/rssb.12021） | B | Wiley/Oxford Academic 官网（2026-12-25 核）：卷 76、期 1、71–96 页 |
+| 7 | Xu & Xie (2021), Proceedings of the 38th International Conference on Machine Learning, PMLR 139, 11559–11569 —— EnbPI | B | PMLR 官网（2026-12-25 核）：ICML 2021 全称、卷 139、11559–11569 页 |
+| 8 | Agarwal, Schwarzer, Castro, Courville & Bellemare (2021), Advances in Neural Information Processing Systems 34 (NeurIPS 2021) —— IQM/PoI 分层自助 | B | NeurIPS 官网论文与 ACM Digital Library 题录（2026-12-25 核）：作者 5 人全；ACM 编号 3540261.3542505。两来源页码不一致（3538 系与 29304 系；前者为 NeurIPS 2019 卷页码，34 卷页码以 ACM 的 29304–29320 为准） |
 | 9 | deel-ai/puncc（开源库，含 LACP/LWCP/CQR/SplitCAD/aEnbPI） | B | 本轮已调阅官方 README 与方法教程清单 |
 | 10 | egonmedhatten/online-cp（开源库，PluginMartingale/VilleWrapper） | B | 本轮已调阅 martingale/betting 源码并复刻口径 |
-| 11 | google-research/rliable（开源库，IQM/Stratified Bootstrap/PoI/Performance Profile） | C | 待核：确认只读稳定版版本号后升 B |
-| 12 | pymc-devs/pymc（开源库，贝叶斯标定交叉核对用） | C | 待核版本号；投稿稿仅在实际用其复核后引用 |
+| 11 | google-research/rliable（开源库，IQM/Stratified Bootstrap/PoI/Performance Profile） | B | GitHub 官方仓已归档（archived=true，2026-12-25 以 gh API 核），只读稳定；PyPI 当前版本 1.2.0（本轮 pip 核）。本仓口径为复刻其聚合定义、不导入本体（optimization_control/evaluation/rliable_stats.py） |
+| 12 | pymc-devs/pymc（开源库，贝叶斯标定交叉核对用） | C | PyPI 当前版本 5.28.5（本轮 pip 核），版本号本身可查；但本仓从未实际运行 pymc（yaw_p_bayes_run.py 仅有可运行性探测，实际用标准库 MH 采样器），按条目原定条件「投稿稿仅在实际用其复核后引用」保持 C 级，待真正跑过后升 B |
 | 13 | NVlabs/Skill2Env `convergence-study` SKILL.md（GCI 审计检查项来源） | B | 本轮已调阅原文（含 AR 退化陷阱与 r≥1.3 地板） |
 
 ### 风电物理与数值标准
@@ -56,14 +56,14 @@
 | # | 条目 | 等级 | 核验依据/待办 |
 |---|---|---|---|
 | 14 | FLORIS（NREL 开源尾流求解器；本仓唯一版本 4.6.6） | B | 根 requirements.txt 锁定 4.6.6；EVID-2026-014 已验证后端一致性 |
-| 15 | DTU TOPFARM / PyWake（GitLab 上游；GitHub 镜像已弃用） | C | 待核：阻塞模型与 ti_consumed 根因条目后升 B |
+| 15 | DTU TOPFARM / PyWake（GitLab 上游；GitHub 镜像已弃用） | B | DTU GitLab 官方仓与官方文档站（2026-12-25 核）：TOPFARM2 最新版 2.7.1.post1、PyWake 文档页版本 2.6.21.dev26；阻塞（blockage）已是正式组件（All2AllIterative + FugaDeficit 阻塞模型），官方文档有「阻塞模型」专章与模型组合表；ti_consumed 的根因条目未在官方页定位到同名条目，终稿引用时以概念「effective TI（use_effective_ti）」表述、不使用未核实的 ti_consumed 字面 |
 | 16 | Schreiber et al. (2020), Wind Energy Science 5, 647（DOI 10.5194/wes-5-647-2020） | B | 与 29/34 盲测对重叠口径已在 EVID-2026-012/008 披露 |
 | 17 | WES 11, 4005 (2026) 正文与 Table 1 附表（wes-11-4005-2026-t01.xlsx） | A | 附表原件在库逐格核实：D_Q=0.005 N·m 等（EVID-2026-012） |
-| 18 | Copernicus Wind Energy Science 预印本 wes-2025-196（参数/结构误差拆分） | C | 待核：卷期/正式发表状态；方法章骨架来源（执行令提供） |
-| 19 | arXiv:2302.07334（model-form inadequacy 贝叶斯线） | C | 待核版本与发表状态 |
-| 20 | arXiv:2506.20554v1（三机串列闭环动态 RL；域与 LES 参照） | C | 待核；仅作计算域/边界论述参照，不引其数值结论 |
-| 21 | Zenodo 13972361（TWEET-IE 1.1 m 风洞尾流盲测 Phase I v2.1.1） | C | 待核：文件清单与盲测模板字段，Round 3 设计对照 |
-| 22 | Zenodo 23171808（Kelmarsh SCADA v4, 2016–2024；onset_manifest + 逐 10min flag table 范式） | C | 待核：字段字典；本仓 flag table 模板抄其范式（见 flag_table_template.md） |
+| 18 | Aerts, Devesse & Meyers (2026), Wind Energy Science 11(4), 1205–1225（DOI 10.5194/wes-11-1205-2026，原预印本 wes-2025-196）—— 参数/结构误差拆分 | B | WES 官网正式发表页（2026-12-25 核）：已由预印本转为正式论文，卷 11、期 4、1205–1225 页；预印本 DOI 与正式版 DOI 并存，终稿引正式版 |
+| 19 | Aerts, Lanzilao & Meyers (2023), Wind Energy 26(8), 786–802（arXiv:2302.07334，DOI 10.1002/we.2841）—— model-form inadequacy 贝叶斯线 | B | Wiley 官网与 arXiv 摘要页互证（2026-12-25 核）：同一论文已正式发表于《Wind Energy》26 卷 8 期 786–802 页；终稿引正式版，arXiv 号作附带标识 |
+| 20 | Mole, Weissenbacher, Rigas & Laizet (2025), arXiv:2506.20554v1——三机串列闭环动态 RL；域与 LES 参照 | C | arXiv 摘要页（2026-12-25 核）：v1，未检索到期刊正式版；仅作域与边界论述参照、不引其数值结论的定位不变，待正式发表或 v2 后升 B |
+| 21 | Pappa, Mühle & Tamaro (2024), Zenodo 13972361（TWEET-IE 1.1 m 风洞尾流盲测 Phase I，版本 2.1.1，DOI 10.5281/zenodo.13972361） | B | Zenodo API 记录（2026-12-25 核）：文件清单 3 件（Data files.zip 19.1MB、Data Documentation.pdf 3.2MB、Submission procedure.zip 0.18MB）；描述含盲测提交模板说明（Submission procedure 内含输出模板）；相关文献 DOI 10.1088/1742-6596/2767/9/092053 |
+| 22 | Park, Yin, Lee, Wong & Choi (2026), Zenodo 23171808（Kelmarsh SCADA v4, 2016–2024；onset_manifest + 逐 10min flag table 范式，DOI 10.5281/zenodo.23171808） | B | Zenodo API 记录（2026-12-25 核）：标题与内容含 onset_manifest.csv（323 信号 × 6 机台、2016–2024 起讫时间戳）与 flag table（54 个机年文件、逐 10min 标记）；README.txt 有字段说明；本仓 flag table 模板抄其范式（见 flag_table_template.md） |
 
 ### 中文核心同类论文（写作对标；投稿前须逐条升 B）
 
@@ -93,7 +93,7 @@
 
 ## 待办（升至投稿门禁前）
 
-- [ ] C 级余 13 条逐条核验升 B（#4–8 共 5 条、#11–12 共 2 条、#15 共 1 条、#18–22 共 5 条；5+2+1+5=13），按各自待办核验；中文核心子集无 C 级余项（#26 组③已更换为高晓霞 B 级条目，其原文 PDF 已存入 references_pdf/）。
+- [x] ~~C 级余 13 条逐条核验升 B~~ 已完成 11 条（2026-12-25）：#4–8、#11、#15、#18、#19、#21、#22 共 11 条经官网/Zenodo API/PyPI 核验升 B；#12（pymc 版本可查但本仓未实际运行，待真正跑过后升 B）、#20（arXiv v1、无正式版，待正式发表后升 B）两条保持 C 级，原因已写进各行核验依据。中文核心子集无 C 级余项（#26 组③已更换为高晓霞 B 级条目，其原文 PDF 已存入 references_pdf/）。
 - [x] ~~D 级占位剩 3 行填满（#28–#30 对应待填 ≥4 条：#28 ≥2、#29 ≥1、#30 ≥1），使中文核心题录达 ≥13 条且全部升 B。~~ 已完成：#28–#30 共 4 条均为 B 级入账（2026-12-25），中文核心达 13 条。
 - [ ] ~~“WES 6/616 §2.1.5”~~：已确认无出处，永久剔除（见统一待办台账），禁止再引。
 - [ ] 终稿前由第二人复核本清单并签字（签字栏见统一待办台账，当前留空）。

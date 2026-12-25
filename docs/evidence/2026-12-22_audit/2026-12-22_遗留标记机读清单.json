@@ -1,13 +1,13 @@
 {
   "provenance": "live scan of *.md in repository at 2026-12-23",
-  "total_marker_lines": 94,
+  "total_marker_lines": 81,
   "by_category": {
     "CLOSED_BY_TABLE1_AUDIT": 3,
     "FROZEN_ARCHIVE": 41,
     "HANDOFF_COMPUTE": 19,
     "CLOSED_BY_DECISION": 8,
     "HANDOFF_SIGNATURE": 5,
-    "HANDOFF_EXTERNAL": 16,
+    "HANDOFF_EXTERNAL": 3,
     "SELF_REFERENCE_AUDIT_LOG": 2
   },
   "closeable_now": [
@@ -636,162 +636,6 @@
       "action": "模板定义的 flag 语义说明行（人工复核标记的定义），不是新待办",
       "owner": "孙承泽",
       "evidence": "本模板 bit7 定义"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 43,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 4 | Lei et al., Distribution-Free Predictive Inference for Regression (JASA, 2018) —— LACP 谱系 | C | 待核：确认卷期页码后升 B |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 44,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 5 | Romano, Patterson & Candès, Conformalized Quantile Regression (NeurIPS, 2019) —— CQR | C | 待核卷期页码 |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 45,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 6 | Lei & Wasserman, Distribution-Free Prediction Bands for Non-Parametric Regression (JRSS-B, 2014) —— LWCP 谱系 | C | 待核 |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 46,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 7 | Xu & Xie, Conformal Prediction Interval for Dynamic Time-Series (ICML, 2021) —— EnbPI | C | 待核会议全称与页码 |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 47,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 8 | Agarwal et al., Deep Reinforcement Learning at the Edge of the Statistical Precipice (NeurIPS, 2021) —— IQM/PoI 分层自助 | C | 待核页码 |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 50,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 11 | google-research/rliable（开源库，IQM/Stratified Bootstrap/PoI/Performance Profile） | C | 待核：确认只读稳定版版本号后升 B |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 51,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 12 | pymc-devs/pymc（开源库，贝叶斯标定交叉核对用） | C | 待核版本号；投稿稿仅在实际用其复核后引用 |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 59,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 15 | DTU TOPFARM / PyWake（GitLab 上游；GitHub 镜像已弃用） | C | 待核：阻塞模型与 ti_consumed 根因条目后升 B |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 62,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 18 | Copernicus Wind Energy Science 预印本 wes-2025-196（参数/结构误差拆分） | C | 待核：卷期/正式发表状态；方法章骨架来源（执行令提供） |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 63,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 19 | arXiv:2302.07334（model-form inadequacy 贝叶斯线） | C | 待核版本与发表状态 |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 64,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 20 | arXiv:2506.20554v1（三机串列闭环动态 RL；域与 LES 参照） | C | 待核；仅作计算域/边界论述参照，不引其数值结论 |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 65,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 21 | Zenodo 13972361（TWEET-IE 1.1 m 风洞尾流盲测 Phase I v2.1.1） | C | 待核：文件清单与盲测模板字段，Round 3 设计对照 |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
-    },
-    {
-      "file": "docs/research/paper_v0/references_checklist.md",
-      "line": 66,
-      "markers": [
-        "待核"
-      ],
-      "text": "| 22 | Zenodo 23171808（Kelmarsh SCADA v4, 2016–2024；onset_manifest + 逐 10min flag table 范式） | C | 待核：字段字典；本仓 flag table 模板抄其范式（见 flag_table_template.md） |",
-      "category": "HANDOFF_EXTERNAL",
-      "action": "逐条核验卷期页码/版本后由 C 升 B（中文核心条目需知网核验真题录）",
-      "owner": "孙承泽",
-      "evidence": "docs/research/paper_v0/references_checklist.md"
     },
     {
       "file": "docs/research/paper_v0/round3_preregistration.md",
