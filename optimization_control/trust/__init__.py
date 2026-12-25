@@ -13,6 +13,25 @@ from .conformal_fallback import (
     min_conformal_lower_bound,
 )
 
+from .conformal_v2 import (  # noqa: E402  （v2：局部自适应区间 + 在线漂移鞅闸门）
+    ConformalizedQuantileRegression,
+    EnbPI,
+    GaussianKDEBetting,
+    KNNResidualScale,
+    LinearBetting,
+    LocalAdaptiveConformal,
+    LocallyWeightedConformal,
+    OnlineDriftGate,
+    PluginMartingale,
+    SplitCAD,
+    VilleWrapper,
+    aEnbPI,
+    conformal_pvalue,
+    evaluate_bands,
+    first_alarm_index,
+    weighted_conformal_quantile,
+)
+
 __all__ = [
     "GateDecision",
     "SplitConformalInterval",
@@ -24,4 +43,20 @@ __all__ = [
     "ks_2sample_pvalue",
     "ks_2sample_statistic",
     "min_conformal_lower_bound",
+    "ConformalizedQuantileRegression",
+    "EnbPI",
+    "GaussianKDEBetting",
+    "KNNResidualScale",
+    "LinearBetting",
+    "LocalAdaptiveConformal",
+    "LocallyWeightedConformal",
+    "OnlineDriftGate",
+    "PluginMartingale",
+    "SplitCAD",
+    "VilleWrapper",
+    "aEnbPI",
+    "conformal_pvalue",
+    "evaluate_bands",
+    "first_alarm_index",
+    "weighted_conformal_quantile",
 ]

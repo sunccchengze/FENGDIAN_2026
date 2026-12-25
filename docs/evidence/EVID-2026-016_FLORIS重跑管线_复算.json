@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "title": "EVID-2026-016 FLORIS 4.6.6 重跑管线：版本守卫 + TI−15% DOE + rliable 冒烟",
+    "seed": 20261224,
+    "n_boot": 1000,
+    "python": "3.11.2",
+    "data_label": "代理（FLORIS 4.6.6 存档 oracle 与配置；无本机新训练日志）"
+  },
+  "version_lock": {
+    "config_path": "optimization_control/maddpg_wind_farm/configs/floris_gch_466.yaml",
+    "config_declares_466": true,
+    "config_has_47x_version_string": false,
+    "config_lock_ok": true,
+    "floris_import_status": "BLOCKED",
+    "floris_version_detected": null,
+    "required_version": "4.6.6",
+    "note": "本机无 floris：10×120 公平重跑（PPO/MADDPG vs 调优 PI）执行状态 BLOCKED。科研环境命令见 EVID-2026-014 §3：python3 docs/research/scripts/floris_backend_check.py 与 tests/test_floris_plant.py；训练日志（逐种子 farm 功率）回填后本管线再跑正式 rliable 口径。"
+  },
+  "doe_ti_minus15": {
+    "n_design_cases": 40,
+    "wind_speeds_m_s": [
+      7.0,
+      8.0,
+      8.5,
+      9.0,
+      10.0
+    ],
+    "ti_levels": [
+      0.1,
+      0.085
+    ],
+    "ti_relative_change": -0.15,
+    "policies": [
+      "greedy_T01_0_T02_0_T03_0",
+      "yaw_T01_m20",
+      "yaw_T01_p20",
+      "yaw_T01_m30_T02_m15"
+    ],
+    "csv_path": "docs/evidence/EVID-2026-016_doe_ti_minus15.csv",
+    "status": "READY_FOR_SIGNOFF",
+    "note": "完整设计（5 风速 × 2 TI × 4 策略 = 40 例）；执行需 FLORIS 4.6.6 环境，须预注册后运行（见 Round 3 预注册清单）。"
+  },
+  "rliable_smoke": {
+    "scope": "存档 oracle 管线冒烟：行=33 来流（任务自助），列=1",
+    "per_policy": {
+      "greedy": {
+        "mean_iqm_kw": 5595.298116743988,
+        "mean_kw": 6740.359050100672,
+        "ci95_iqm_kw": [
+          4273.28428464102,
+          7704.114446796488
+        ]
+      },
+      "table_GCH": {
+        "mean_iqm_kw": 5498.958804970352,
+        "mean_kw": 6661.872456468051,
+        "ci95_iqm_kw": [
+          4197.0330892884995,
+          7655.063505340296
+        ]
+      },
+      "table_TP": {
+        "mean_iqm_kw": 5674.51610238603,
+        "mean_kw": 6801.540374257835,
+        "ci95_iqm_kw": [
+          4314.409367662843,
+          7816.144878750189
+        ]
+      },
+      "surrogate": {
+        "mean_iqm_kw": 5436.032604038144,
+        "mean_kw": 6612.2865619047025,
+        "ci95_iqm_kw": [
+          4138.979907684238,
+          7513.583902513712
+        ]
+      }
+    },
+    "poi_tableTP_vs_greedy_TPtruth": {
+      "probability_of_improvement": 0.509,
+      "mean_diff": 30.703970749180957,
+      "ci_low": -1968.0675559197437,
+      "ci_high": 2025.5200166109057,
+      "n_boot": 1000,
+      "seed": 20261224
+    },
+    "poi_surrogate_vs_greedy_TPtruth": {
+      "probability_of_improvement": 0.451,
+      "mean_diff": -157.65812085385187,
+      "ci_low": -2156.3164249121282,
+      "ci_high": 1821.369463862141,
+      "n_boot": 1000,
+      "seed": 20261224
+    },
+    "performance_profile_TPtruth": {
+      "greedy": {
+        "1.0": 0.0,
+        "1.02": 1.0,
+        "1.05": 1.0,
+        "1.1": 1.0
+      },
+      "table_GCH": {
+        "1.0": 0.0,
+        "1.02": 0.0,
+        "1.05": 1.0,
+        "1.1": 1.0
+      },
+      "table_TP": {
+        "1.0": 1.0,
+        "1.02": 1.0,
+        "1.05": 1.0,
+        "1.1": 1.0
+      },
+      "surrogate": {
+        "1.0": 0.0,
+        "1.02": 0.0,
+        "1.05": 0.0,
+        "1.1": 1.0
+      }
+    },
+    "status": "PASS",
+    "note": "单运行口径冒烟通过；正式 10 种子口径须待 FLORIS 4.6.6 重跑产出逐种子日志（EVID-2026-010 的 mock 口径数字 515.14 vs 686.09 禁止直接迁入 FLORIS 结论）。"
+  },
+  "three_state": {
+    "floris_training_rerun_10x120": "BLOCKED",
+    "doe_design": "READY_FOR_SIGNOFF",
+    "rliable_pipeline_smoke": "PASS"
+  }
+}

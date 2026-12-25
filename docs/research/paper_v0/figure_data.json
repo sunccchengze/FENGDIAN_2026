@@ -1,0 +1,226 @@
+{
+  "F1": {
+    "title": "图1 G1 盲测三对实测增益与锁定回退规则",
+    "pairs": [
+      {
+        "pair": "37/42",
+        "g_meas_pp": -2.3015,
+        "act": "0°"
+      },
+      {
+        "pair": "29/34",
+        "g_meas_pp": 4.6404,
+        "act": "30°"
+      },
+      {
+        "pair": "52/57",
+        "g_meas_pp": -2.9102,
+        "act": "0°"
+      }
+    ],
+    "locked_right": "3/3",
+    "locked_mean_gain_pp": 1.5468,
+    "label": "代理"
+  },
+  "F2": {
+    "title": "图2 共形区间平均宽度对照（B 组岭回归，ID test）",
+    "widths_kw": {
+      "split": 7776.423933946225,
+      "lacp": 5310.192136922316,
+      "lwcp": null,
+      "enbpi": 5681.005630376632,
+      "aenbpi": 5628.698861175415
+    },
+    "coverages": {
+      "split": 0.95,
+      "lacp": 0.9,
+      "lwcp": 0.95,
+      "enbpi": 0.85,
+      "aenbpi": 0.85
+    },
+    "note": "LWCP 均宽为 inf（加权分位在部分 test 点未达阈值）——图面以断口 bar 标注。",
+    "label": "代理"
+  },
+  "F3": {
+    "title": "图3 决策级：保守点预测最小增益 vs 真值（δ=1.0pp）",
+    "points": [
+      {
+        "flow": 22,
+        "pred_min_pp": 0.0,
+        "true_gain_tp_pp": 0.0,
+        "lower_pp": -0.28515832916553574,
+        "trusted": false
+      },
+      {
+        "flow": 23,
+        "pred_min_pp": 2.701985276190788,
+        "true_gain_tp_pp": 2.701985276190788,
+        "lower_pp": 2.4168269470252524,
+        "trusted": true
+      },
+      {
+        "flow": 24,
+        "pred_min_pp": 0.0,
+        "true_gain_tp_pp": 0.0,
+        "lower_pp": -0.28515832916553574,
+        "trusted": false
+      },
+      {
+        "flow": 25,
+        "pred_min_pp": 4.24938652399991,
+        "true_gain_tp_pp": 4.24938652399991,
+        "lower_pp": 3.964228194834374,
+        "trusted": true
+      },
+      {
+        "flow": 26,
+        "pred_min_pp": 0.0,
+        "true_gain_tp_pp": 0.0,
+        "lower_pp": -0.28515832916553574,
+        "trusted": false
+      },
+      {
+        "flow": 27,
+        "pred_min_pp": 0.0,
+        "true_gain_tp_pp": 0.0,
+        "lower_pp": -0.28515832916553574,
+        "trusted": false
+      },
+      {
+        "flow": 28,
+        "pred_min_pp": 0.0,
+        "true_gain_tp_pp": 0.0,
+        "lower_pp": -0.28515832916553574,
+        "trusted": false
+      },
+      {
+        "flow": 29,
+        "pred_min_pp": 0.0,
+        "true_gain_tp_pp": 0.0,
+        "lower_pp": -0.28515832916553574,
+        "trusted": false
+      },
+      {
+        "flow": 30,
+        "pred_min_pp": 0.0,
+        "true_gain_tp_pp": 0.0,
+        "lower_pp": -0.28515832916553574,
+        "trusted": false
+      },
+      {
+        "flow": 31,
+        "pred_min_pp": 0.0,
+        "true_gain_tp_pp": 0.0,
+        "lower_pp": -0.28515832916553574,
+        "trusted": false
+      },
+      {
+        "flow": 32,
+        "pred_min_pp": 0.0,
+        "true_gain_tp_pp": 0.0,
+        "lower_pp": -0.28515832916553574,
+        "trusted": false
+      }
+    ],
+    "label": "代理"
+  },
+  "F4": {
+    "title": "图4 mock 与 FLORIS 4.6.6 同工况场功率缺口",
+    "by_wind_speed": [
+      {
+        "ws": 7.0,
+        "gap_pct": 91.21
+      },
+      {
+        "ws": 8.0,
+        "gap_pct": 90.99
+      },
+      {
+        "ws": 8.5,
+        "gap_pct": 90.52
+      },
+      {
+        "ws": 9.0,
+        "gap_pct": 90.88
+      },
+      {
+        "ws": 10.0,
+        "gap_pct": 92.02
+      }
+    ],
+    "mean_gap_pct": 91.12,
+    "ppo_single_mock_vs_floris_pct": -63.02,
+    "maddpg_mock_vs_floris_pct": null,
+    "label": "代理"
+  },
+  "F5": {
+    "title": "图5 三档 GCI 审计示意（制造解 φ=100+8h²）",
+    "cells": [
+      1500000.0,
+      3300000.0,
+      7300000.0
+    ],
+    "values": [
+      106.1051426269511,
+      103.60922558291837,
+      102.12589305707434
+    ],
+    "p": 1.999999999999995,
+    "gci_fine_pct": 2.6020495310213168,
+    "verdict": "PASS(严格 <3%)",
+    "asymptotic_ratio": 0.9624971092695563,
+    "ar_degenerate": true,
+    "label": "示意"
+  },
+  "F5b": {
+    "title": "图5 附：偏航指数 p 后验（τ=0.05 合成恢复，示意）",
+    "p_mean": 2.402958964030775,
+    "p_ci90": [
+      2.0431758122370542,
+      2.7702995834305324
+    ],
+    "p_true": 2.7,
+    "label": "示意"
+  },
+  "F6": {
+    "title": "图6 rliable 管线冒烟：各策略 IQM 与 95%CI（存档 oracle）",
+    "per_policy": {
+      "greedy": {
+        "iqm": 5595.298116743988,
+        "ci95": [
+          4273.28428464102,
+          7704.114446796488
+        ]
+      },
+      "table_GCH": {
+        "iqm": 5498.958804970352,
+        "ci95": [
+          4197.0330892884995,
+          7655.063505340296
+        ]
+      },
+      "table_TP": {
+        "iqm": 5674.51610238603,
+        "ci95": [
+          4314.409367662843,
+          7816.144878750189
+        ]
+      },
+      "surrogate": {
+        "iqm": 5436.032604038144,
+        "ci95": [
+          4138.979907684238,
+          7513.583902513712
+        ]
+      }
+    },
+    "poi_tableTP_vs_greedy": 0.509,
+    "label": "代理"
+  },
+  "F7": {
+    "title": "图7 FLORIS 4.6.6 上 10×120 公平重跑正式结果（PPO/MADDPG vs 调优 PI）",
+    "data_ready": false,
+    "refusal_reason": "训练日志未出炉（本机无 floris；EVID-2026-016 状态 BLOCKED）。按红线：以 mock 数字（EVID-2026-010：515.14 vs 686.09 kW）出图入论文判 FAIL。",
+    "label": "待补"
+  }
+}
