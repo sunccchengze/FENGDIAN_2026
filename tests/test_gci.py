@@ -67,5 +67,67 @@ class Protocol(unittest.TestCase):
         self.assertGreaterEqual((cells[2] / cells[1]) ** (1 / 3), 1.3)
 
 
+class AsmeAuditChecks(unittest.TestCase):
+    """ASME V&V 20 三档审计加固（吸收 NVlabs/Skill2Env convergence-study 检查项）。"""
+
+    def test_expected_order_match_is_recorded(self):
+        cells = (1.5, 3.3, 9.0)
+        r = gci.gci_three(exact(cells), cells, expected_order=2.0)
+        self.assertEqual(r["convergence_assessment"], "PASS")
+        self.assertTrue(r["order_match"])
+        self.assertIn("asymptotic_ratio", r)
+        self.assertIn("notes", r)
+
+    def test_wrong_expected_order_fails_assessment(self):
+        cells = (1.5, 3.3, 9.0)
+        r = gci.gci_three(exact(cells), cells, expected_order=1.0)
+        self.assertEqual(r["convergence_assessment"], "FAIL")
+        self.assertFalse(r["order_match"])
+        self.assertTrue(any("渐近" in n or "理论阶" in n for n in r["notes"]))
+
+    def test_constant_refinement_flags_ar_degeneracy(self):
+        # 等比加密 r21≈r32：AR 代数退化为 f1/f2，ar_degenerate 必须点名（Skill2Env 陷阱）。
+        cells = (1.0, 1.35**3, 1.35**6)  # 两档加密比都恰为 1.35（>1.3 地板）
+        vals = [100.0 + 8.0 * n ** (-2.0 / 3.0) for n in cells]
+        r = gci.gci_three(vals, cells, expected_order=2.0)
+        self.assertTrue(r["ar_degenerate"], r)
+        self.assertTrue(any("等比" in n for n in r["notes"]))
+
+    def test_unequal_refinement_not_flagged_degenerate(self):
+        cells = (1.5, 3.3, 9.0)
+        r = gci.gci_three(exact(cells), cells)
+        self.assertFalse(r["ar_degenerate"], r)
+
+    def test_pre_asymptotic_order_mismatch_is_not_pass(self):
+        # 一阶解冒充二阶格式：p≈1 与理论阶 2 不匹配 → assessment FAIL（不得误报渐近区）
+        cells = (1.5, 3.3, 9.0)
+        first_order = [100.0 + 8.0 * n ** (-1.0 / 3.0) for n in cells]
+        r = gci.gci_three(first_order, cells, expected_order=2.0)
+        self.assertAlmostEqual(r["p"], 1.0, places=5)
+        self.assertEqual(r["convergence_assessment"], "FAIL")
+
+    def test_mean_order_over_four_grids(self):
+        cells = (1.0, 2.5, 6.2, 15.4)  # 相邻加密比 ≈1.35，两档三元组都过 1.3 地板
+        vals = [100.0 + 8.0 * n ** (-2.0 / 3.0) for n in cells]
+        out = gci.mean_observed_order(vals, cells)
+        self.assertAlmostEqual(out["mean_order"], 2.0, places=5)
+        self.assertFalse(out["pre_asymptotic"])
+        self.assertEqual(out["convergence_assessment"], "PASS")
+        self.assertEqual(len(out["per_triplet"]), 2)
+
+    def test_mean_order_rejects_fewer_than_four_grids(self):
+        with self.assertRaises(ValueError):
+            gci.mean_observed_order([100.0, 101.0, 101.5], (1.5, 3.3, 7.3))
+
+    def test_spacings_entry_point_matches_cells_entry(self):
+        # h 序列入口：r21=h_m/h_f, r32=h_c/h_m；与 cells 入口在等比时一致
+        r21_from_h, r32_from_h = gci.refinement_ratios_from_spacings((0.04, 0.02, 0.01))
+        self.assertAlmostEqual(r21_from_h, 2.0)
+        self.assertAlmostEqual(r32_from_h, 2.0)
+        r = gci.gci_three((1.0128, 1.0032, 1.0008), (1.0 / 0.04**3, 1.0 / 0.02**3, 1.0 / 0.01**3),
+                          expected_order=2.0)
+        self.assertAlmostEqual(r["p"], 2.0, places=4)
+
+
 if __name__ == "__main__":
     unittest.main()

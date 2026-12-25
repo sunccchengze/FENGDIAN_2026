@@ -1,15 +1,40 @@
 {
   "provenance": "live scan of *.md in repository at 2026-12-23",
-  "total_marker_lines": 70,
+  "total_marker_lines": 105,
   "by_category": {
+    "CLOSED_BY_TABLE1_AUDIT": 4,
     "FROZEN_ARCHIVE": 32,
     "HANDOFF_COMPUTE": 19,
     "CLOSED_BY_DECISION": 8,
     "HANDOFF_SIGNATURE": 8,
-    "CLOSED_BY_TABLE1_AUDIT": 1,
+    "UNCLASSIFIED_HANDOFF": 32,
     "HANDOFF_EXTERNAL": 2
   },
   "closeable_now": [
+    {
+      "file": "HANDOFF_NEXT.md",
+      "line": 26,
+      "markers": [
+        "待核"
+      ],
+      "text": "- **人话精修版（2026-12-25 追加）**：用户网页上传 `（人话精修版）.docx` 已移入 `docs/project/` 并带镜像；共 14 处编辑——初始桨距（原误写“间距”）、G1 裁决补回 HOLD/NO-GO 原词、Table1 复核状态对齐 EVID-012（附表已逐格）、MAPIE 提醒改为可验证的样本量定律口径（9 条恰卡 90% 边界）、图 2 换成重画版。原版同步修掉 **WES 6/616 §2.1.5 误引**（全仓库无出处，两版均标“未查到·待核”）。图 2 重画方案：数值标签进柱内、红 % 独占柱顶上方（像素级核",
+      "category": "CLOSED_BY_TABLE1_AUDIT",
+      "action": "已归档 wes-11-4005-2026-t01.xlsx 并证实 D_Q=0.005 N·m",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-012"
+    },
+    {
+      "file": "README.md",
+      "line": 124,
+      "markers": [
+        "待签"
+      ],
+      "text": "| 回退规则理论核（共形预测） | 纯标准库 split conformal 实现与 **MAPIE 1.6.0 同数据区间端点差 0 kW**；样本量定律 α ≥ 1/(n+1) ⇒ 90% 区间 ≥9 对、**G1 三对最高 75% 置信**；33 来流决策表共形下界 11/11 覆盖、假信任 0；OOD 漂移两道闸回退 12/12、ID 不误报；阴性结果同报（A 组 ID 覆盖 0.80 二项 p=0.133；B 组学习代理区间宽 7776/10607 kW 覆盖系虚高）（[`EVID-2026-013`](docs/evidence/EVID-2",
+      "category": "CLOSED_BY_TABLE1_AUDIT",
+      "action": "已归档 wes-11-4005-2026-t01.xlsx 并证实 D_Q=0.005 N·m",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-012"
+    },
     {
       "file": "docs/decisions/ADR-2026-007_冻结令_MADDPG与twin_viz.md",
       "line": 12,
@@ -29,6 +54,18 @@
         "待核"
       ],
       "text": "| EVID-2026-011 CFD 单机偏差拆解与 V&V 批处理 | [`EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md`](EVID-2026-011_CFD功率推力偏差量化拆解与ASME批处理程序.md) | **真实（既有 CSV/FLORIS）经代理后处理**：单机 −9.80%/−12.21% 为推力偏低与盘面速度偏高（+12.81%/+12.49%）抵消；附 7 例 ASME 批处理脚本；待核时与人工签字 |",
+      "category": "CLOSED_BY_TABLE1_AUDIT",
+      "action": "已归档 wes-11-4005-2026-t01.xlsx 并证实 D_Q=0.005 N·m",
+      "owner": "孙承泽",
+      "evidence": "EVID-2026-012"
+    },
+    {
+      "file": "docs/evidence/README.md",
+      "line": 42,
+      "markers": [
+        "未复核"
+      ],
+      "text": "| EVID-2026-014 FLORIS 后端 Plant 与 mock 缺口 | [`EVID-2026-014_FLORIS后端Plant与mock缺口量化.md`](EVID-2026-014_FLORIS后端Plant与mock缺口量化.md) | **代理（FLORIS 4.6.6 GCH 准静态）**：oracle 15 点回归最大差 0.004468 kW；两栈注入同数（0 W）；yaw 通道 T01−30° 场 +88.19 kW（+2.47%）；mock 同工况缺口 +91.12%（5 风速）、PPO 单机 −63.02%、MADD",
       "category": "CLOSED_BY_TABLE1_AUDIT",
       "action": "已归档 wes-11-4005-2026-t01.xlsx 并证实 D_Q=0.005 N·m",
       "owner": "孙承泽",
@@ -349,6 +386,78 @@
       "evidence": "EVID-2026-011"
     },
     {
+      "file": "docs/evidence/EVID-2026-013_共形预测回退规则理论升级.md",
+      "line": 122,
+      "markers": [
+        "待签"
+      ],
+      "text": "- 主责人：（待签）",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/evidence/EVID-2026-013_共形预测回退规则理论升级.md",
+      "line": 123,
+      "markers": [
+        "待签"
+      ],
+      "text": "- 独立复核人：（待签）",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/evidence/EVID-2026-014_FLORIS后端Plant与mock缺口量化.md",
+      "line": 129,
+      "markers": [
+        "待签"
+      ],
+      "text": "- 主责人：（待签）",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/evidence/EVID-2026-014_FLORIS后端Plant与mock缺口量化.md",
+      "line": 130,
+      "markers": [
+        "待签"
+      ],
+      "text": "- 独立复核人：（待签）",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/evidence/EVID-2026-015_共形回退v2_局部自适应与在线漂移闸门.md",
+      "line": 93,
+      "markers": [
+        "待签"
+      ],
+      "text": "② 长流（SCADA 级）回放标定鞅告警延迟；③ 与 013 的签字一并处理（待签）。",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/evidence/EVID-2026-017_偏航p贝叶斯标定骨架.md",
+      "line": 7,
+      "markers": [
+        "待核"
+      ],
+      "text": "> 关联：wes-2025-196 与 arXiv:2302.07334 的参数/结构误差拆分范式（方法来源，题录待核升 B）",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
       "file": "docs/evidence/G1_D01_数据门通过与封存证据包.md",
       "line": 21,
       "markers": [
@@ -421,6 +530,139 @@
       "evidence": "不改历史档"
     },
     {
+      "file": "docs/project/2026-12-21_孙承泽_近期工作汇报_圆桌与论文差距（不说人话版）.md",
+      "line": 372,
+      "markers": [
+        "未验"
+      ],
+      "text": "英文 LaTeX Draft v1 已能编译：Title/Highlights/Introduction/Methods/Limitations 成文，Results 的交叉验证、代理精度、Break-even、偏航同台四节部分回填；未验证处用红色 [MISSING-EVIDENCE] 占位，追溯表 26 行。按章节字数，约 45% 的段落可以动笔；按支撑发表的证据，比例远低于此。现有结果多为 model-form tier（FLORIS 系互比 + py\\_wake 交叉），不是 RANS/实验。",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/project/2026-12-21_孙承泽_近期工作汇报_圆桌与论文差距（不说人话版）.md",
+      "line": 530,
+      "markers": [
+        "待补"
+      ],
+      "text": "| **软渲染数字** | p50/draw calls 来自 SwiftShader | 不能进论文/PPT | DEBUG 面板自报渲染器；真机 GPU 截图待补 |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/project/2026-12-21_风电场尾流协同控制_近期进展同步（真正可读版）.md",
+      "line": 81,
+      "markers": [
+        "待补"
+      ],
+      "text": "三组中需要重点关注的是中等湍流的 29 号与 34 号：风洞实测确有正收益（+4.64 个百分点，纯采样波动范围也整体大于 0），但工程模型提前预测为 +13.42 个百分点，高估了 **8.78 个百分点**。如果控制策略直接按 +13.42 执行大角度偏航，实际风场中会因偏航过度而损失电量。至于 37/42 与 52/57 两组，纯采样波动虽然都在 0 以下，但计入正负 2 个百分点的系统偏差后，总范围分别为 −5.12 到 +0.81、−6.29 到 +0.54 个百分点，均跨过了 −1 到 +1 的判断门槛，仍存在正收益可能，因此先暂缓推广，待补",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/project/2026-12-21_风电场尾流协同控制_近期进展同步（真正可读版）.md",
+      "line": 112,
+      "markers": [
+        "待补"
+      ],
+      "text": "| **阶段** | **申报书原计划重点** | **当前实际状态（参考完成度）** | **待补核心内容** |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/project/2026-12-25_统一待办台账.md",
+      "line": 26,
+      "markers": [
+        "待签"
+      ],
+      "text": "## 3. 证据卡签字清单（全部留空待签）",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/project/2026-12-25_统一待办台账.md",
+      "line": 47,
+      "markers": [
+        "待核",
+        "待签"
+      ],
+      "text": "- 待办：UNCLASSIFIED_HANDOFF 32 行须人工归类（多为近两日新文档的待核/待签行，",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/project/2026-12-25_风电场尾流协同控制_近期进展同步（人话精修版）.md",
+      "line": 103,
+      "markers": [
+        "待核"
+      ],
+      "text": "* **近期（12 月下旬—1 月初）：**四位队友完成本轮分析人工签字；在 FLORIS 4.6.6 上重跑强化学习与调优 PI 对照；下一轮盲测按 ≥9 对（留余量）设计并去掉 H5 规则；补跑 12-19 撤回的正对照；核清“WES 6/616 §2.1.5”出处（原报告误引，两版均已标注待核）。",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/project/2026-12-25_风电场尾流协同控制_近期进展同步（工作记录二）.md",
+      "line": 140,
+      "markers": [
+        "待核"
+      ],
+      "text": "（全文在库的 1 行、卡里核对过的 8 行、只有题录待核的 16 行、还没填的占位行 5 行，5 行对应着要补≥8 条）。",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/project/2026-12-25_风电场尾流协同控制_近期进展同步（工作记录二）.md",
+      "line": 199,
+      "markers": [
+        "待补"
+      ],
+      "text": "“管线就绪、正式结果待补”，不能拿简化模型的旧数字顶替；",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/project/2026-12-25_风电场尾流协同控制_近期进展同步（第二轮）.md",
+      "line": 153,
+      "markers": [
+        "待核"
+      ],
+      "text": "• ASME V&V 10/20 批处理程序本机闭环：7 例真实算例输入、断点续跑、GCI 栅格收敛、acceptance.json 收尾（验收阈值的文献出处待核，原引 WES 6/616 §2.1.5 未查到），本机无 Fluent/OpenFOAM，**待工作站设 FLUENT\\_EXE 后核时**。",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/project/2026-12-25_风电场尾流协同控制_近期进展同步（第二轮）.md",
+      "line": 178,
+      "markers": [
+        "待批"
+      ],
+      "text": "| 建立 200 条以上高保真样本库 | **不能写** | 仍是 108 组工程模型工况；7 例 CFD 待批处理跑、盲测扩样本（≥9 对）计划在途 |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
       "file": "docs/project/TIMELINE.md",
       "line": 139,
       "markers": [
@@ -491,6 +733,186 @@
       "action": "set FLUENT_EXE=... && tools\\asme_vv_batch.bat（RANS 账）",
       "owner": "田铭雨/孙承泽",
       "evidence": "EVID-2026-011 已量化代理层；RANS 层待实算"
+    },
+    {
+      "file": "docs/research/paper_v0/flag_table_template.md",
+      "line": 48,
+      "markers": [
+        "待核"
+      ],
+      "text": "| bit7 | MANUAL_REVIEW | 人工待核（未定性） | 定性前不得入准入统计 |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 46,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 4 | Lei et al., Distribution-Free Predictive Inference for Regression (JASA, 2018) —— LACP 谱系 | C | 待核：确认卷期页码后升 B |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 47,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 5 | Romano, Patterson & Candès, Conformalized Quantile Regression (NeurIPS, 2019) —— CQR | C | 待核卷期页码 |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 48,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 6 | Lei & Wasserman, Distribution-Free Prediction Bands for Non-Parametric Regression (JRSS-B, 2014) —— LWCP 谱系 | C | 待核 |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 49,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 7 | Xu & Xie, Conformal Prediction Interval for Dynamic Time-Series (ICML, 2021) —— EnbPI | C | 待核会议全称与页码 |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 50,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 8 | Agarwal et al., Deep Reinforcement Learning at the Edge of the Statistical Precipice (NeurIPS, 2021) —— IQM/PoI 分层自助 | C | 待核页码 |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 53,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 11 | google-research/rliable（开源库，IQM/Stratified Bootstrap/PoI/Performance Profile） | C | 待核：确认只读稳定版版本号后升 B |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 54,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 12 | pymc-devs/pymc（开源库，贝叶斯标定交叉核对用） | C | 待核版本号；投稿稿仅在实际用其复核后引用 |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 62,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 15 | DTU TOPFARM / PyWake（GitLab 上游；GitHub 镜像已弃用） | C | 待核：阻塞模型与 ti_consumed 根因条目后升 B |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 65,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 18 | Copernicus Wind Energy Science 预印本 wes-2025-196（参数/结构误差拆分） | C | 待核：卷期/正式发表状态；方法章骨架来源（执行令提供） |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 66,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 19 | arXiv:2302.07334（model-form inadequacy 贝叶斯线） | C | 待核版本与发表状态 |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 67,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 20 | arXiv:2506.20554v1（三机串列闭环动态 RL；域与 LES 参照） | C | 待核；仅作计算域/边界论述参照，不引其数值结论 |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 68,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 21 | Zenodo 13972361（TWEET-IE 1.1 m 风洞尾流盲测 Phase I v2.1.1） | C | 待核：文件清单与盲测模板字段，Round 3 设计对照 |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/references_checklist.md",
+      "line": 69,
+      "markers": [
+        "待核"
+      ],
+      "text": "| 22 | Zenodo 23171808（Kelmarsh SCADA v4, 2016–2024；onset_manifest + 逐 10min flag table 范式） | C | 待核：字段字典；本仓 flag table 模板抄其范式（见 flag_table_template.md） |",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
+    },
+    {
+      "file": "docs/research/paper_v0/round3_preregistration.md",
+      "line": 29,
+      "markers": [
+        "待签"
+      ],
+      "text": "- [ ] 责任人签字：采集、封存、开盲三角色不得同人兼任（签字栏留空待签）",
+      "category": "UNCLASSIFIED_HANDOFF",
+      "action": "人工核签或外部数据；Default-FAIL 保持",
+      "owner": "责任人见所在文件",
+      "evidence": "未用本机资源闭合"
     },
     {
       "file": "docs/research/round44_演示界面_七步流程.md",

@@ -1,0 +1,477 @@
+{
+  "meta": {
+    "title": "EVID-2026-015 共形回退 v2 同数据对照复算",
+    "alpha": 0.1,
+    "seed": 20261224,
+    "python": "3.11.2",
+    "inputs": {
+      "data_model_form": "materials/厉今飞/20261217_多保真训练基线/data_model_form",
+      "doe": "materials/袁夫达/20261217_DOE采样与零泄漏划分/doe_cases.csv",
+      "yaw_policies": "docs/research/oracle/yaw_policies.csv",
+      "baseline_json": "docs/evidence/EVID-2026-013_共形回退_复算.json"
+    },
+    "data_label": "代理（FLORIS GCH/TurbOPark + 风洞代理决策表）；实验 S 为合成示意",
+    "implementation": "纯标准库 conformal_v2.py（接口/公式按 puncc 与 online-cp 上游复刻，未 import puncc/online-cp 本体）"
+  },
+  "experiment_a_model_form": {
+    "q_split_kw": 565.7912486144724,
+    "n_cal": 76,
+    "q_lacp_normalized": 2.08466807593138,
+    "methods": {
+      "split": {
+        "id_test": {
+          "n": 20,
+          "covered": 16,
+          "coverage": 0.8,
+          "mean_width_kw": 1131.5824972289447,
+          "width_infinite": false,
+          "false_trust": null
+        },
+        "ood": {
+          "n": 12,
+          "covered": 10,
+          "coverage": 0.8333333333333334,
+          "mean_width_kw": 1131.5824972289447,
+          "width_infinite": false,
+          "false_trust": null
+        }
+      },
+      "lacp": {
+        "id_test": {
+          "n": 20,
+          "covered": 15,
+          "coverage": 0.75,
+          "mean_width_kw": 785.1938964868369,
+          "width_infinite": false,
+          "false_trust": null
+        },
+        "ood": {
+          "n": 12,
+          "covered": 10,
+          "coverage": 0.8333333333333334,
+          "mean_width_kw": 729.3358320751801,
+          "width_infinite": false,
+          "false_trust": null
+        }
+      },
+      "lwcp": {
+        "id_test": {
+          "n": 20,
+          "covered": 17,
+          "coverage": 0.85,
+          "mean_width_kw": 1319.8457526295388,
+          "width_infinite": false,
+          "false_trust": null
+        },
+        "ood": {
+          "n": 12,
+          "covered": 10,
+          "coverage": 0.8333333333333334,
+          "mean_width_kw": 1207.1118979523815,
+          "width_infinite": false,
+          "false_trust": null
+        }
+      }
+    }
+  },
+  "experiment_b_surrogate_ridge": {
+    "split_rule": "官方 train 来流排序后隔一取一做校准（与 EVID-2026-013 完全一致）",
+    "cal_flows": [
+      "flow_00",
+      "flow_03",
+      "flow_05",
+      "flow_07",
+      "flow_11",
+      "flow_13",
+      "flow_16",
+      "flow_19",
+      "flow_21",
+      "flow_23"
+    ],
+    "n_fit": 36,
+    "n_cal": 40,
+    "q_split_kw": 3888.211966973113,
+    "q_lacp_normalized": 1.756255285516893,
+    "methods": {
+      "split": {
+        "id_test": {
+          "n": 20,
+          "covered": 19,
+          "coverage": 0.95,
+          "mean_width_kw": 7776.423933946225,
+          "width_infinite": false,
+          "false_trust": null
+        },
+        "ood": {
+          "n": 12,
+          "covered": 11,
+          "coverage": 0.9166666666666666,
+          "mean_width_kw": 7776.423933946225,
+          "width_infinite": false,
+          "false_trust": null
+        }
+      },
+      "lacp": {
+        "id_test": {
+          "n": 20,
+          "covered": 18,
+          "coverage": 0.9,
+          "mean_width_kw": 5310.192136922316,
+          "width_infinite": false,
+          "false_trust": null
+        },
+        "ood": {
+          "n": 12,
+          "covered": 6,
+          "coverage": 0.5,
+          "mean_width_kw": 4615.311713630468,
+          "width_infinite": false,
+          "false_trust": null
+        }
+      },
+      "lwcp": {
+        "id_test": {
+          "n": 20,
+          "covered": 19,
+          "coverage": 0.95,
+          "mean_width_kw": null,
+          "width_infinite": true,
+          "false_trust": null
+        },
+        "ood": {
+          "n": 12,
+          "covered": 11,
+          "coverage": 0.9166666666666666,
+          "mean_width_kw": 7963.659091101211,
+          "width_infinite": false,
+          "false_trust": null
+        }
+      },
+      "enbpi": {
+        "id_test": {
+          "n": 20,
+          "covered": 17,
+          "coverage": 0.85,
+          "mean_width_kw": 5681.005630376632,
+          "width_infinite": false,
+          "false_trust": null
+        },
+        "ood": {
+          "n": 12,
+          "covered": 7,
+          "coverage": 0.5833333333333334,
+          "mean_width_kw": 5681.005630376632,
+          "width_infinite": false,
+          "false_trust": null
+        }
+      },
+      "aenbpi": {
+        "id_test": {
+          "n": 20,
+          "covered": 17,
+          "coverage": 0.85,
+          "mean_width_kw": 5628.698861175415,
+          "width_infinite": false,
+          "false_trust": null
+        },
+        "ood": {
+          "n": 12,
+          "covered": 6,
+          "coverage": 0.5,
+          "mean_width_kw": 5580.225404563484,
+          "width_infinite": false,
+          "false_trust": null
+        }
+      }
+    },
+    "gbr_status": "BLOCKED: sklearn not installed in this sandbox; GBR B-group width (EVID-2026-013: 10607 kW) cannot be re-run here. Ridge (std-lib replica) results above are the portable half; run conformal_fallback_demo.py in the research env for GBR."
+  },
+  "experiment_d_decision": {
+    "n_cal_flows": 22,
+    "n_test_flows": 11,
+    "q_split_pp": 0.28515832916553574,
+    "q_lacp_normalized": 5.0,
+    "summary": {
+      "split": {
+        "n": 11,
+        "covered": 11,
+        "coverage": 1.0,
+        "mean_width_kw": 0.5703166583310715,
+        "width_infinite": false,
+        "false_trust": 0,
+        "trust_count": 2,
+        "lower_bound_coverage": 1.0
+      },
+      "lacp": {
+        "n": 11,
+        "covered": 11,
+        "coverage": 1.0,
+        "mean_width_kw": 0.5683134547625063,
+        "width_infinite": false,
+        "false_trust": 0,
+        "trust_count": 2,
+        "lower_bound_coverage": 1.0
+      }
+    },
+    "detail": {
+      "split": [
+        {
+          "flow": 22,
+          "chosen": "table_GCH",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.28515832916553574,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 23,
+          "chosen": "table_TP",
+          "pred_min_pp": 2.701985276190788,
+          "true_gain_tp_pp": 2.701985276190788,
+          "lower": 2.4168269470252524,
+          "trusted": true,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 24,
+          "chosen": "table_TP",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.28515832916553574,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 25,
+          "chosen": "table_TP",
+          "pred_min_pp": 4.24938652399991,
+          "true_gain_tp_pp": 4.24938652399991,
+          "lower": 3.964228194834374,
+          "trusted": true,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 26,
+          "chosen": "table_GCH",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.28515832916553574,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 27,
+          "chosen": "table_GCH",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.28515832916553574,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 28,
+          "chosen": "table_GCH",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.28515832916553574,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 29,
+          "chosen": "table_GCH",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.28515832916553574,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 30,
+          "chosen": "table_TP",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.28515832916553574,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 31,
+          "chosen": "table_TP",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.28515832916553574,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 32,
+          "chosen": "table_TP",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.28515832916553574,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        }
+      ],
+      "lacp": [
+        {
+          "flow": 22,
+          "chosen": "table_GCH",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.21467068150047286,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 23,
+          "chosen": "table_TP",
+          "pred_min_pp": 2.701985276190788,
+          "true_gain_tp_pp": 2.701985276190788,
+          "lower": 2.2893964645292364,
+          "trusted": true,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 24,
+          "chosen": "table_TP",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.4125888116615517,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 25,
+          "chosen": "table_TP",
+          "pred_min_pp": 4.24938652399991,
+          "true_gain_tp_pp": 4.24938652399991,
+          "lower": 4.249386518999909,
+          "trusted": true,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 26,
+          "chosen": "table_GCH",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.4125888116615517,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 27,
+          "chosen": "table_GCH",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.38191274811953946,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 28,
+          "chosen": "table_GCH",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -5e-09,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 29,
+          "chosen": "table_GCH",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -5e-09,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 30,
+          "chosen": "table_TP",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -1.1241320499700502,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 31,
+          "chosen": "table_TP",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -0.1672420666190666,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        },
+        {
+          "flow": 32,
+          "chosen": "table_TP",
+          "pred_min_pp": 0.0,
+          "true_gain_tp_pp": 0.0,
+          "lower": -5e-09,
+          "trusted": false,
+          "false_trust": false,
+          "lower_holds": true
+        }
+      ]
+    }
+  },
+  "experiment_s_synthetic": {
+    "note": "合成数据（示意）：y=2x+ε, ε~N(0,1+x)，σ 跨度 10 倍；校准 400 / 测试 2000（种子固定）。同覆盖目标下均宽对比。",
+    "split": {
+      "n": 2000,
+      "covered": 1859,
+      "coverage": 0.9295,
+      "mean_width_kw": 25.735007202036776,
+      "width_infinite": false,
+      "false_trust": null
+    },
+    "lacp": {
+      "n": 2000,
+      "covered": 1846,
+      "coverage": 0.923,
+      "mean_width_kw": 21.453234316637044,
+      "width_infinite": false,
+      "false_trust": null
+    },
+    "q_split": 12.867503601018981,
+    "q_lacp_normalized": 1.8049418052106516
+  },
+  "experiment_o_online_gate": {
+    "stream_order": "先 ID test 残差（流内前段）后 OOD 残差（后段），共 32 步",
+    "n_id": 20,
+    "n_ood": 12,
+    "ville_threshold": 20.0,
+    "ville_false_alarm_bound": 0.05,
+    "first_alarm_step": null,
+    "alarm_during": "未告警",
+    "delay_after_ood_start": null,
+    "ks_static_p_this_stream": 0.08952280019835177,
+    "ks_flow_clustered_p_evid013_id": 0.3188599713834534,
+    "note": "KS=一次性秩检验（013 聚类后 p=0.319 不显著）；Ville 鞅=逐点累积证据+任意时刻误报界 5%。"
+  }
+}

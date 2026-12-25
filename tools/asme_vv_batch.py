@@ -226,9 +226,18 @@ def accept(root: Path) -> dict:
         for col in ("P1", "T1", "P2_over_P1", "P3_over_P1"):
             vals = [float(rows[g][1][col]) for g in ("coarse", "medium", "fine")]
             cells = [rows[g][0] for g in ("coarse", "medium", "fine")]
-            gci_results[col] = gci_three(vals, cells)
-            checks.append(dict(id="A3-" + col, name=f"GCI {col}", passed=gci_results[col]["verdict"].startswith(("PASS", "REVIEW")),
-                               detail=gci_results[col]["verdict"]))
+            # ASME V&V 20 审计加固（2026-12-25，EVID-2026-018）：二阶格式理论阶=2.0 必须参与判定；
+            # 等比加密时 AR 退化为 f1/f2（假收敛）——此时仅当观测阶与理论阶匹配才放行。
+            res = gci_three(vals, cells, expected_order=2.0)
+            gci_results[col] = res
+            base_ok = res["verdict"].startswith(("PASS", "REVIEW"))
+            audit_ok = (not res.get("ar_degenerate")) or bool(res.get("order_match"))
+            fake_converge = base_ok and res.get("ar_degenerate") and not res.get("order_match")
+            checks.append(dict(id="A3-" + col, name=f"GCI {col}（含 V&V20 审计）",
+                               passed=bool(base_ok and audit_ok),
+                               detail=(f"{res['verdict']} | p={res.get('p')} AR={res.get('asymptotic_ratio')} "
+                                       f"阶匹配={res.get('convergence_assessment')}"
+                                       + (" | 等比加密 AR 退化且阶不匹配：拒绝假收敛" if fake_converge else ""))))
         r_ke = gci_two(float(rows["coarse"][1]["P1"]), float(rows["fine"][1]["P1"]),
                        rows["fine"][0], rows["coarse"][0])
         gci_results["k_epsilon_P1_two_grid"] = dict(gci_fine_percent=r_ke)
